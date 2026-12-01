@@ -33,8 +33,8 @@ async function postToWebhook(payload) {
   }
 }
 
-export async function apiRegisterUser({ nama, nim, kelas, passwordHash }) {
-  return postToWebhook({ action: "register", nama, nim, kelas, passwordHash });
+export async function apiRegisterUser({ nama, nim, kelas, role, passwordHash }) {
+  return postToWebhook({ action: "register", nama, nim, kelas, role, passwordHash });
 }
 
 export async function apiLoginUser({ nim, passwordHash }) {

@@ -25,9 +25,29 @@ function triggerCardShake() {
   const card = document.querySelector(".auth-card");
   if (!card) return;
   card.classList.remove("auth-shake");
-  void card.offsetWidth; // memicu ulang animasi CSS
+  void card.offsetWidth;
   card.classList.add("auth-shake");
   setTimeout(() => card.classList.remove("auth-shake"), 450);
+}
+
+function syncRoleUI(role) {
+  const isDosen = role === "dosen";
+  document.getElementById("role-opt-mahasiswa")?.classList.toggle("active", !isDosen);
+  document.getElementById("role-opt-dosen")?.classList.toggle("active", isDosen);
+
+  const nimLabel = document.getElementById("reg-nim-label");
+  const nimInput = document.getElementById("reg-nim");
+  const kelasGroup = document.getElementById("reg-kelas-group");
+  const kelasInput = document.getElementById("reg-kelas");
+
+  if (nimLabel) nimLabel.textContent = isDosen ? "NIP / ID Pengajar" : "NIM";
+  if (nimInput) nimInput.placeholder = isDosen ? "Contoh: dosen01" : "Contoh: 2455011010";
+
+  if (kelasGroup && kelasInput) {
+    kelasGroup.classList.toggle("hidden", isDosen);
+    kelasInput.required = !isDosen;
+    if (isDosen) kelasInput.value = "";
+  }
 }
 
 function switchAuthTab(mode) {
@@ -64,21 +84,28 @@ export function initAuthUI({ onLoginSuccess, notify }) {
   document.getElementById("tab-login")?.addEventListener("click", () => switchAuthTab("login"));
   document.getElementById("tab-register")?.addEventListener("click", () => switchAuthTab("register"));
 
-  // Hapus tanda merah saat user mulai mengetik ulang
+  document.querySelectorAll('input[name="reg-role"]').forEach((radio) => {
+    radio.addEventListener("change", (e) => {
+      syncRoleUI(e.target.value);
+    });
+  });
+
   ["login-nim", "login-password"].forEach((id) => {
     document.getElementById(id)?.addEventListener("input", () => {
       setLoginInputError(false);
     });
   });
 
-  // REGISTER
   document.getElementById("form-register")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     hideAlert();
 
+    const selectedRole =
+      document.querySelector('input[name="reg-role"]:checked')?.value || "mahasiswa";
     const nama = document.getElementById("reg-nama").value.trim();
     const nim = document.getElementById("reg-nim").value.trim();
-    const kelas = document.getElementById("reg-kelas").value.trim();
+    const kelas =
+      selectedRole === "dosen" ? "Pengajar" : document.getElementById("reg-kelas").value.trim();
     const password = document.getElementById("reg-password").value;
     const btn = document.getElementById("btn-submit-register");
 
@@ -93,10 +120,17 @@ export function initAuthUI({ onLoginSuccess, notify }) {
 
     try {
       const passwordHash = await hashPassword(password);
-      const result = await apiRegisterUser({ nama, nim, kelas, passwordHash });
+      const result = await apiRegisterUser({
+        nama,
+        nim,
+        kelas,
+        role: selectedRole,
+        passwordHash,
+      });
 
       if (result.status === "success") {
         e.target.reset();
+        syncRoleUI("mahasiswa");
         switchAuthTab("login");
         document.getElementById("login-nim").value = nim;
         showAlert(result.message, true);
@@ -118,7 +152,6 @@ export function initAuthUI({ onLoginSuccess, notify }) {
     }
   });
 
-  // LOGIN
   document.getElementById("form-login")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     hideAlert();
@@ -132,7 +165,7 @@ export function initAuthUI({ onLoginSuccess, notify }) {
     const password = passEl.value;
 
     if (!nim || !password) {
-      const msg = "NIM dan Password wajib diisi!";
+      const msg = "NIM / ID dan Password wajib diisi!";
       showAlert(msg, false);
       notify(`✕ ${msg}`);
       setLoginInputError(true);
@@ -152,7 +185,7 @@ export function initAuthUI({ onLoginSuccess, notify }) {
         notify(`✓ Selamat datang, ${result.user.nama}!`);
         onLoginSuccess(result.user);
       } else {
-        const msg = result.message || "NIM atau Password tidak sesuai!";
+        const msg = result.message || "NIM / ID atau Password tidak sesuai!";
         showAlert(msg, false);
         notify(`✕ ${msg}`);
         setLoginInputError(true);
