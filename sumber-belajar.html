@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumber Belajar Digital – ALGO MATCH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sumber-belajar.css" />
+</head>
+<body>
+  <header class="top-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo" title="Kembali ke Menu Pembelajaran">
+        <span class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="5" rx="2.5"></rect>
+            <polygon points="12 10 17 14 12 18 7 14 12 10"></polygon>
+            <path d="M10 5.5h4a2 2 0 0 1 2 2V10"></path>
+            <path d="M12 18v3"></path>
+          </svg>
+        </span>
+        <span class="brand-text">ALGO<span class="brand-accent">MATCH</span></span>
+      </a>
+
+      <div class="navbar-actions">
+        <a href="kelas-digital.html" class="btn btn-secondary btn-sm">Kelas Digital (LMS)</a>
+        <a href="index.html" class="btn btn-primary btn-sm">Menu Utama</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <section class="container">
+      <div class="section-header text-center sb-hero">
+        <span class="badge badge-blue">Bahan Ajar Terintegrasi</span>
+        <h1 class="page-title">Sumber Belajar Digital</h1>
+        <p class="page-subtitle">
+          Pelajari konsep algoritma, flowchart, dan pseudocode secara langsung melalui video pembelajaran, modul digital, dan media interaktif.
+        </p>
+      </div>
+
+      <div class="sb-toolbar">
+        <div class="sb-filter-group" role="tablist" aria-label="Filter Kategori Materi">
+          <button type="button" class="sb-filter-btn active" data-filter="all">Semua Materi</button>
+          <button type="button" class="sb-filter-btn" data-filter="Video">Video Pembelajaran</button>
+          <button type="button" class="sb-filter-btn" data-filter="Modul">Modul &amp; Slide</button>
+          <button type="button" class="sb-filter-btn" data-filter="Interaktif">Infografis &amp; Interaktif</button>
+        </div>
+
+        <input
+          type="search"
+          id="sb-search-input"
+          class="form-input sb-search-input"
+          placeholder="Cari judul atau topik materi..."
+        />
+      </div>
+
+      <div id="sb-materi-grid" class="sb-grid">
+        <div class="sb-empty-state">Memuat daftar sumber belajar digital...</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sb-modal" class="sb-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sb-modal-title">
+    <div class="sb-modal-backdrop" id="sb-modal-backdrop"></div>
+    <div class="sb-modal-dialog">
+      <div class="sb-modal-header">
+        <div>
+          <span id="sb-modal-badge" class="badge badge-blue">Materi</span>
+          <h2 id="sb-modal-title" class="sb-modal-title">Judul Materi</h2>
+        </div>
+        <button type="button" id="sb-modal-close" class="btn btn-secondary btn-sm">Tutup ✕</button>
+      </div>
+      <div class="sb-modal-body">
+        <iframe
+          id="sb-modal-iframe"
+          src=""
+          title="Tampilan Layar Penuh"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/sumber-belajar.js"></script>
+</body>
+</html>
