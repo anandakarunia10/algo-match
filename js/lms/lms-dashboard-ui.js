@@ -2,6 +2,7 @@ import { LMS_CONFIG } from "./lms-config.js";
 import { clearSession, getSession } from "./lms-session.js";
 import {
   apiGetDashboardData,
+  apiSubmitEvaluasi,
   apiSubmitTugas,
   apiGetDosenData,
   apiAddMateri,
@@ -12,6 +13,84 @@ import {
 
 let cachedDosenMateri = [];
 const $ = (id) => document.getElementById(id);
+
+const EVAL_QUESTIONS = [
+  {
+    q: "Urutan langkah-langkah logis, terstruktur, dan sistematis yang disusun untuk menyelesaikan suatu masalah disebut...",
+    options: ["Kompilasi", "Algoritma", "Sintaksis", "Debugging"],
+    answer: 1,
+  },
+  {
+    q: "Simbol flowchart berbentuk oval atau kapsul (Terminator) berfungsi untuk menyatakan...",
+    options: [
+      "Proses perhitungan aritmatika",
+      "Pengambilan keputusan kondisi",
+      "Awal (Start) dan akhir (End) suatu program",
+      "Input dan output data",
+    ],
+    answer: 2,
+  },
+  {
+    q: "Simbol belah ketupat (Diamond / Decision) pada diagram alir digunakan ketika program membutuhkan...",
+    options: [
+      "Percabangan kondisi dengan hasil Ya atau Tidak",
+      "Deklarasi variabel baru",
+      "Tampilan hasil ke layar monitor",
+      "Penghentian paksa seluruh proses",
+    ],
+    answer: 0,
+  },
+  {
+    q: "Manakah simbol flowchart yang tepat digunakan untuk membaca masukan data dari pengguna (READ nilai)?",
+    options: [
+      "Persegi panjang (Process)",
+      "Jajar genjang (Input/Output)",
+      "Belah ketupat (Decision)",
+      "Lingkaran kecil (Connector)",
+    ],
+    answer: 1,
+  },
+  {
+    q: "Tiga struktur dasar utama dalam penyusunan algoritma pemrograman adalah...",
+    options: [
+      "Runtunan (Sequence), Percabangan (Selection), dan Perulangan (Looping)",
+      "Input, Kompilasi, dan Eksekusi",
+      "Variabel, Konstanta, dan Tipe Data",
+      "Flowchart, Pseudocode, dan Bahasa Mesin",
+    ],
+    answer: 0,
+  },
+  {
+    q: "Tujuan utama penulisan algoritma menggunakan pseudocode adalah...",
+    options: [
+      "Menjalankan kode langsung tanpa melalui compiler",
+      "Menggambarkan logika program dalam notasi terstruktur yang mudah dipahami manusia",
+      "Menggantikan seluruh fungsi diagram alir secara visual",
+      "Menyimpan data secara permanen ke dalam basis data",
+    ],
+    answer: 1,
+  },
+  {
+    q: "Perhatikan potongan pseudocode: IF nilai >= 75 THEN PRINT 'Lulus' ELSE PRINT 'Remedial'. Jika diberikan input nilai = 75, keluaran yang tampil adalah...",
+    options: ["Remedial", "Error sintaksis", "Lulus", "Tidak menampilkan keluaran"],
+    answer: 2,
+  },
+  {
+    q: "Pada struktur perulangan pseudocode: FOR i <- 1 TO 5 DO PRINT i, berapa kali perintah PRINT i akan dieksekusi?",
+    options: ["4 kali", "5 kali", "6 kali", "Tak terbatas"],
+    answer: 1,
+  },
+  {
+    q: "Tipe data yang paling tepat dalam algoritma untuk menyimpan status kebenaran bernilai TRUE atau FALSE adalah...",
+    options: ["Integer", "String", "Float", "Boolean"],
+    answer: 3,
+  },
+  {
+    q: "Diketahui nilai awal A <- 10 dan B <- 5, kemudian dijalankan instruksi A <- A + B lalu B <- A - B. Nilai akhir dari variabel B adalah...",
+    options: ["5", "10", "15", "20"],
+    answer: 1,
+  },
+];
 
 function getYouTubeEmbedUrl(url) {
   if (!url) return null;
@@ -122,13 +201,144 @@ function renderTugasHistory(list, targetId = "lms-tugas-history") {
     .join("");
 }
 
-function renderEvaluasiSummary(stats, tugas) {
+function renderEvaluasiQuiz(user, savedEvaluasi, notify) {
+  const container = $("eval-quiz-container");
+  if (!container || !user) return;
+
+  const savedBadge = savedEvaluasi
+    ? `<span class="badge badge-green">Skor Terakhir Tersimpan: ${savedEvaluasi.skor} / 100 (${savedEvaluasi.timestamp})</span>`
+    : `<span class="badge badge-yellow">Belum Mengerjakan Evaluasi</span>`;
+
+  const questionsHtml = EVAL_QUESTIONS.map((item, qIdx) => {
+    const optionsHtml = item.options
+      .map((opt, optIdx) => {
+        const letter = String.fromCharCode(65 + optIdx);
+        return `
+          <label class="eval-option-label" data-q="${qIdx}" data-opt="${optIdx}">
+            <input type="radio" name="eval_q_${qIdx}" value="${optIdx}" />
+            <span><strong>${letter}.</strong> ${opt}</span>
+          </label>`;
+      })
+      .join("");
+
+    return `
+      <div class="eval-question-item" id="eval-q-box-${qIdx}">
+        <p class="eval-question-text">${qIdx + 1}. ${item.q}</p>
+        <div class="eval-options-grid">${optionsHtml}</div>
+      </div>`;
+  }).join("");
+
+  container.innerHTML = `
+    <div class="eval-quiz-card">
+      <div class="eval-quiz-header">
+        <div>
+          <span class="badge badge-blue">Tes Pemahaman Akhir</span>
+          <h3 class="card-title" style="margin-top:8px;">Kuis Evaluasi Algoritma &amp; Flowchart (10 Soal)</h3>
+          <div class="eval-identity-bar">
+            <span class="badge badge-blue">Nama: ${user.nama}</span>
+            <span class="badge badge-blue">NIM: ${user.nim}</span>
+            ${savedBadge}
+          </div>
+        </div>
+      </div>
+
+      <form id="form-eval-quiz">
+        <div class="eval-question-list">${questionsHtml}</div>
+        <div id="eval-result-slot"></div>
+        <div class="eval-quiz-footer">
+          <span class="tugas-item-meta">Setiap soal bernilai 10 poin (Skor Maksimal: 100).</span>
+          <div style="display:flex; gap:10px;">
+            <button type="button" id="btn-reset-eval-quiz" class="btn btn-secondary hidden">Ulangi Kuis</button>
+            <button type="submit" id="btn-submit-eval-quiz" class="btn btn-primary">Kirim Jawaban &amp; Simpan Skor</button>
+          </div>
+        </div>
+      </form>
+    </div>`;
+
+  const form = $("form-eval-quiz");
+  const btnSubmit = $("btn-submit-eval-quiz");
+  const btnReset = $("btn-reset-eval-quiz");
+
+  btnReset?.addEventListener("click", () => {
+    renderEvaluasiQuiz(user, savedEvaluasi, notify);
+    container.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const userAnswers = [];
+
+    for (let i = 0; i < EVAL_QUESTIONS.length; i++) {
+      const checked = form.querySelector(`input[name="eval_q_${i}"]:checked`);
+      if (!checked) {
+        notify?.(`✕ Harap jawab soal nomor ${i + 1} terlebih dahulu.`);
+        $(`eval-q-box-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      userAnswers.push(Number(checked.value));
+    }
+
+    let correctCount = 0;
+    EVAL_QUESTIONS.forEach((item, idx) => {
+      const chosen = userAnswers[idx];
+      if (chosen === item.answer) correctCount++;
+
+      form.querySelectorAll(`.eval-option-label[data-q="${idx}"]`).forEach((lbl) => {
+        const optVal = Number(lbl.dataset.opt);
+        const radio = lbl.querySelector("input");
+        if (radio) radio.disabled = true;
+        if (optVal === item.answer) {
+          lbl.classList.add("correct");
+        } else if (optVal === chosen && chosen !== item.answer) {
+          lbl.classList.add("wrong");
+        }
+      });
+    });
+
+    const totalScore = correctCount * 10;
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = "Menyimpan Skor...";
+
+    try {
+      const res = await apiSubmitEvaluasi({
+        nim: user.nim,
+        nama: user.nama,
+        skor: totalScore,
+      });
+
+      $("eval-result-slot").innerHTML = `
+        <div class="eval-result-banner">
+          <div>
+            <strong>Hasil Evaluasi — ${user.nama} (${user.nim})</strong>
+            <div class="tugas-item-meta">Jawaban Benar: ${correctCount} dari ${EVAL_QUESTIONS.length} soal</div>
+          </div>
+          <div class="eval-result-score">Skor: ${totalScore} / 100</div>
+        </div>`;
+
+      btnSubmit.classList.add("hidden");
+      btnReset?.classList.remove("hidden");
+
+      if (res.status === "success") {
+        notify?.(`✓ ${res.message} (Skor: ${totalScore})`);
+      } else {
+        notify?.(`✕ ${res.message || "Gagal menyimpan skor ke Spreadsheet."}`);
+      }
+    } catch (err) {
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = "Kirim Jawaban & Simpan Skor";
+      notify?.(`✕ ${err.message || "Gagal terhubung ke server."}`);
+    }
+  });
+}
+
+function renderEvaluasiSummary(user, stats, tugas, evaluasi, notify) {
   $("eval-game-score").textContent = `${stats.totalScore} / 120 (${stats.totalStars} ★)`;
   $("eval-tugas-count").textContent = `${tugas.length} Tugas`;
   const nums = tugas.map((t) => Number(t.nilai)).filter((n) => !Number.isNaN(n));
   $("eval-tugas-avg").textContent = nums.length
     ? (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1)
     : "Menunggu Nilai";
+  renderEvaluasiQuiz(user, evaluasi, notify);
   renderTugasHistory(tugas, "eval-summary-list");
 }
 
@@ -330,7 +540,7 @@ export async function loadDashboardContent(user, notify) {
       renderGameStats(res.gameStats);
       renderMateriList(res.materi);
       renderTugasHistory(res.tugas, "lms-tugas-history");
-      renderEvaluasiSummary(res.gameStats, res.tugas);
+      renderEvaluasiSummary(user, res.gameStats, res.tugas, res.evaluasi, notify);
     } else {
       notify?.(`✕ ${res.message || "Gagal memuat data LMS."}`);
     }

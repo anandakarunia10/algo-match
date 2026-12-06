@@ -45,6 +45,15 @@ export async function apiGetDashboardData(nim) {
   return postToWebhook({ action: "get_dashboard", nim });
 }
 
+export async function apiSubmitEvaluasi({ nim, nama, skor }) {
+  return postToWebhook({
+    action: "submit_evaluasi",
+    nim,
+    nama,
+    skor,
+  });
+}
+
 export async function apiSubmitTugas({ nim, nama, kelas, judulTugas, linkJawaban, catatan }) {
   return postToWebhook({
     action: "submit_tugas",
