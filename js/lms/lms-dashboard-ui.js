@@ -193,7 +193,8 @@ function renderMateriList(list, ctx = {}) {
           const mediaContent = embedUrl
             ? `<div class="video-embed-wrapper">
                  <iframe src="${embedUrl}" title="${m.judul}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-               </div>`
+               </div>
+               <a href="${m.link}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm acc-yt-fallback">Buka Video di YouTube</a>`
             : `<a href="${m.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka Materi</a>`;
 
           return `
@@ -307,6 +308,10 @@ function renderMateriList(list, ctx = {}) {
     hdr.addEventListener("click", () => {
       hdr.closest(".acc-topic")?.classList.toggle("open");
     });
+  });
+
+  container.querySelectorAll(".acc-detail").forEach((detail) => {
+    detail.addEventListener("click", (e) => e.stopPropagation());
   });
 
   container.querySelectorAll(".acc-row-main").forEach((btn) => {
