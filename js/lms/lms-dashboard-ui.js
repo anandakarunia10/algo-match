@@ -9,6 +9,7 @@ import {
   apiUpdateMateri,
   apiDeleteMateri,
   apiGradeTugas,
+  apiLogVideo,
 } from "./lms-api.js";
 
 let cachedDosenMateri = [];
@@ -110,6 +111,7 @@ function toggleMobileSidebar(forceClose = false) {
 }
 
 function switchSidebarTab(targetId) {
+  flushAllVideoSessions();
   if (targetId?.startsWith("dosen-")) {
     localStorage.setItem("algo_lms_active_tab_dosen", targetId);
   } else if (targetId?.startsWith("mhs-")) {
@@ -141,6 +143,110 @@ function renderGameStats(stats) {
   $("stat-lvl2").textContent = `${stats.scoreLevel2} / 60`;
   $("stat-total").textContent = `${stats.totalScore} Poin (${stats.totalStars} ★)`;
   $("stat-status").textContent = stats.status;
+}
+
+const activeVideoSessions = new Map();
+let ytApiPromise = null;
+
+function formatLocalDateTime(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+}
+
+function extractYouTubeId(url) {
+  const match = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return match ? match[1] : null;
+}
+
+function loadYouTubeAPI() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve) => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof prev === "function") prev();
+      resolve(window.YT);
+    };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  });
+  return ytApiPromise;
+}
+
+function flushVideoSession(row) {
+  const s = activeVideoSessions.get(row);
+  if (!s || s.sent) return;
+  if (s.playStartMs) {
+    s.durasiDetik += Math.round((Date.now() - s.playStartMs) / 1000);
+    s.playStartMs = null;
+    if (s.player?.getCurrentTime) {
+      s.posisiDetikTerakhir = Math.round(s.player.getCurrentTime() || 0);
+    }
+  } else if (!s.waktuMulai) {
+    s.waktuMulai = formatLocalDateTime(new Date(s.openedMs));
+    s.durasiDetik = Math.round((Date.now() - s.openedMs) / 1000);
+  }
+  activeVideoSessions.delete(row);
+  if (s.durasiDetik < 3 || !s.user?.nim) return;
+  s.sent = true;
+  apiLogVideo({
+    nim: s.user.nim,
+    nama: s.user.nama,
+    pertemuan: s.pertemuan,
+    judulMateri: s.judulMateri,
+    waktuMulai: s.waktuMulai,
+    waktuSelesai: formatLocalDateTime(new Date()),
+    durasiDetik: s.durasiDetik,
+    posisiDetikTerakhir: s.posisiDetikTerakhir,
+  }).catch(() => {});
+}
+
+function flushAllVideoSessions() {
+  Array.from(activeVideoSessions.keys()).forEach((row) => flushVideoSession(row));
+}
+
+function startVideoSession(row, user) {
+  if (activeVideoSessions.has(row)) return;
+  const iframe = row.querySelector("iframe[data-yt-id]");
+  if (!iframe || !user?.nim) return;
+  const session = {
+    user,
+    pertemuan: row.dataset.pertemuan || "",
+    judulMateri: row.dataset.judul || "",
+    waktuMulai: null,
+    durasiDetik: 0,
+    posisiDetikTerakhir: 0,
+    playStartMs: null,
+    openedMs: Date.now(),
+    sent: false,
+    player: null,
+  };
+  activeVideoSessions.set(row, session);
+  loadYouTubeAPI().then((YT) => {
+    if (!YT?.Player || !activeVideoSessions.has(row)) return;
+    session.player = new YT.Player(iframe, {
+      events: {
+        onStateChange: (ev) => {
+          if (ev.data === YT.PlayerState.PLAYING) {
+            if (!session.waktuMulai) session.waktuMulai = formatLocalDateTime(new Date());
+            session.playStartMs = Date.now();
+          } else if (ev.data === YT.PlayerState.PAUSED || ev.data === YT.PlayerState.ENDED) {
+            if (session.playStartMs) {
+              session.durasiDetik += Math.round((Date.now() - session.playStartMs) / 1000);
+              session.playStartMs = null;
+            }
+            if (session.player?.getCurrentTime) {
+              session.posisiDetikTerakhir = Math.round(session.player.getCurrentTime() || 0);
+            }
+            if (ev.data === YT.PlayerState.ENDED) {
+              flushVideoSession(row);
+            }
+          }
+        },
+      },
+    });
+  });
 }
 
 function getMateriDoneMap(nim) {
@@ -190,15 +296,19 @@ function renderMateriList(list, ctx = {}) {
           const itemKey = `${grp.title}::${m.judul || mIdx}`;
           const isDone = !!doneMap[itemKey];
           const embedUrl = getYouTubeEmbedUrl(m.link);
-          const mediaContent = embedUrl
+          const ytId = extractYouTubeId(m.link);
+          const apiEmbedUrl = embedUrl
+            ? `${embedUrl}${embedUrl.includes("?") ? "&" : "?"}enablejsapi=1`
+            : null;
+          const mediaContent = apiEmbedUrl
             ? `<div class="video-embed-wrapper">
-                 <iframe src="${embedUrl}" title="${m.judul}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                 <iframe src="${apiEmbedUrl}" data-yt-id="${ytId || ""}" title="${m.judul}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
                </div>
                <a href="${m.link}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm acc-yt-fallback">Buka Video di YouTube</a>`
             : `<a href="${m.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka Materi</a>`;
 
           return `
-            <div class="acc-row" data-materi-key="${itemKey}">
+            <div class="acc-row" data-materi-key="${itemKey}" data-pertemuan="${grp.title}" data-judul="${m.judul}">
               <button type="button" class="acc-row-main">
                 <span class="acc-icon acc-icon-blue">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
@@ -319,7 +429,16 @@ function renderMateriList(list, ctx = {}) {
       const row = btn.closest(".acc-row");
       const detail = row?.querySelector(".acc-detail");
       if (!row || !detail) return;
+      const isOpening = detail.classList.contains("hidden");
       detail.classList.toggle("hidden");
+
+      if (row.querySelector("iframe[data-yt-id]")) {
+        if (isOpening) {
+          startVideoSession(row, user);
+        } else {
+          flushVideoSession(row);
+        }
+      }
 
       const mKey = row.dataset.materiKey;
       if (mKey && user?.nim) {

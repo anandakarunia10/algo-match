@@ -38,11 +38,16 @@ export async function apiRegisterUser({ nama, nim, kelas, role, passwordHash }) 
 }
 
 export async function apiLoginUser({ nim, passwordHash }) {
-  return postToWebhook({ action: "login", nim, passwordHash });
+  const perangkat = /Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+  return postToWebhook({ action: "login", nim, passwordHash, perangkat });
 }
 
 export async function apiGetDashboardData(nim) {
   return postToWebhook({ action: "get_dashboard", nim });
+}
+
+export async function apiLogVideo(payload) {
+  return postToWebhook({ action: "log_video", ...payload });
 }
 
 export async function apiSubmitEvaluasi({ nim, nama, skor }) {
