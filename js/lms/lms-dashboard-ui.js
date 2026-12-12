@@ -110,6 +110,11 @@ function toggleMobileSidebar(forceClose = false) {
 }
 
 function switchSidebarTab(targetId) {
+  if (targetId?.startsWith("dosen-")) {
+    localStorage.setItem("algo_lms_active_tab_dosen", targetId);
+  } else if (targetId?.startsWith("mhs-")) {
+    localStorage.setItem("algo_lms_active_tab_mhs", targetId);
+  }
   document.querySelectorAll(".sidebar-nav-item").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-lms-tab") === targetId);
   });
@@ -138,42 +143,222 @@ function renderGameStats(stats) {
   $("stat-status").textContent = stats.status;
 }
 
-function renderMateriList(list) {
-  const grid = $("lms-materi-grid");
-  if (!grid) return;
+function getMateriDoneMap(nim) {
+  try {
+    return JSON.parse(localStorage.getItem(`algo_lms_materi_done_${nim}`) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function markMateriDone(nim, key) {
+  const map = getMateriDoneMap(nim);
+  if (map[key]) return;
+  map[key] = true;
+  localStorage.setItem(`algo_lms_materi_done_${nim}`, JSON.stringify(map));
+}
+
+function renderMateriList(list, ctx = {}) {
+  const container = $("lms-materi-grid");
+  if (!container) return;
   if (!list?.length) {
-    grid.innerHTML = `<div class="empty-state-box">Belum ada materi yang diunggah pada tab 'Materi' di Spreadsheet.</div>`;
+    container.innerHTML = `<div class="empty-state-box">Belum ada materi yang diunggah pada tab 'Materi' di Spreadsheet.</div>`;
     return;
   }
-  grid.innerHTML = list
-    .map((m) => {
-      const embedUrl = getYouTubeEmbedUrl(m.link);
-      const mediaContent = embedUrl
-        ? `<div class="video-embed-wrapper">
-             <iframe
-               src="${embedUrl}"
-               title="${m.judul}"
-               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-               allowfullscreen
-               loading="lazy">
-             </iframe>
-           </div>`
-        : `<div class="card-footer">
-             <a href="${m.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Buka Materi</a>
-           </div>`;
+
+  const { user, tugas = [], evaluasi = null, notify } = ctx;
+  const doneMap = user?.nim ? getMateriDoneMap(user.nim) : {};
+
+  const groups = [];
+  const groupMap = new Map();
+  list.forEach((m) => {
+    const key = m.pertemuan || "Pertemuan 1";
+    if (!groupMap.has(key)) {
+      const grp = { title: key, items: [] };
+      groupMap.set(key, grp);
+      groups.push(grp);
+    }
+    groupMap.get(key).items.push(m);
+  });
+
+  const hasEvalScore = evaluasi && evaluasi.skor !== undefined && evaluasi.skor !== "";
+
+  container.innerHTML = groups
+    .map((grp, gIdx) => {
+      const materiRows = grp.items
+        .map((m, mIdx) => {
+          const itemKey = `${grp.title}::${m.judul || mIdx}`;
+          const isDone = !!doneMap[itemKey];
+          const embedUrl = getYouTubeEmbedUrl(m.link);
+          const mediaContent = embedUrl
+            ? `<div class="video-embed-wrapper">
+                 <iframe src="${embedUrl}" title="${m.judul}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+               </div>`
+            : `<a href="${m.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka Materi</a>`;
+
+          return `
+            <div class="acc-row" data-materi-key="${itemKey}">
+              <button type="button" class="acc-row-main">
+                <span class="acc-icon acc-icon-blue">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </span>
+                <span class="acc-info">
+                  <span class="acc-title">${m.judul}</span>
+                  <span class="acc-sub">${m.tipe || "Materi"} • ${m.deskripsi || "Pelajari bahan ajar ini"}</span>
+                </span>
+                <span class="acc-status ${isDone ? "acc-status-done" : "acc-status-todo"}">${isDone ? "✓ Done" : "To do"}</span>
+              </button>
+              <div class="acc-detail hidden">
+                ${mediaContent}
+              </div>
+            </div>`;
+        })
+        .join("");
+
+      const topicTugasTitle = `Tugas ${grp.title}`;
+      const topicTugasList = tugas.filter(
+        (t) =>
+          (t.judulTugas || "").toLowerCase().includes(grp.title.toLowerCase()) ||
+          (t.judulTugas || "").toLowerCase() === topicTugasTitle.toLowerCase()
+      );
+      const isTugasDone = topicTugasList.length > 0;
+      const tugasHistoryId = `acc-tugas-history-${gIdx}`;
+
+      const tugasRow = `
+        <div class="acc-row" data-tugas-topic="${grp.title}">
+          <button type="button" class="acc-row-main">
+            <span class="acc-icon acc-icon-orange">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"></path><path d="M10 3v5l-4 7a3 3 0 0 0 2.6 4.5h6.8A3 3 0 0 0 18 15l-4-7V3"></path></svg>
+            </span>
+            <span class="acc-info">
+              <span class="acc-title">Aktivitas &amp; Pengumpulan Tugas (${grp.title})</span>
+              <span class="acc-sub">Kumpulkan tautan hasil praktikum untuk ${grp.title}</span>
+            </span>
+            <span class="acc-status ${isTugasDone ? "acc-status-done" : "acc-status-todo"}">${isTugasDone ? "✓ Done" : "To do"}</span>
+          </button>
+          <div class="acc-detail hidden">
+            <form class="acc-inline-form" data-topic-form="${topicTugasTitle}">
+              <div class="form-group">
+                <label class="form-label">Link Jawaban (Google Drive / GitHub / Docs)</label>
+                <input type="url" name="linkJawaban" class="form-input" placeholder="https://drive.google.com/..." required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Catatan Tambahan (Opsional)</label>
+                <textarea name="catatan" class="form-input" rows="2" placeholder="Ringkasan pengerjaan..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Kirim Jawaban Tugas</button>
+            </form>
+            <div id="${tugasHistoryId}" class="tugas-history-list" style="margin-top: 14px;"></div>
+          </div>
+        </div>`;
+
+      const evalRow =
+        gIdx === groups.length - 1
+          ? `<div class="acc-row" data-eval-row="true">
+               <button type="button" class="acc-row-main">
+                 <span class="acc-icon acc-icon-purple">
+                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                 </span>
+                 <span class="acc-info">
+                   <span class="acc-title">Kuis Evaluasi Algoritma &amp; Flowchart (10 Soal)</span>
+                   <span class="acc-sub">Asesmen akhir pemahaman algoritma &amp; flowchart</span>
+                 </span>
+                 <span class="acc-status ${hasEvalScore ? "acc-status-done" : "acc-status-todo"}">${hasEvalScore ? "✓ Done" : "To do"}</span>
+               </button>
+               <div class="acc-detail hidden">
+                 <div id="eval-quiz-container"></div>
+               </div>
+             </div>`
+          : "";
 
       return `
-        <article class="card">
-          <div class="materi-card-top">
-            <span class="badge badge-blue">${m.pertemuan}</span>
-            <span class="badge badge-yellow">${m.tipe}</span>
+        <div class="acc-topic ${gIdx === 0 ? "open" : ""}">
+          <button type="button" class="acc-topic-header">
+            <span class="acc-topic-left">
+              <span class="acc-topic-num">${gIdx + 1}</span>
+              <span class="acc-topic-title">${grp.title}</span>
+            </span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-topic-body">
+            ${materiRows}
+            ${tugasRow}
+            ${evalRow}
           </div>
-          <h3 class="card-title">${m.judul}</h3>
-          <p class="card-desc">${m.deskripsi}</p>
-          ${mediaContent}
-        </article>`;
+        </div>`;
     })
     .join("");
+
+  groups.forEach((grp, gIdx) => {
+    const topicTugasTitle = `Tugas ${grp.title}`;
+    const topicTugasList = tugas.filter(
+      (t) =>
+        (t.judulTugas || "").toLowerCase().includes(grp.title.toLowerCase()) ||
+        (t.judulTugas || "").toLowerCase() === topicTugasTitle.toLowerCase()
+    );
+    renderTugasHistory(topicTugasList, `acc-tugas-history-${gIdx}`);
+  });
+
+  if (groups.length > 0) {
+    renderEvaluasiQuiz(user, evaluasi, notify);
+  }
+
+  container.querySelectorAll(".acc-topic-header").forEach((hdr) => {
+    hdr.addEventListener("click", () => {
+      hdr.closest(".acc-topic")?.classList.toggle("open");
+    });
+  });
+
+  container.querySelectorAll(".acc-row-main").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const row = btn.closest(".acc-row");
+      const detail = row?.querySelector(".acc-detail");
+      if (!row || !detail) return;
+      detail.classList.toggle("hidden");
+
+      const mKey = row.dataset.materiKey;
+      if (mKey && user?.nim) {
+        markMateriDone(user.nim, mKey);
+        const badge = row.querySelector(".acc-status");
+        if (badge) {
+          badge.className = "acc-status acc-status-done";
+          badge.textContent = "✓ Done";
+        }
+      }
+    });
+  });
+
+  container.querySelectorAll(".acc-inline-form").forEach((form) => {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!user) return;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Mengirim Tugas...";
+      try {
+        const res = await apiSubmitTugas({
+          nim: user.nim,
+          nama: user.nama,
+          kelas: user.kelas,
+          judulTugas: form.dataset.topicForm,
+          linkJawaban: form.querySelector('[name="linkJawaban"]').value.trim(),
+          catatan: form.querySelector('[name="catatan"]').value.trim(),
+        });
+        if (res.status === "success") {
+          form.reset();
+          notify?.(`✓ ${res.message}`);
+          await loadDashboardContent(user, notify);
+        } else {
+          notify?.(`✕ ${res.message || "Gagal mengirim tugas."}`);
+        }
+      } catch (err) {
+        notify?.(`✕ ${err.message || "Gagal terhubung ke server."}`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim Jawaban Tugas";
+      }
+    });
+  });
 }
 
 function renderTugasHistory(list, targetId = "lms-tugas-history") {
@@ -331,14 +516,20 @@ function renderEvaluasiQuiz(user, savedEvaluasi, notify) {
   });
 }
 
-function renderEvaluasiSummary(user, stats, tugas, evaluasi, notify) {
+function renderEvaluasiSummary(user, stats, tugas, evaluasi) {
   $("eval-game-score").textContent = `${stats.totalScore} / 120 (${stats.totalStars} ★)`;
   $("eval-tugas-count").textContent = `${tugas.length} Tugas`;
   const nums = tugas.map((t) => Number(t.nilai)).filter((n) => !Number.isNaN(n));
   $("eval-tugas-avg").textContent = nums.length
     ? (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1)
     : "Menunggu Nilai";
-  renderEvaluasiQuiz(user, evaluasi, notify);
+  const quizEl = $("eval-quiz-score");
+  if (quizEl) {
+    quizEl.textContent =
+      evaluasi && evaluasi.skor !== undefined && evaluasi.skor !== ""
+        ? `${evaluasi.skor} / 100`
+        : "Belum Dikerjakan";
+  }
   renderTugasHistory(tugas, "eval-summary-list");
 }
 
@@ -538,9 +729,13 @@ export async function loadDashboardContent(user, notify) {
     const res = await apiGetDashboardData(user.nim);
     if (res.status === "success") {
       renderGameStats(res.gameStats);
-      renderMateriList(res.materi);
-      renderTugasHistory(res.tugas, "lms-tugas-history");
-      renderEvaluasiSummary(user, res.gameStats, res.tugas, res.evaluasi, notify);
+      renderMateriList(res.materi, {
+        user,
+        tugas: res.tugas,
+        evaluasi: res.evaluasi,
+        notify,
+      });
+      renderEvaluasiSummary(user, res.gameStats, res.tugas, res.evaluasi);
     } else {
       notify?.(`✕ ${res.message || "Gagal memuat data LMS."}`);
     }
@@ -566,10 +761,14 @@ export function showDashboardView(user, notify) {
 
   if (isDosen) {
     $("dosen-hero-title").textContent = `Halo, ${user.nama}! Kelola Kelas Digital.`;
-    switchSidebarTab("dosen-ringkasan");
+    const saved = localStorage.getItem("algo_lms_active_tab_dosen");
+    const valid = saved && saved.startsWith("dosen-") && $(`panel-${saved}`);
+    switchSidebarTab(valid ? saved : "dosen-ringkasan");
   } else {
     $("hero-welcome-title").textContent = `Halo, ${user.nama}! Mari Mulai Petualangan Belajarmu.`;
-    switchSidebarTab("mhs-pendahuluan");
+    const saved = localStorage.getItem("algo_lms_active_tab_mhs");
+    const valid = saved && saved.startsWith("mhs-") && $(`panel-${saved}`);
+    switchSidebarTab(valid ? saved : "mhs-pendahuluan");
   }
   loadDashboardContent(user, notify);
 }
@@ -657,6 +856,8 @@ export function initDashboardUI({ onLogout, notify }) {
 
   $("btn-lms-logout")?.addEventListener("click", () => {
     clearSession();
+    localStorage.removeItem("algo_lms_active_tab_mhs");
+    localStorage.removeItem("algo_lms_active_tab_dosen");
     document.body.classList.remove("lms-in-dashboard");
     toggleMobileSidebar(true);
     notify("Anda telah keluar dari Kelas Digital.");
