@@ -1191,3 +1191,30 @@ body.lms-in-dashboard .main-wrapper {
 .table-responsive table thead th {
   background-color: #F1F5F9;
 }
+
+#panel-dosen-rekap-game .card {
+  border-top: 4px solid #2563EB;
+}
+
+#panel-dosen-rekap-game .table-responsive table thead th {
+  background-color: #EFF6FF;
+  color: #1E3A8A;
+  border-bottom: 2px solid #F59E0B;
+}
+
+#dosen-game-tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+#dosen-game-tbody tr:hover {
+  background-color: #FEF9C3;
+}
+
+#dosen-game-tbody td strong {
+  display: inline-block;
+  background-color: #FEF3C7;
+  color: #D97706;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 800;
+}
