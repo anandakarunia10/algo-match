@@ -1251,3 +1251,47 @@ body.lms-in-dashboard .main-wrapper {
   margin-top: 10px;
   display: inline-flex;
 }
+
+.log-stat-blue {
+  border-top: 3px solid #2563EB;
+}
+
+.log-stat-yellow {
+  border-top: 3px solid #F59E0B;
+}
+
+.log-filter-bar {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .log-filter-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+#panel-dosen-log-aktivitas .card {
+  border-top: 4px solid #2563EB;
+}
+
+#panel-dosen-log-aktivitas .table-responsive table thead th {
+  background-color: #EFF6FF;
+  color: #1E3A8A;
+  border-bottom: 2px solid #F59E0B;
+}
+
+#panel-dosen-log-aktivitas tbody tr:hover {
+  background-color: #FEF9C3;
+}
+
+.log-highlight-pill {
+  display: inline-block;
+  background-color: #FEF3C7;
+  color: #D97706;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.82rem;
+}

@@ -13,6 +13,8 @@ import {
 } from "./lms-api.js";
 
 let cachedDosenMateri = [];
+let cachedLoginLogs = [];
+let cachedVideoLogs = [];
 const $ = (id) => document.getElementById(id);
 
 const EVAL_QUESTIONS = [
@@ -822,6 +824,65 @@ function renderDosenGameTable(list) {
     .join("");
 }
 
+function renderDosenLogAktivitas() {
+  const query = ($("log-search-input")?.value || "").trim().toLowerCase();
+  const type = $("log-type-filter")?.value || "login";
+
+  $("log-stat-login").textContent = `${cachedLoginLogs.length} Sesi`;
+  $("log-stat-video").textContent = `${cachedVideoLogs.length} Sesi`;
+  const totalSec = cachedVideoLogs.reduce((sum, v) => sum + (Number(v.durasiDetik) || 0), 0);
+  $("log-stat-durasi").textContent = `${totalSec} dtk`;
+
+  $("log-login-card")?.classList.toggle("hidden", type !== "login");
+  $("log-video-card")?.classList.toggle("hidden", type !== "video");
+
+  const loginBody = $("dosen-login-tbody");
+  if (loginBody) {
+    const filtered = cachedLoginLogs.filter((l) =>
+      `${l.nim || ""} ${l.nama || ""} ${l.role || ""} ${l.perangkat || ""}`.toLowerCase().includes(query)
+    );
+    loginBody.innerHTML = filtered.length
+      ? filtered
+          .map(
+            (l) => `
+          <tr>
+            <td>${l.waktu || "-"}</td>
+            <td><strong>${l.nim || "-"}</strong></td>
+            <td>${l.nama || "-"}</td>
+            <td><span class="badge ${l.role === "dosen" ? "badge-yellow" : "badge-blue"}">${l.role || "-"}</span></td>
+            <td>${l.perangkat || "-"}</td>
+          </tr>`
+          )
+          .join("")
+      : `<tr><td colspan="5" style="text-align:center;">Belum ada data Log Login.</td></tr>`;
+  }
+
+  const videoBody = $("dosen-video-tbody");
+  if (videoBody) {
+    const filtered = cachedVideoLogs.filter((v) =>
+      `${v.nim || ""} ${v.nama || ""} ${v.pertemuan || ""} ${v.judulMateri || ""}`.toLowerCase().includes(query)
+    );
+    videoBody.innerHTML = filtered.length
+      ? filtered
+          .map(
+            (v) => `
+          <tr>
+            <td>${v.waktuCatat || "-"}</td>
+            <td><strong>${v.nim || "-"}</strong></td>
+            <td>${v.nama || "-"}</td>
+            <td>${v.pertemuan || "-"}</td>
+            <td>${v.judulMateri || "-"}</td>
+            <td>${v.waktuMulai || "-"}</td>
+            <td>${v.waktuSelesai || "-"}</td>
+            <td><span class="log-highlight-pill">${v.durasiDetik ?? 0} dtk</span></td>
+            <td><span class="log-highlight-pill">${v.posisiDetikTerakhir ?? 0} dtk</span></td>
+          </tr>`
+          )
+          .join("")
+      : `<tr><td colspan="9" style="text-align:center;">Belum ada data Log Video.</td></tr>`;
+  }
+}
+
 export async function loadDosenContent(notify) {
   if ($("dosen-tugas-list")) $("dosen-tugas-list").innerHTML = `<div class="empty-state-box">Memuat data mahasiswa...</div>`;
   if ($("dosen-materi-list")) $("dosen-materi-list").innerHTML = `<div class="empty-state-box">Memuat daftar materi...</div>`;
@@ -836,6 +897,9 @@ export async function loadDosenContent(notify) {
       renderDosenMateriList(res.materiList, notify);
       renderDosenTugasList(res.tugasList, notify);
       renderDosenGameTable(res.scoreList);
+      cachedLoginLogs = res.loginList || [];
+      cachedVideoLogs = res.videoList || [];
+      renderDosenLogAktivitas();
     } else {
       notify?.(`✕ ${res.message || "Gagal memuat data dosen."}`);
     }
@@ -945,6 +1009,8 @@ export function initDashboardUI({ onLogout, notify }) {
   });
 
   $("btn-cancel-edit-materi")?.addEventListener("click", resetMateriForm);
+  $("log-search-input")?.addEventListener("input", renderDosenLogAktivitas);
+  $("log-type-filter")?.addEventListener("change", renderDosenLogAktivitas);
 
   $("form-add-materi")?.addEventListener("submit", async (e) => {
     e.preventDefault();
