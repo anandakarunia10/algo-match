@@ -1103,3 +1103,91 @@ body.lms-in-dashboard .main-wrapper {
     padding: 14px;
   }
 }
+
+.lms-main-content .form-group {
+  margin-bottom: 14px;
+}
+
+.lms-main-content .form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.lms-main-content .form-input,
+.lms-main-content select.form-input,
+.lms-main-content textarea.form-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  background-color: #F8FAFC;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #0F172A;
+  transition: all 0.2s ease;
+}
+
+.lms-main-content .form-input:focus,
+.lms-main-content select.form-input:focus,
+.lms-main-content textarea.form-input:focus {
+  border-color: #2563EB;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  outline: none;
+}
+
+.lms-main-content textarea.form-input {
+  min-height: 92px;
+  resize: vertical;
+}
+
+#panel-dosen-materi .bukti-layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 420px) 1fr;
+  align-items: start;
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  #panel-dosen-materi .bukti-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+#dosen-materi-list,
+#dosen-tugas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#dosen-materi-list > div,
+#dosen-tugas-list > div {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.dosen-materi-actions,
+.dosen-grade-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table thead th {
+  background-color: #F1F5F9;
+}
