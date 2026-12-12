@@ -171,6 +171,9 @@
   .sb-grid {
     grid-template-columns: 1fr;
   }
+  .sb-card {
+    padding: 16px;
+  }
   .sb-search-input {
     max-width: 100%;
   }

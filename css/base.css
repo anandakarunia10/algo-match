@@ -39,7 +39,12 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+img, video, iframe {
+  max-width: 100%;
 }
 
 code, pre, .font-mono {
@@ -213,5 +218,22 @@ code, pre, .font-mono {
 
   .main-wrapper {
     padding: 20px 0 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-inner {
+    gap: 8px;
+  }
+
+  .navbar-actions {
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .navbar-actions .btn {
+    padding: 7px 10px;
+    font-size: 0.78rem;
   }
 }

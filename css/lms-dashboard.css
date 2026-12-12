@@ -665,6 +665,31 @@ body.lms-in-dashboard .main-wrapper {
   }
 }
 
+@media (max-width: 640px) {
+  #lms-materi-grid.grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .history-item,
+  .submission-item,
+  .material-item,
+  .tugas-card-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
+
 #lms-materi-grid.grid-3 {
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
 }

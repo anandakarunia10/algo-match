@@ -58,17 +58,20 @@ function switchAuthTab(mode) {
   const tabReg = document.getElementById("tab-register");
   const formLogin = document.getElementById("form-login");
   const formReg = document.getElementById("form-register");
+  const authTitle = document.getElementById("auth-title");
 
   if (mode === "login") {
-    tabLogin?.classList.add("active");
-    tabReg?.classList.remove("active");
+    tabLogin?.classList.add("hidden");
+    tabReg?.classList.remove("hidden");
     formLogin?.classList.remove("hidden");
     formReg?.classList.add("hidden");
+    if (authTitle) authTitle.textContent = "Masuk ke Kelas Digital";
   } else {
-    tabReg?.classList.add("active");
-    tabLogin?.classList.remove("active");
+    tabReg?.classList.add("hidden");
+    tabLogin?.classList.remove("hidden");
     formReg?.classList.remove("hidden");
     formLogin?.classList.add("hidden");
+    if (authTitle) authTitle.textContent = "Daftar Akun Baru";
   }
 }
 
@@ -93,6 +96,24 @@ export function initAuthUI({ onLoginSuccess, notify }) {
   ["login-nim", "login-password"].forEach((id) => {
     document.getElementById(id)?.addEventListener("input", () => {
       setLoginInputError(false);
+    });
+  });
+
+  document.querySelectorAll("[data-clear]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.clear);
+      if (!target) return;
+      target.value = "";
+      target.focus();
+      target.dispatchEvent(new Event("input"));
+    });
+  });
+
+  document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.togglePw);
+      if (!target) return;
+      target.type = target.type === "password" ? "text" : "password";
     });
   });
 

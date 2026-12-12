@@ -500,12 +500,13 @@
   animation: fadeSlideIn 0.25s ease;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .algo-menu-grid {
     grid-template-columns: 1fr;
   }
 
+  .card,
   .algo-menu-card {
-    padding: 24px;
+    padding: 16px;
   }
 }
