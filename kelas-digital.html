@@ -500,22 +500,22 @@
             <p class="lms-muted-text">Pantau riwayat akses masuk dan durasi tontonan materi video mahasiswa.</p>
           </div>
 
-          <div class="game-stats-grid" style="margin-bottom: 20px;">
-            <div class="stat-box log-stat-blue">
-              <span class="stat-label">Total Log Login</span>
-              <strong class="stat-value text-blue" id="log-stat-login">0 Sesi</strong>
+          <div class="card log-unified-card">
+            <div class="game-stats-grid log-stats-row">
+              <div class="stat-box log-stat-blue">
+                <span class="stat-label">Total Log Login</span>
+                <strong class="stat-value text-blue" id="log-stat-login">0 Sesi</strong>
+              </div>
+              <div class="stat-box log-stat-yellow">
+                <span class="stat-label">Total Log Video</span>
+                <strong class="stat-value" id="log-stat-video">0 Sesi</strong>
+              </div>
+              <div class="stat-box log-stat-blue">
+                <span class="stat-label">Total Durasi Tonton</span>
+                <strong class="stat-value text-blue" id="log-stat-durasi">0 dtk</strong>
+              </div>
             </div>
-            <div class="stat-box log-stat-yellow">
-              <span class="stat-label">Total Log Video</span>
-              <strong class="stat-value" id="log-stat-video">0 Sesi</strong>
-            </div>
-            <div class="stat-box log-stat-blue">
-              <span class="stat-label">Total Durasi Tonton</span>
-              <strong class="stat-value text-blue" id="log-stat-durasi">0 dtk</strong>
-            </div>
-          </div>
 
-          <div class="card log-filter-card" style="margin-bottom: 20px;">
             <div class="log-filter-bar">
               <input type="text" id="log-search-input" class="form-input" placeholder="Cari NIM, nama, atau judul materi..." />
               <select id="log-type-filter" class="form-input">
@@ -523,44 +523,44 @@
                 <option value="video">Log Video</option>
               </select>
             </div>
-          </div>
 
-          <div id="log-login-card" class="card">
-            <div class="table-responsive">
-              <table class="lms-table">
-                <thead>
-                  <tr>
-                    <th>Waktu</th>
-                    <th>NIM / ID</th>
-                    <th>Nama</th>
-                    <th>Role</th>
-                    <th>Perangkat</th>
-                  </tr>
-                </thead>
-                <tbody id="dosen-login-tbody"></tbody>
-              </table>
+            <div id="log-login-card" class="log-table-section">
+              <div class="table-responsive">
+                <table class="lms-table">
+                  <thead>
+                    <tr>
+                      <th>Waktu</th>
+                      <th>NIM / ID</th>
+                      <th>Nama</th>
+                      <th>Role</th>
+                      <th>Perangkat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dosen-login-tbody"></tbody>
+                </table>
+              </div>
             </div>
-          </div>
 
-          <div id="log-video-card" class="card hidden">
-            <div class="table-responsive">
-              <table class="lms-table">
-                <thead>
-                  <tr>
-                    <th>Waktu Catat</th>
-                    <th>NIM</th>
-                    <th>Nama</th>
-                    <th>Pertemuan</th>
-                    <th>Judul Materi</th>
-                    <th>Waktu Mulai</th>
-                    <th>Waktu Selesai</th>
-                    <th>Durasi (dtk)</th>
-                    <th>Posisi Terakhir (dtk)</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="dosen-video-tbody"></tbody>
-              </table>
+            <div id="log-video-card" class="log-table-section hidden">
+              <div class="table-responsive">
+                <table class="lms-table">
+                  <thead>
+                    <tr>
+                      <th>Waktu Catat</th>
+                      <th>NIM</th>
+                      <th>Nama</th>
+                      <th>Pertemuan</th>
+                      <th>Judul Materi</th>
+                      <th>Waktu Mulai</th>
+                      <th>Waktu Selesai</th>
+                      <th>Durasi (dtk)</th>
+                      <th>Posisi Terakhir (dtk)</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dosen-video-tbody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>

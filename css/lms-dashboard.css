@@ -1252,18 +1252,37 @@ body.lms-in-dashboard .main-wrapper {
   display: inline-flex;
 }
 
+.log-unified-card {
+  padding: 20px;
+  border: 1px solid #E2E8F0;
+  border-top: 4px solid #2563EB;
+}
+
+.log-stats-row {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
 .log-stat-blue {
-  border-top: 3px solid #2563EB;
+  border: 1px solid #E2E8F0;
+  background-color: #F8FAFC;
 }
 
 .log-stat-yellow {
-  border-top: 3px solid #F59E0B;
+  border: 1px solid #E2E8F0;
+  background-color: #FFFBEB;
+}
+
+.log-stat-yellow .stat-value {
+  color: #D97706;
 }
 
 .log-filter-bar {
   display: grid;
   grid-template-columns: 1fr 220px;
   gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 @media (max-width: 640px) {
@@ -1272,8 +1291,8 @@ body.lms-in-dashboard .main-wrapper {
   }
 }
 
-#panel-dosen-log-aktivitas .card {
-  border-top: 4px solid #2563EB;
+.log-table-section {
+  padding-top: 16px;
 }
 
 #panel-dosen-log-aktivitas .table-responsive table thead th {
