@@ -827,9 +827,86 @@ function renderDosenGameTable(list) {
     .join("");
 }
 
-function renderDosenLogAktivitas() {
+function syncLogQuickFilterOptions() {
+  const type = $("log-type-filter")?.value || "login";
+  const isLogin = type === "login";
+  $("log-device-filter")?.classList.toggle("hidden", !isLogin);
+  $("log-role-filter")?.classList.toggle("hidden", !isLogin);
+  $("log-quick-filter")?.classList.toggle("hidden", isLogin);
+}
+
+function getFilteredLogs() {
   const query = ($("log-search-input")?.value || "").trim().toLowerCase();
   const type = $("log-type-filter")?.value || "login";
+  const device = $("log-device-filter")?.value || "";
+  const role = $("log-role-filter")?.value || "";
+  const quick = $("log-quick-filter")?.value || "";
+
+  if (type === "login") {
+    return {
+      type,
+      rows: cachedLoginLogs.filter((l) => {
+        const matchQuery = `${l.nim || ""} ${l.nama || ""} ${l.role || ""} ${l.perangkat || ""}`.toLowerCase().includes(query);
+        const matchDevice = !device || l.perangkat === device;
+        const matchRole = !role || l.role === role;
+        return matchQuery && matchDevice && matchRole;
+      }),
+    };
+  }
+
+  return {
+    type,
+    rows: cachedVideoLogs.filter((v) => {
+      const matchQuery = `${v.nim || ""} ${v.nama || ""} ${v.pertemuan || ""} ${v.judulMateri || ""}`.toLowerCase().includes(query);
+      const isDone = Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED";
+      const statusLabel = isDone ? "Tuntas" : "Sebagian";
+      const matchQuick = !quick || statusLabel === quick;
+      return matchQuery && matchQuick;
+    }),
+  };
+}
+
+function exportFilteredLogsToCsv() {
+  const { type, rows } = getFilteredLogs();
+  const esc = (val) => {
+    const s = String(val ?? "");
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const headers =
+    type === "login"
+      ? ["Waktu", "NIM / ID", "Nama", "Role", "Perangkat"]
+      : ["Waktu Catat", "NIM", "Nama", "Pertemuan", "Judul Materi", "Waktu Mulai", "Waktu Selesai", "Durasi (dtk)", "Posisi Terakhir (dtk)", "Status"];
+  const dataRows =
+    type === "login"
+      ? rows.map((l) => [l.timestamp || l.waktu || l.waktuLogin || l.Timestamp || "-", l.nim || "-", l.nama || "-", l.role || "-", l.perangkat || "-"])
+      : rows.map((v) => {
+          const isDone = Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED";
+          return [
+            v.timestampCatat || v.timestamp || v.waktuCatat || "-",
+            v.nim || "-",
+            v.nama || "-",
+            v.pertemuan || "-",
+            v.judulMateri || "-",
+            v.waktuMulai || "-",
+            v.waktuSelesai || "-",
+            v.durasiDetik ?? 0,
+            v.posisiDetikTerakhir ?? 0,
+            isDone ? "Tuntas" : "Sebagian",
+          ];
+        });
+  const csv = [headers, ...dataRows].map((r) => r.map(esc).join(",")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `algo-lms-log-${type}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function renderDosenLogAktivitas() {
+  syncLogQuickFilterOptions();
+  const { type, rows } = getFilteredLogs();
 
   $("log-stat-login").textContent = `${cachedLoginLogs.length} Sesi`;
   $("log-stat-video").textContent = `${cachedVideoLogs.length} Sesi`;
@@ -840,16 +917,13 @@ function renderDosenLogAktivitas() {
   $("log-video-card")?.classList.toggle("hidden", type !== "video");
 
   const loginBody = $("dosen-login-tbody");
-  if (loginBody) {
-    const filtered = cachedLoginLogs.filter((l) =>
-      `${l.nim || ""} ${l.nama || ""} ${l.role || ""} ${l.perangkat || ""}`.toLowerCase().includes(query)
-    );
-    loginBody.innerHTML = filtered.length
-      ? filtered
+  if (loginBody && type === "login") {
+    loginBody.innerHTML = rows.length
+      ? rows
           .map(
             (l) => `
           <tr>
-            <td>${l.waktu || "-"}</td>
+            <td>${l.timestamp || l.waktu || l.waktuLogin || l.Timestamp || "-"}</td>
             <td><strong>${l.nim || "-"}</strong></td>
             <td>${l.nama || "-"}</td>
             <td><span class="badge ${l.role === "dosen" ? "badge-yellow" : "badge-blue"}">${l.role || "-"}</span></td>
@@ -861,12 +935,9 @@ function renderDosenLogAktivitas() {
   }
 
   const videoBody = $("dosen-video-tbody");
-  if (videoBody) {
-    const filtered = cachedVideoLogs.filter((v) =>
-      `${v.nim || ""} ${v.nama || ""} ${v.pertemuan || ""} ${v.judulMateri || ""}`.toLowerCase().includes(query)
-    );
-    videoBody.innerHTML = filtered.length
-      ? filtered
+  if (videoBody && type === "video") {
+    videoBody.innerHTML = rows.length
+      ? rows
           .map(
             (v) => {
               const isDone = Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED";
@@ -1018,7 +1089,14 @@ export function initDashboardUI({ onLogout, notify }) {
 
   $("btn-cancel-edit-materi")?.addEventListener("click", resetMateriForm);
   $("log-search-input")?.addEventListener("input", renderDosenLogAktivitas);
-  $("log-type-filter")?.addEventListener("change", renderDosenLogAktivitas);
+  $("log-type-filter")?.addEventListener("change", () => {
+    if ($("log-quick-filter")) $("log-quick-filter").value = "";
+    renderDosenLogAktivitas();
+  });
+  $("log-device-filter")?.addEventListener("change", renderDosenLogAktivitas);
+  $("log-role-filter")?.addEventListener("change", renderDosenLogAktivitas);
+  $("log-quick-filter")?.addEventListener("change", renderDosenLogAktivitas);
+  $("btn-export-log-csv")?.addEventListener("click", exportFilteredLogsToCsv);
 
   $("form-add-materi")?.addEventListener("submit", async (e) => {
     e.preventDefault();

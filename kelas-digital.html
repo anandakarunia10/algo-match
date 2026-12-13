@@ -522,6 +522,22 @@
                 <option value="login">Log Login</option>
                 <option value="video">Log Video</option>
               </select>
+              <select id="log-device-filter" class="form-input">
+                <option value="">Semua Perangkat</option>
+                <option value="Mobile">Mobile</option>
+                <option value="Desktop">Desktop</option>
+              </select>
+              <select id="log-role-filter" class="form-input">
+                <option value="">Semua Role</option>
+                <option value="mahasiswa">Mahasiswa</option>
+                <option value="dosen">Dosen</option>
+              </select>
+              <select id="log-quick-filter" class="form-input hidden">
+                <option value="">Semua Status</option>
+                <option value="Tuntas">Status: Tuntas</option>
+                <option value="Sebagian">Status: Sebagian</option>
+              </select>
+              <button type="button" id="btn-export-log-csv" class="btn btn-secondary btn-sm">Export CSV</button>
             </div>
 
             <div id="log-login-card" class="log-table-section">
