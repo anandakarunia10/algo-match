@@ -10,6 +10,7 @@ import {
   apiDeleteMateri,
   apiGradeTugas,
   apiLogVideo,
+  flushVideoLogQueue,
 } from "./lms-api.js";
 
 let cachedDosenMateri = [];
@@ -201,6 +202,7 @@ function flushVideoSession(row) {
     waktuSelesai: formatLocalDateTime(new Date()),
     durasiDetik: s.durasiDetik,
     posisiDetikTerakhir: s.posisiDetikTerakhir,
+    selesai: !!s.ended,
   }).catch(() => {});
 }
 
@@ -242,6 +244,7 @@ function startVideoSession(row, user) {
               session.posisiDetikTerakhir = Math.round(session.player.getCurrentTime() || 0);
             }
             if (ev.data === YT.PlayerState.ENDED) {
+              session.ended = true;
               flushVideoSession(row);
             }
           }
@@ -865,9 +868,11 @@ function renderDosenLogAktivitas() {
     videoBody.innerHTML = filtered.length
       ? filtered
           .map(
-            (v) => `
+            (v) => {
+              const isDone = Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED";
+              return `
           <tr>
-            <td>${v.waktuCatat || "-"}</td>
+            <td>${v.timestampCatat || v.timestamp || v.waktuCatat || "-"}</td>
             <td><strong>${v.nim || "-"}</strong></td>
             <td>${v.nama || "-"}</td>
             <td>${v.pertemuan || "-"}</td>
@@ -876,10 +881,12 @@ function renderDosenLogAktivitas() {
             <td>${v.waktuSelesai || "-"}</td>
             <td><span class="log-highlight-pill">${v.durasiDetik ?? 0} dtk</span></td>
             <td><span class="log-highlight-pill">${v.posisiDetikTerakhir ?? 0} dtk</span></td>
-          </tr>`
+            <td><span class="badge ${isDone ? "badge-green" : "badge-yellow"}">${isDone ? "Tuntas" : "Sebagian"}</span></td>
+          </tr>`;
+            }
           )
           .join("")
-      : `<tr><td colspan="9" style="text-align:center;">Belum ada data Log Video.</td></tr>`;
+      : `<tr><td colspan="10" style="text-align:center;">Belum ada data Log Video.</td></tr>`;
   }
 }
 
@@ -970,10 +977,11 @@ export function initDashboardUI({ onLogout, notify }) {
   $("btn-mobile-sidebar")?.addEventListener("click", () => toggleMobileSidebar());
   $("sidebar-backdrop")?.addEventListener("click", () => toggleMobileSidebar(true));
 
-  $("btn-refresh-lms")?.addEventListener("click", () => {
+  $("btn-refresh-lms")?.addEventListener("click", async () => {
     const user = getSession();
     if (!user) return;
     notify("Menyinkronkan data terbaru...");
+    await flushVideoLogQueue();
     loadDashboardContent(user, notify);
   });
 

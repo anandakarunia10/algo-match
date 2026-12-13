@@ -46,8 +46,43 @@ export async function apiGetDashboardData(nim) {
   return postToWebhook({ action: "get_dashboard", nim });
 }
 
+const VIDEO_LOG_QUEUE_KEY = "algo_lms_video_log_queue";
+
+function getVideoLogQueue() {
+  try {
+    return JSON.parse(localStorage.getItem(VIDEO_LOG_QUEUE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+export async function flushVideoLogQueue() {
+  const queue = getVideoLogQueue();
+  if (!queue.length) return;
+  const remaining = [];
+  for (const item of queue) {
+    try {
+      const res = await postToWebhook({ action: "log_video", ...item });
+      if (res?.status !== "success") remaining.push(item);
+    } catch {
+      remaining.push(item);
+    }
+  }
+  localStorage.setItem(VIDEO_LOG_QUEUE_KEY, JSON.stringify(remaining));
+}
+
 export async function apiLogVideo(payload) {
-  return postToWebhook({ action: "log_video", ...payload });
+  await flushVideoLogQueue();
+  try {
+    const res = await postToWebhook({ action: "log_video", ...payload });
+    if (res?.status !== "success") throw new Error(res?.message || "Failed");
+    return res;
+  } catch (err) {
+    const queue = getVideoLogQueue();
+    queue.push(payload);
+    localStorage.setItem(VIDEO_LOG_QUEUE_KEY, JSON.stringify(queue));
+    throw err;
+  }
 }
 
 export async function apiSubmitEvaluasi({ nim, nama, skor }) {
