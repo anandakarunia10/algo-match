@@ -24,7 +24,40 @@ function showToast(message) {
   toast._timer = setTimeout(() => toast.classList.add("hidden"), 3500);
 }
 
+function initThemeToggle() {
+  const syncButtons = (isDark) => {
+    document.querySelectorAll(".btn-theme-toggle").forEach((btn) => {
+      btn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+    });
+  };
+  syncButtons(document.documentElement.getAttribute("data-theme") === "dark");
+  window.addEventListener("storage", (e) => {
+    if (e.key !== "algo_lms_theme") return;
+    const isDark = e.newValue === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    syncButtons(isDark);
+  });
+  document.querySelectorAll(".btn-theme-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextDark = document.documentElement.getAttribute("data-theme") !== "dark";
+      if (nextDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("algo_lms_theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("algo_lms_theme", "light");
+      }
+      syncButtons(nextDark);
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initThemeToggle();
   initAuthUI({
     onLoginSuccess: (user) => showDashboardView(user, showToast),
     notify: showToast,

@@ -11,6 +11,11 @@
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/lms-auth.css" />
   <link rel="stylesheet" href="css/lms-dashboard.css" />
+  <script>
+    if (localStorage.getItem("algo_lms_theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
 </head>
 <body>
   <header class="top-navbar">
@@ -28,6 +33,7 @@
       </a>
 
       <div class="navbar-actions">
+        <button type="button" class="btn btn-secondary btn-sm btn-theme-toggle" aria-label="Ganti Tema">🌙 Dark</button>
         <a href="index.html" class="btn btn-primary btn-sm">Menu Pembelajaran</a>
       </div>
     </div>
@@ -207,6 +213,7 @@
         </div>
 
         <div class="sidebar-footer">
+          <button type="button" class="sidebar-footer-btn btn-theme-toggle" aria-label="Ganti Tema">🌙 Dark</button>
           <button type="button" id="btn-refresh-lms" class="sidebar-footer-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
             <span>Sinkron Data</span>
