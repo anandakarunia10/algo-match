@@ -611,6 +611,17 @@
     </section>
   </main>
 
+  <div id="logout-confirm-modal" class="lms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
+    <div class="lms-modal-card">
+      <h2 id="logout-modal-title" class="lms-modal-title">Konfirmasi Keluar</h2>
+      <p class="lms-modal-desc">Apakah kamu yakin ingin keluar dari sesi?</p>
+      <div class="lms-modal-actions">
+        <button type="button" id="btn-logout-cancel" class="btn btn-secondary btn-sm">Batal</button>
+        <button type="button" id="btn-logout-confirm" class="btn btn-primary btn-sm">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-notification" class="toast hidden" role="status"></div>
 
   <script type="module" src="js/lms/lms-main.js"></script>

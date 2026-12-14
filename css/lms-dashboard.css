@@ -1504,3 +1504,62 @@ body.lms-in-dashboard .main-wrapper {
 [data-theme="dark"] #eval-quiz-container p {
   color: #F8FAFC;
 }
+
+.lms-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9998;
+}
+
+.lms-modal.hidden {
+  display: none;
+}
+
+.lms-modal-card {
+  width: 100%;
+  max-width: 380px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-top: 4px solid #2563EB;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.lms-modal-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 6px;
+}
+
+.lms-modal-desc {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 18px;
+}
+
+.lms-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+[data-theme="dark"] .lms-modal-card {
+  background-color: #1E293B;
+  border-color: #334155;
+  border-top-color: #F59E0B;
+}
+
+[data-theme="dark"] .lms-modal-title {
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .lms-modal-desc {
+  color: #CBD5E1;
+}

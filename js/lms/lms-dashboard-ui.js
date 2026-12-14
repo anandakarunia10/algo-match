@@ -1226,7 +1226,25 @@ export function initDashboardUI({ onLogout, notify }) {
     }
   });
 
+  const logoutModal = $("logout-confirm-modal");
+  const closeLogoutModal = () => logoutModal?.classList.add("hidden");
+
   $("btn-lms-logout")?.addEventListener("click", () => {
+    logoutModal?.classList.remove("hidden");
+  });
+
+  $("btn-logout-cancel")?.addEventListener("click", closeLogoutModal);
+  logoutModal?.addEventListener("click", (e) => {
+    if (e.target === logoutModal) closeLogoutModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && logoutModal && !logoutModal.classList.contains("hidden")) {
+      closeLogoutModal();
+    }
+  });
+
+  $("btn-logout-confirm")?.addEventListener("click", () => {
+    closeLogoutModal();
     clearSession();
     localStorage.removeItem("algo_lms_active_tab_mhs");
     localStorage.removeItem("algo_lms_active_tab_dosen");
