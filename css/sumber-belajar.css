@@ -4,10 +4,9 @@
 
 .sb-toolbar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
   margin-bottom: 24px;
 }
 
@@ -15,10 +14,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
 }
 
 .sb-filter-btn {
+  flex: 0 0 auto;
   padding: 9px 16px;
   border-radius: 999px;
   border: 1px solid var(--border-color);
@@ -43,8 +45,47 @@
 }
 
 .sb-search-input {
-  max-width: 300px;
-  background-color: #FFFFFF;
+  flex: 0 1 250px;
+  min-width: 180px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--bg-primary);
+  color: var(--dark-navy);
+}
+
+.sb-search-input:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  outline: none;
+}
+
+.sb-search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.sb-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.sb-search-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sb-search-controls #sb-reset-filters {
+  height: 38px;
+  white-space: nowrap;
+}
+
+.sb-filter-count {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .sb-grid {
@@ -91,7 +132,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-wrap: wrap;
   margin-top: auto;
+}
+
+.btn-sb-expand {
+  flex: 1 1 180px;
+}
+
+.btn-sb-copy {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 12px;
+  margin-left: auto;
+  white-space: nowrap;
 }
 
 .sb-empty-state {
@@ -173,9 +227,6 @@
   }
   .sb-card {
     padding: 16px;
-  }
-  .sb-search-input {
-    max-width: 100%;
   }
   .sb-modal {
     padding: 10px;

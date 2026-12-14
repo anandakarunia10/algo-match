@@ -51,12 +51,16 @@
           <button type="button" class="sb-filter-btn" data-filter="Interaktif">Infografis &amp; Interaktif</button>
         </div>
 
-        <input
-          type="search"
-          id="sb-search-input"
-          class="form-input sb-search-input"
-          placeholder="Cari judul atau topik materi..."
-        />
+        <div class="sb-search-controls">
+          <input
+            type="search"
+            id="sb-search-input"
+            class="form-input sb-search-input"
+            placeholder="Cari judul atau topik materi..."
+          />
+          <button type="button" id="sb-reset-filters" class="btn btn-secondary btn-sm hidden">Reset Filter</button>
+          <span id="sb-filter-count" class="sb-filter-count" aria-live="polite">Menampilkan 0 dari 0 data</span>
+        </div>
       </div>
 
       <div id="sb-materi-grid" class="sb-grid">

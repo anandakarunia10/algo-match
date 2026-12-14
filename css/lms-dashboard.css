@@ -1295,6 +1295,12 @@ body.lms-in-dashboard .main-wrapper {
   min-width: 150px;
 }
 
+.log-filter-count {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
 .log-table-section {
   padding-top: 16px;
 }

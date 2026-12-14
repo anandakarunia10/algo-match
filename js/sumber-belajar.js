@@ -65,6 +65,34 @@ function closeFullscreenModal() {
   if ($("sb-modal-iframe")) $("sb-modal-iframe").src = "";
 }
 
+function copyTextFallback(text) {
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  try {
+    textarea.focus();
+    textarea.select();
+    return document.execCommand("copy");
+  } finally {
+    textarea.remove();
+  }
+}
+
+async function copyTextToClipboard(text) {
+  if (typeof navigator.clipboard?.writeText === "function") {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return copyTextFallback(text);
+    }
+  }
+  return copyTextFallback(text);
+}
+
 function renderResources() {
   const grid = $("sb-materi-grid");
   if (!grid) return;
@@ -79,6 +107,9 @@ function renderResources() {
       item.pertemuan.toLowerCase().includes(keyword);
     return matchCategory && matchSearch;
   });
+
+  $("sb-filter-count").textContent = `Menampilkan ${filtered.length} dari ${allResources.length} data`;
+  $("sb-reset-filters")?.classList.toggle("hidden", activeFilter === "all" && !searchQuery);
 
   if (!filtered.length) {
     grid.innerHTML = `<div class="sb-empty-state">Tidak ada materi yang sesuai dengan filter atau kata kunci pencarian.</div>`;
@@ -112,8 +143,11 @@ function renderResources() {
           </div>
           ${embedBlock}
           <div class="sb-card-actions">
-            <button type="button" class="btn btn-primary btn-full btn-sb-expand" data-idx="${idx}">
+            <button type="button" class="btn btn-primary btn-sb-expand" data-idx="${idx}">
               Perbesar Tampilan
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm btn-sb-copy" data-idx="${idx}">
+              Salin Judul / Link
             </button>
           </div>
         </article>`;
@@ -124,6 +158,29 @@ function renderResources() {
     btn.addEventListener("click", () => {
       const item = filtered[Number(btn.dataset.idx)];
       if (item) openFullscreenModal(item);
+    });
+  });
+
+  grid.querySelectorAll(".btn-sb-copy").forEach((btn) => {
+    let resetTimeout;
+    btn.addEventListener("click", async (event) => {
+      event.stopPropagation();
+      const item = filtered[Number(btn.dataset.idx)];
+      if (!item) return;
+
+      const link = String(item.link || "").trim();
+      const text = link && link !== "#" ? link : String(item.judul || "");
+      try {
+        const copied = await copyTextToClipboard(text);
+        btn.textContent = copied ? "Tersalin!" : "Gagal menyalin";
+      } catch {
+        btn.textContent = "Gagal menyalin";
+      }
+
+      clearTimeout(resetTimeout);
+      resetTimeout = window.setTimeout(() => {
+        btn.textContent = "Salin Judul / Link";
+      }, 1800);
     });
   });
 }
@@ -140,6 +197,15 @@ async function initSumberBelajar() {
 
   $("sb-search-input")?.addEventListener("input", (e) => {
     searchQuery = e.target.value.trim();
+    renderResources();
+  });
+  $("sb-reset-filters")?.addEventListener("click", () => {
+    activeFilter = "all";
+    searchQuery = "";
+    $("sb-search-input").value = "";
+    document.querySelectorAll(".sb-filter-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.filter === "all");
+    });
     renderResources();
   });
 
