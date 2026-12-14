@@ -16,6 +16,7 @@ import {
 let cachedDosenMateri = [];
 let cachedLoginLogs = [];
 let cachedVideoLogs = [];
+let cachedDosenSnapshot = {};
 const $ = (id) => document.getElementById(id);
 
 const EVAL_QUESTIONS = [
@@ -830,9 +831,70 @@ function renderDosenGameTable(list) {
 function syncLogQuickFilterOptions() {
   const type = $("log-type-filter")?.value || "login";
   const isLogin = type === "login";
+  const isVideo = type === "video";
   $("log-device-filter")?.classList.toggle("hidden", !isLogin);
   $("log-role-filter")?.classList.toggle("hidden", !isLogin);
-  $("log-quick-filter")?.classList.toggle("hidden", isLogin);
+  $("log-quick-filter")?.classList.toggle("hidden", !isVideo);
+}
+
+function buildRekapMahasiswa(data) {
+  const norm = (v) => String(v || "").trim().toLowerCase();
+  const logins = Array.isArray(data.loginList) ? data.loginList : [];
+  const videos = Array.isArray(data.videoList) ? data.videoList : [];
+  const tugas = Array.isArray(data.tugasList) ? data.tugasList : [];
+  const scores = Array.isArray(data.scoreList) ? data.scoreList : [];
+  const users = Array.isArray(data.userList) ? data.userList : Array.isArray(data.mahasiswaList) ? data.mahasiswaList : [];
+
+  const map = new Map();
+  const ensure = (nimRaw, namaRaw) => {
+    const key = norm(nimRaw);
+    if (!key) return null;
+    if (!map.has(key)) {
+      map.set(key, {
+        nim: String(nimRaw || "").trim(),
+        nama: String(namaRaw || "-").trim() || "-",
+        loginTerakhir: "-",
+        durasiVideo: 0,
+        sesiVideo: 0,
+        tuntasVideo: 0,
+        tugasCount: 0,
+        skorAlgo: null,
+      });
+    } else if (namaRaw && map.get(key).nama === "-") {
+      map.get(key).nama = String(namaRaw).trim();
+    }
+    return map.get(key);
+  };
+
+  users.filter((u) => !u.role || norm(u.role) === "mahasiswa").forEach((u) => ensure(u.nim, u.nama));
+  logins.forEach((l) => {
+    if (l.role && norm(l.role) !== "mahasiswa") return;
+    const entry = ensure(l.nim, l.nama);
+    if (entry && entry.loginTerakhir === "-") {
+      entry.loginTerakhir = l.timestamp || l.waktu || l.waktuLogin || l.Timestamp || "-";
+    }
+  });
+  videos.forEach((v) => {
+    const entry = ensure(v.nim, v.nama);
+    if (!entry) return;
+    entry.sesiVideo += 1;
+    entry.durasiVideo += Number(v.durasiDetik) || 0;
+    if (Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED") {
+      entry.tuntasVideo += 1;
+    }
+  });
+  tugas.forEach((t) => {
+    const entry = ensure(t.nim, t.nama);
+    if (entry) entry.tugasCount += 1;
+  });
+  scores.forEach((s) => {
+    const entry = ensure(s.nim, s.nama);
+    if (!entry) return;
+    const val = Number(s.totalScore ?? s.total ?? 0);
+    if (entry.skorAlgo === null || val > entry.skorAlgo) entry.skorAlgo = val;
+  });
+
+  return Array.from(map.values());
 }
 
 function getFilteredLogs() {
@@ -851,6 +913,14 @@ function getFilteredLogs() {
         const matchRole = !role || l.role === role;
         return matchQuery && matchDevice && matchRole;
       }),
+    };
+  }
+
+  if (type === "rekap") {
+    const allRekap = buildRekapMahasiswa(cachedDosenSnapshot);
+    return {
+      type,
+      rows: allRekap.filter((r) => `${r.nim} ${r.nama}`.toLowerCase().includes(query)),
     };
   }
 
@@ -875,11 +945,15 @@ function exportFilteredLogsToCsv() {
   const headers =
     type === "login"
       ? ["Waktu", "NIM / ID", "Nama", "Role", "Perangkat"]
-      : ["Waktu Catat", "NIM", "Nama", "Pertemuan", "Judul Materi", "Waktu Mulai", "Waktu Selesai", "Durasi (dtk)", "Posisi Terakhir (dtk)", "Status"];
+      : type === "rekap"
+        ? ["NIM", "Nama", "Login Terakhir", "Durasi Video (dtk)", "Sesi / Tuntas", "Progres Tugas", "Skor ALGO MATCH"]
+        : ["Waktu Catat", "NIM", "Nama", "Pertemuan", "Judul Materi", "Waktu Mulai", "Waktu Selesai", "Durasi (dtk)", "Posisi Terakhir (dtk)", "Status"];
   const dataRows =
     type === "login"
       ? rows.map((l) => [l.timestamp || l.waktu || l.waktuLogin || l.Timestamp || "-", l.nim || "-", l.nama || "-", l.role || "-", l.perangkat || "-"])
-      : rows.map((v) => {
+      : type === "rekap"
+        ? rows.map((r) => [r.nim, r.nama, r.loginTerakhir, `${r.durasiVideo} dtk`, `${r.sesiVideo} / ${r.tuntasVideo} Tuntas`, `${r.tugasCount} Tugas`, r.skorAlgo !== null ? r.skorAlgo : "-"])
+        : rows.map((v) => {
           const isDone = Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED";
           return [
             v.timestampCatat || v.timestamp || v.waktuCatat || "-",
@@ -915,6 +989,7 @@ function renderDosenLogAktivitas() {
 
   $("log-login-card")?.classList.toggle("hidden", type !== "login");
   $("log-video-card")?.classList.toggle("hidden", type !== "video");
+  $("log-rekap-card")?.classList.toggle("hidden", type !== "rekap");
 
   const loginBody = $("dosen-login-tbody");
   if (loginBody && type === "login") {
@@ -959,6 +1034,26 @@ function renderDosenLogAktivitas() {
           .join("")
       : `<tr><td colspan="10" style="text-align:center;">Belum ada data Log Video.</td></tr>`;
   }
+
+  const rekapBody = $("dosen-rekap-tbody");
+  if (rekapBody && type === "rekap") {
+    rekapBody.innerHTML = rows.length
+      ? rows
+          .map(
+            (r) => `
+          <tr>
+            <td><strong>${r.nim}</strong></td>
+            <td>${r.nama}</td>
+            <td>${r.loginTerakhir}</td>
+            <td><span class="log-highlight-pill">${r.durasiVideo} dtk</span></td>
+            <td>${r.sesiVideo} sesi (${r.tuntasVideo} Tuntas)</td>
+            <td><span class="badge badge-blue">${r.tugasCount} Tugas</span></td>
+            <td><span class="log-highlight-pill">${r.skorAlgo !== null ? r.skorAlgo : "-"}</span></td>
+          </tr>`
+          )
+          .join("")
+      : `<tr><td colspan="7" style="text-align:center;">Belum ada data Rekap Mahasiswa.</td></tr>`;
+  }
 }
 
 export async function loadDosenContent(notify) {
@@ -977,6 +1072,7 @@ export async function loadDosenContent(notify) {
       renderDosenGameTable(res.scoreList);
       cachedLoginLogs = res.loginList || [];
       cachedVideoLogs = res.videoList || [];
+      cachedDosenSnapshot = res;
       renderDosenLogAktivitas();
     } else {
       notify?.(`✕ ${res.message || "Gagal memuat data dosen."}`);

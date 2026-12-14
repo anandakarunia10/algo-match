@@ -521,6 +521,7 @@
               <select id="log-type-filter" class="form-input">
                 <option value="login">Log Login</option>
                 <option value="video">Log Video</option>
+                <option value="rekap">Rekap Mahasiswa</option>
               </select>
               <select id="log-device-filter" class="form-input">
                 <option value="">Semua Perangkat</option>
@@ -575,6 +576,25 @@
                     </tr>
                   </thead>
                   <tbody id="dosen-video-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="log-rekap-card" class="log-table-section hidden">
+              <div class="table-responsive">
+                <table class="lms-table">
+                  <thead>
+                    <tr>
+                      <th>NIM</th>
+                      <th>Nama</th>
+                      <th>Login Terakhir</th>
+                      <th>Durasi Video</th>
+                      <th>Sesi / Tuntas</th>
+                      <th>Progres Tugas</th>
+                      <th>Skor ALGO MATCH</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dosen-rekap-tbody"></tbody>
                 </table>
               </div>
             </div>
