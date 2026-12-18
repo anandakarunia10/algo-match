@@ -907,6 +907,7 @@ function getFilteredLogs() {
   if (type === "login") {
     return {
       type,
+      total: cachedLoginLogs.length,
       rows: cachedLoginLogs.filter((l) => {
         const matchQuery = `${l.nim || ""} ${l.nama || ""} ${l.role || ""} ${l.perangkat || ""}`.toLowerCase().includes(query);
         const matchDevice = !device || l.perangkat === device;
@@ -920,12 +921,14 @@ function getFilteredLogs() {
     const allRekap = buildRekapMahasiswa(cachedDosenSnapshot);
     return {
       type,
+      total: allRekap.length,
       rows: allRekap.filter((r) => `${r.nim} ${r.nama}`.toLowerCase().includes(query)),
     };
   }
 
   return {
     type,
+    total: cachedVideoLogs.length,
     rows: cachedVideoLogs.filter((v) => {
       const matchQuery = `${v.nim || ""} ${v.nama || ""} ${v.pertemuan || ""} ${v.judulMateri || ""}`.toLowerCase().includes(query);
       const isDone = Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED";
@@ -980,7 +983,15 @@ function exportFilteredLogsToCsv() {
 
 function renderDosenLogAktivitas() {
   syncLogQuickFilterOptions();
-  const { type, rows } = getFilteredLogs();
+  const { type, rows, total } = getFilteredLogs();
+  const hasActiveFilter =
+    !!$("log-search-input")?.value.trim() ||
+    ($("log-type-filter")?.value || "login") !== "login" ||
+    !!$("log-device-filter")?.value ||
+    !!$("log-role-filter")?.value ||
+    !!$("log-quick-filter")?.value;
+  $("log-filter-count").textContent = `Menampilkan ${rows.length} dari ${total} data`;
+  $("btn-reset-log-filters")?.classList.toggle("hidden", !hasActiveFilter);
 
   $("log-stat-login").textContent = `${cachedLoginLogs.length} Sesi`;
   $("log-stat-video").textContent = `${cachedVideoLogs.length} Sesi`;
@@ -1192,6 +1203,14 @@ export function initDashboardUI({ onLogout, notify }) {
   $("log-device-filter")?.addEventListener("change", renderDosenLogAktivitas);
   $("log-role-filter")?.addEventListener("change", renderDosenLogAktivitas);
   $("log-quick-filter")?.addEventListener("change", renderDosenLogAktivitas);
+  $("btn-reset-log-filters")?.addEventListener("click", () => {
+    $("log-search-input").value = "";
+    $("log-type-filter").value = "login";
+    $("log-device-filter").value = "";
+    $("log-role-filter").value = "";
+    $("log-quick-filter").value = "";
+    renderDosenLogAktivitas();
+  });
   $("btn-export-log-csv")?.addEventListener("click", exportFilteredLogsToCsv);
 
   $("form-add-materi")?.addEventListener("submit", async (e) => {
