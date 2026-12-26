@@ -485,6 +485,10 @@
           </div>
 
           <div class="card bank-filter-panel">
+            <div class="bank-toolbar-actions">
+              <button type="button" id="btn-add-bank-question" class="btn btn-primary btn-sm">Tambah Soal</button>
+              <button type="button" id="btn-reset-bank-sample" class="btn btn-secondary btn-sm">Reset ke Data Sampel</button>
+            </div>
             <div class="bank-filter-grid">
               <div class="form-group">
                 <label for="bank-search-input" class="form-label">Cari Soal</label>
@@ -651,6 +655,74 @@
       </div>
     </section>
   </main>
+
+  <div id="bank-question-modal" class="lms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="bank-question-modal-title">
+    <div class="lms-modal-card bank-modal-card">
+      <h2 id="bank-question-modal-title" class="lms-modal-title">Tambah Soal</h2>
+      <p id="bank-question-modal-desc" class="lms-modal-desc">Isi detail soal dan kunci jawaban. Kunci jawaban tidak ditampilkan pada kartu daftar.</p>
+      <form id="form-bank-question">
+        <input type="hidden" id="bank-edit-question-id" value="" />
+        <div class="bank-form-grid">
+          <div class="form-group">
+            <label for="bank-question-id" class="form-label">Question ID</label>
+            <input type="text" id="bank-question-id" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="bank-course-code" class="form-label">Course Code</label>
+            <input type="text" id="bank-course-code" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="bank-topic" class="form-label">Topik</label>
+            <input type="text" id="bank-topic" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="bank-type" class="form-label">Type</label>
+            <input type="text" id="bank-type" class="form-input" value="multiple_choice" required />
+          </div>
+          <div class="form-group">
+            <label for="bank-difficulty" class="form-label">Difficulty</label>
+            <select id="bank-difficulty" class="form-input" required>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bank-points" class="form-label">Points</label>
+            <input type="number" id="bank-points" class="form-input" min="1" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bank-stem" class="form-label">Stem</label>
+          <textarea id="bank-stem" class="form-input" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="bank-options" class="form-label">Options (minimal 2)</label>
+          <textarea id="bank-options" class="form-input" rows="5" placeholder="A|Jawaban pertama&#10;B|Jawaban kedua" required></textarea>
+          <small class="bank-field-help">Tulis satu opsi per baris dengan format ID|Teks.</small>
+        </div>
+        <div class="bank-form-grid">
+          <div class="form-group">
+            <label for="bank-correct-option-id" class="form-label">Correct Option ID</label>
+            <input type="text" id="bank-correct-option-id" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="bank-explanation" class="form-label">Explanation</label>
+            <textarea id="bank-explanation" class="form-input" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="bank-checkbox-grid">
+          <label class="bank-checkbox"><input type="checkbox" id="bank-shuffle-options" /> Shuffle Options</label>
+          <label class="bank-checkbox"><input type="checkbox" id="bank-allow-review" /> Allow Review Flag</label>
+          <label class="bank-checkbox"><input type="checkbox" id="bank-requires-seb" /> Requires SEB</label>
+        </div>
+        <div class="lms-modal-actions">
+          <button type="button" id="btn-bank-question-cancel" class="btn btn-secondary btn-sm">Batal</button>
+          <button type="submit" id="btn-bank-question-save" class="btn btn-primary btn-sm">Simpan Soal</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <div id="logout-confirm-modal" class="lms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
     <div class="lms-modal-card">
