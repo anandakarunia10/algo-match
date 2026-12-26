@@ -17,6 +17,7 @@ let cachedDosenMateri = [];
 let cachedLoginLogs = [];
 let cachedVideoLogs = [];
 let cachedDosenSnapshot = {};
+let questionBankData = [];
 const $ = (id) => document.getElementById(id);
 
 const EVAL_QUESTIONS = [
@@ -686,6 +687,95 @@ function startEditMateri(m) {
   $("form-add-materi")?.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+function escapeQuestionText(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function renderQuestionBank() {
+  const list = $("bank-question-list");
+  const counter = $("bank-counter");
+  if (!list || !counter) return;
+
+  const search = $("bank-search-input").value.trim().toLowerCase();
+  const status = $("bank-status-filter").value;
+  const topic = $("bank-topic-filter").value;
+  const filtered = questionBankData.filter((item) => {
+    const searchable = [
+      item.question_id,
+      item.course_code,
+      item.topic,
+      item.type,
+      item.difficulty,
+      item.points,
+    ].join(" ").toLowerCase();
+    return (
+      (!search || searchable.includes(search)) &&
+      (!status || item.status === status) &&
+      (!topic || item.topic === topic)
+    );
+  });
+
+  counter.textContent = `Menampilkan ${filtered.length} dari ${questionBankData.length} data`;
+  list.innerHTML = filtered.length
+    ? filtered
+        .map(
+          (item) => `
+          <article class="bank-question-card">
+            <div class="bank-question-head">
+              <div>
+                <span class="bank-question-id">${escapeQuestionText(item.question_id)}</span>
+                <h2 class="bank-question-topic">${escapeQuestionText(item.topic)}</h2>
+              </div>
+              <span class="badge ${item.status === "published" ? "badge-blue" : "badge-yellow"}">${escapeQuestionText(item.status)}</span>
+            </div>
+            <div class="bank-question-meta">
+              <span><strong>Mata Kuliah:</strong> ${escapeQuestionText(item.course_code)}</span>
+              <span><strong>Tipe:</strong> ${escapeQuestionText(item.type)}</span>
+              <span><strong>Tingkat:</strong> ${escapeQuestionText(item.difficulty)}</span>
+              <span><strong>Poin:</strong> ${escapeQuestionText(item.points)}</span>
+            </div>
+            <div class="bank-question-footer">
+              <span class="bank-seb-pill ${item.seb_policy?.requires_seb ? "is-required" : ""}">
+                SEB: ${item.seb_policy?.requires_seb ? "Diperlukan" : "Tidak Diperlukan"}
+              </span>
+            </div>
+          </article>`
+        )
+        .join("")
+    : `<div class="empty-state-box">Tidak ada soal yang sesuai dengan filter.</div>`;
+}
+
+async function loadQuestionBank(notify) {
+  const list = $("bank-question-list");
+  if (list) list.innerHTML = `<div class="empty-state-box">Memuat data bank soal...</div>`;
+  try {
+    const response = await fetch("./data/questions.sample.json");
+    if (!response.ok) throw new Error(`Gagal memuat data bank soal (${response.status}).`);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("Format data bank soal tidak valid.");
+
+    questionBankData = data;
+    const topicFilter = $("bank-topic-filter");
+    if (topicFilter) {
+      const topics = [...new Set(data.map((item) => item.topic).filter(Boolean))].sort();
+      topicFilter.innerHTML = `<option value="">Semua Topik</option>${topics
+        .map((topic) => `<option value="${escapeQuestionText(topic)}">${escapeQuestionText(topic)}</option>`)
+        .join("")}`;
+    }
+    renderQuestionBank();
+  } catch (err) {
+    questionBankData = [];
+    if (list) list.innerHTML = `<div class="empty-state-box">${escapeQuestionText(err.message || "Gagal memuat data bank soal.")}</div>`;
+    if ($("bank-counter")) $("bank-counter").textContent = "Menampilkan 0 dari 0 data";
+    notify?.(`✕ ${err.message || "Gagal memuat data bank soal."}`);
+  }
+}
+
 function renderDosenMateriList(list, notify) {
   cachedDosenMateri = list || [];
   const box = $("dosen-materi-list");
@@ -1094,7 +1184,10 @@ export async function loadDosenContent(notify) {
 }
 
 export async function loadDashboardContent(user, notify) {
-  if (user.role === "dosen") return loadDosenContent(notify);
+  if (user.role === "dosen") {
+    loadQuestionBank(notify);
+    return loadDosenContent(notify);
+  }
   renderTujuanPembelajaran();
   if ($("lms-materi-grid")) $("lms-materi-grid").innerHTML = `<div class="empty-state-box">Memuat materi...</div>`;
   if ($("lms-tugas-history")) $("lms-tugas-history").innerHTML = `<div class="empty-state-box">Memuat riwayat tugas...</div>`;
@@ -1152,6 +1245,15 @@ export function initDashboardUI({ onLogout, notify }) {
   });
   $("btn-hero-start")?.addEventListener("click", () => switchSidebarTab("mhs-materi"));
   $("btn-dosen-hero-grade")?.addEventListener("click", () => switchSidebarTab("dosen-penilaian"));
+  $("bank-search-input")?.addEventListener("input", renderQuestionBank);
+  $("bank-status-filter")?.addEventListener("change", renderQuestionBank);
+  $("bank-topic-filter")?.addEventListener("change", renderQuestionBank);
+  $("btn-reset-bank-filters")?.addEventListener("click", () => {
+    $("bank-search-input").value = "";
+    $("bank-status-filter").value = "";
+    $("bank-topic-filter").value = "";
+    renderQuestionBank();
+  });
   $("btn-mobile-sidebar")?.addEventListener("click", () => toggleMobileSidebar());
   $("sidebar-backdrop")?.addEventListener("click", () => toggleMobileSidebar(true));
 
