@@ -2439,6 +2439,19 @@ body.lms-in-dashboard .main-wrapper {
   gap: 10px;
 }
 
+#practice-confirm-modal .lms-modal-card {
+  max-width: 420px;
+  min-width: 0;
+}
+
+#practice-confirm-modal .lms-modal-desc {
+  overflow-wrap: anywhere;
+}
+
+#practice-confirm-modal .lms-modal-actions {
+  flex-wrap: wrap;
+}
+
 [data-theme="dark"] .lms-modal-card {
   background-color: #1E293B;
   border-color: #334155;

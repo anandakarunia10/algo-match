@@ -23,6 +23,8 @@ let examSetData = [];
 let practiceIndex = 0;
 let practiceBatchIndex = 0;
 let practiceProgress = { topics: {} };
+let practiceConfirmCallback = null;
+let practiceConfirmReturnFocus = null;
 let activeCbtExam = null;
 let cbtIndex = 0;
 let cbtAnswers = new Map();
@@ -940,12 +942,44 @@ function resetCurrentPracticeTopic() {
     questionBankNotify?.("Belum ada progres latihan untuk topik ini.");
     return;
   }
-  if (!window.confirm(`Ulangi topik "${topic}"? Progres dan hasil topik ini akan dihapus.`)) return;
-  delete practiceProgress.topics[topic];
-  savePracticeProgress();
-  practiceIndex = 0;
-  practiceBatchIndex = 0;
-  renderPracticeQuestion();
+  openPracticeConfirm(
+    "Ulangi Topik Ini?",
+    `Progres dan hasil topik "${topic}" akan dihapus.`,
+    "Ulangi Topik",
+    () => {
+      delete practiceProgress.topics[topic];
+      savePracticeProgress();
+      practiceIndex = 0;
+      practiceBatchIndex = 0;
+      renderPracticeQuestion();
+      questionBankNotify?.(`✓ Progres topik "${topic}" berhasil direset.`);
+    }
+  );
+}
+
+function openPracticeConfirm(title, description, confirmLabel, callback) {
+  const modal = $("practice-confirm-modal");
+  if (!modal) return;
+  practiceConfirmCallback = callback;
+  practiceConfirmReturnFocus = document.activeElement;
+  $("practice-confirm-modal-title").textContent = title;
+  $("practice-confirm-modal-desc").textContent = description;
+  $("btn-practice-confirm").textContent = confirmLabel;
+  modal.classList.remove("hidden");
+  $("btn-practice-confirm-cancel").focus();
+}
+
+function closePracticeConfirm() {
+  $("practice-confirm-modal")?.classList.add("hidden");
+  practiceConfirmCallback = null;
+  practiceConfirmReturnFocus?.focus();
+  practiceConfirmReturnFocus = null;
+}
+
+function applyPracticeConfirm() {
+  const callback = practiceConfirmCallback;
+  closePracticeConfirm();
+  callback?.();
 }
 
 function renderCbtExamList() {
@@ -2017,16 +2051,32 @@ export function initDashboardUI({ onLogout, notify }) {
   $("btn-hero-start")?.addEventListener("click", () => switchSidebarTab("mhs-materi"));
   $("practice-topic-filter")?.addEventListener("change", (event) => {
     const previousTopic = $("practice-topic-filter").dataset.currentTopic || "";
-    if (hasPracticeProgress(previousTopic) && !window.confirm("Pindah topik? Progres atau hasil topik sebelumnya belum di-reset.")) {
+    const nextTopic = event.target.value;
+    const applyTopic = () => {
+      event.target.value = nextTopic;
+      $("practice-topic-filter").dataset.currentTopic = nextTopic;
+      practiceIndex = 0;
+      practiceBatchIndex = 0;
+      renderPracticeQuestion();
+    };
+    if (hasPracticeProgress(previousTopic)) {
       event.target.value = previousTopic;
+      openPracticeConfirm(
+        "Pindah Topik?",
+        "Progres atau hasil topik sebelumnya belum di-reset.",
+        "Pindah Topik",
+        applyTopic
+      );
       return;
     }
-    $("practice-topic-filter").dataset.currentTopic = event.target.value;
-    practiceIndex = 0;
-    practiceBatchIndex = 0;
-    renderPracticeQuestion();
+    applyTopic();
   });
   $("btn-practice-reset")?.addEventListener("click", resetCurrentPracticeTopic);
+  $("btn-practice-confirm-cancel")?.addEventListener("click", closePracticeConfirm);
+  $("btn-practice-confirm")?.addEventListener("click", applyPracticeConfirm);
+  $("practice-confirm-modal")?.addEventListener("click", (event) => {
+    if (event.target === $("practice-confirm-modal")) closePracticeConfirm();
+  });
   $("btn-cbt-start")?.addEventListener("click", startCbt);
   $("btn-cbt-submit")?.addEventListener("click", submitCbt);
   $("btn-dosen-hero-grade")?.addEventListener("click", () => switchSidebarTab("dosen-penilaian"));
@@ -2180,6 +2230,7 @@ export function initDashboardUI({ onLogout, notify }) {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if ($("practice-confirm-modal") && !$("practice-confirm-modal").classList.contains("hidden")) closePracticeConfirm();
       if (logoutModal && !logoutModal.classList.contains("hidden")) closeLogoutModal();
       if ($("bank-question-modal") && !$("bank-question-modal").classList.contains("hidden")) closeQuestionModal();
     }
