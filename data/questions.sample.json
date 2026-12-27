@@ -1,0 +1,119 @@
+[
+  {
+    "question_id": "Q-ALG-001",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "draft",
+    "stem": "Berapa kompleksitas waktu dari algoritma yang melakukan satu kali iterasi pada setiap elemen array berukuran n?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(1)"
+      },
+      {
+        "id": "B",
+        "text": "O(log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n)"
+      },
+      {
+        "id": "D",
+        "text": "O(n^2)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Setiap elemen diproses tepat satu kali, sehingga jumlah operasi tumbuh secara linear terhadap n."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-26T14:05:59+08:00"
+  },
+  {
+    "question_id": "Q-ALG-002",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Syarat utama agar pencarian biner dapat diterapkan pada sebuah array adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Array harus berisi bilangan positif"
+      },
+      {
+        "id": "B",
+        "text": "Array harus sudah terurut"
+      },
+      {
+        "id": "C",
+        "text": "Array harus memiliki jumlah elemen genap"
+      },
+      {
+        "id": "D",
+        "text": "Array tidak boleh memiliki elemen duplikat"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Pencarian biner membagi ruang pencarian berdasarkan urutan elemen, sehingga data harus sudah terurut."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": false,
+      "requires_seb": true
+    },
+    "version": 2,
+    "updated_at": "2026-12-26T14:05:59+08:00"
+  },
+  {
+    "question_id": "Q-ALG-003",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 20,
+    "status": "published",
+    "stem": "Algoritma pengurutan mana yang memiliki kompleksitas rata-rata O(n log n)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Bubble Sort"
+      },
+      {
+        "id": "B",
+        "text": "Insertion Sort"
+      },
+      {
+        "id": "C",
+        "text": "Merge Sort"
+      },
+      {
+        "id": "D",
+        "text": "Selection Sort"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Merge Sort membagi data menjadi bagian-bagian yang lebih kecil lalu menggabungkannya, dengan kompleksitas rata-rata O(n log n)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-26T14:05:59+08:00"
+  }
+]

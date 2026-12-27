@@ -17,7 +17,10 @@ let cachedDosenMateri = [];
 let cachedLoginLogs = [];
 let cachedVideoLogs = [];
 let cachedDosenSnapshot = {};
+let questionBankData = [];
+let questionBankNotify = null;
 const $ = (id) => document.getElementById(id);
+const QUESTION_BANK_STORAGE_KEY = "algo_lms_question_bank";
 
 const EVAL_QUESTIONS = [
   {
@@ -686,6 +689,269 @@ function startEditMateri(m) {
   $("form-add-materi")?.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+function escapeQuestionText(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function populateQuestionTopicFilter() {
+  const topicFilter = $("bank-topic-filter");
+  if (!topicFilter) return;
+  const selectedTopic = topicFilter.value;
+  const topics = [...new Set(questionBankData.map((item) => item.topic).filter(Boolean))].sort();
+  topicFilter.innerHTML = `<option value="">Semua Topik</option>${topics
+    .map((topic) => `<option value="${escapeQuestionText(topic)}">${escapeQuestionText(topic)}</option>`)
+    .join("")}`;
+  topicFilter.value = topics.includes(selectedTopic) ? selectedTopic : "";
+}
+
+function resetBankFilters() {
+  $("bank-search-input").value = "";
+  $("bank-status-filter").value = "";
+  $("bank-topic-filter").value = "";
+  renderQuestionBank();
+}
+
+function renderQuestionBank() {
+  const list = $("bank-question-list");
+  const counter = $("bank-counter");
+  if (!list || !counter) return;
+
+  const search = $("bank-search-input").value.trim().toLowerCase();
+  const status = $("bank-status-filter").value;
+  const topic = $("bank-topic-filter").value;
+  const filtered = questionBankData.filter((item) => {
+    const searchable = [
+      item.question_id,
+      item.course_code,
+      item.topic,
+      item.type,
+      item.difficulty,
+      item.points,
+    ].join(" ").toLowerCase();
+    return (
+      (!search || searchable.includes(search)) &&
+      (!status || item.status === status) &&
+      (!topic || item.topic === topic)
+    );
+  });
+
+  counter.textContent = `Menampilkan ${filtered.length} dari ${questionBankData.length} data`;
+  list.innerHTML = filtered.length
+    ? filtered
+        .map(
+          (item) => `
+          <article class="bank-question-card">
+            <div class="bank-question-head">
+              <div>
+                <span class="bank-question-id">${escapeQuestionText(item.question_id)}</span>
+                <h2 class="bank-question-topic">${escapeQuestionText(item.topic)}</h2>
+              </div>
+              <span class="badge ${item.status === "published" ? "badge-blue" : "badge-yellow"}">${escapeQuestionText(item.status)}</span>
+            </div>
+            <div class="bank-question-meta">
+              <span><strong>Mata Kuliah:</strong> ${escapeQuestionText(item.course_code)}</span>
+              <span><strong>Tipe:</strong> ${escapeQuestionText(item.type)}</span>
+              <span><strong>Tingkat:</strong> ${escapeQuestionText(item.difficulty)}</span>
+              <span><strong>Poin:</strong> ${escapeQuestionText(item.points)}</span>
+            </div>
+            <div class="bank-question-footer">
+              <span class="bank-seb-pill ${item.seb_policy?.requires_seb ? "is-required" : ""}">
+                SEB: ${item.seb_policy?.requires_seb ? "Diperlukan" : "Tidak Diperlukan"}
+              </span>
+              <div class="bank-question-actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-edit-bank-question" data-question-id="${escapeQuestionText(item.question_id)}">Edit</button>
+                <button type="button" class="btn ${item.status === "published" ? "btn-secondary" : "btn-primary"} btn-sm btn-toggle-bank-status" data-question-id="${escapeQuestionText(item.question_id)}">
+                  ${item.status === "published" ? "Kembalikan ke Draft" : "Publish"}
+                </button>
+              </div>
+            </div>
+          </article>`
+        )
+        .join("")
+    : `<div class="empty-state-box">Tidak ada soal yang sesuai dengan filter.</div>`;
+
+  list.querySelectorAll(".btn-edit-bank-question").forEach((btn) => {
+    btn.addEventListener("click", () => openQuestionModal(questionBankData.find((item) => item.question_id === btn.dataset.questionId)));
+  });
+  list.querySelectorAll(".btn-toggle-bank-status").forEach((btn) => {
+    btn.addEventListener("click", () => toggleQuestionStatus(btn.dataset.questionId));
+  });
+}
+
+async function loadQuestionBank(notify, forceSample = false) {
+  const list = $("bank-question-list");
+  if (list) list.innerHTML = `<div class="empty-state-box">Memuat data bank soal...</div>`;
+  try {
+    if (!forceSample) {
+      const stored = localStorage.getItem(QUESTION_BANK_STORAGE_KEY);
+      if (stored) {
+        const data = JSON.parse(stored);
+        if (!Array.isArray(data)) throw new Error("Format state bank soal lokal tidak valid.");
+        questionBankData = data;
+        populateQuestionTopicFilter();
+        renderQuestionBank();
+        return true;
+      }
+    }
+
+    const response = await fetch("./data/questions.sample.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Gagal memuat data bank soal (${response.status}).`);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("Format data bank soal tidak valid.");
+
+    questionBankData = data;
+    populateQuestionTopicFilter();
+    renderQuestionBank();
+    return true;
+  } catch (err) {
+    questionBankData = [];
+    if (list) list.innerHTML = `<div class="empty-state-box">${escapeQuestionText(err.message || "Gagal memuat data bank soal.")}</div>`;
+    if ($("bank-counter")) $("bank-counter").textContent = "Menampilkan 0 dari 0 data";
+    notify?.(`✕ ${err.message || "Gagal memuat data bank soal."}`);
+    return false;
+  }
+}
+
+function persistQuestionBank() {
+  localStorage.setItem(QUESTION_BANK_STORAGE_KEY, JSON.stringify(questionBankData));
+}
+
+function closeQuestionModal() {
+  $("bank-question-modal")?.classList.add("hidden");
+}
+
+function openQuestionModal(question = null) {
+  const form = $("form-bank-question");
+  if (!form) return;
+  form.reset();
+  $("bank-edit-question-id").value = question?.question_id || "";
+  $("bank-question-modal-title").textContent = question ? "Edit Soal" : "Tambah Soal";
+  $("bank-question-modal-desc").textContent = question
+    ? `Edit soal ${question.question_id}. Soal published akan dinaikkan versinya.`
+    : "Isi detail soal dan kunci jawaban. Kunci jawaban tidak ditampilkan pada kartu daftar.";
+  $("bank-question-id").value = question?.question_id || "";
+  $("bank-course-code").value = question?.course_code || "";
+  $("bank-topic").value = question?.topic || "";
+  $("bank-type").value = question?.type || "multiple_choice";
+  $("bank-difficulty").value = question?.difficulty || "easy";
+  $("bank-points").value = question?.points || 1;
+  $("bank-stem").value = question?.stem || "";
+  $("bank-options").value = (question?.options || []).map((option) => `${option.id}|${option.text}`).join("\n");
+  $("bank-correct-option-id").value = question?.answer_key?.correct_option_id || "";
+  $("bank-explanation").value = question?.answer_key?.explanation || "";
+  $("bank-shuffle-options").checked = question?.seb_policy?.shuffle_options ?? false;
+  $("bank-allow-review").checked = question?.seb_policy?.allow_review_flag ?? false;
+  $("bank-requires-seb").checked = question?.seb_policy?.requires_seb ?? false;
+  $("bank-question-modal").classList.remove("hidden");
+  $("bank-question-id").focus();
+}
+
+function parseQuestionOptions(value) {
+  const options = value
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const separator = line.indexOf("|");
+      if (separator < 1) return null;
+      return { id: line.slice(0, separator).trim(), text: line.slice(separator + 1).trim() };
+    });
+  if (options.some((option) => !option || !option.id || !option.text)) return null;
+  if (options.length < 2 || new Set(options.map((option) => option.id)).size !== options.length) return null;
+  return options;
+}
+
+function saveQuestionFromForm(notify) {
+  const editQuestionId = $("bank-edit-question-id").value;
+  const questionId = $("bank-question-id").value.trim();
+  const options = parseQuestionOptions($("bank-options").value);
+  const correctOptionId = $("bank-correct-option-id").value.trim();
+  if (!options) {
+    notify("✕ Options harus minimal 2 baris unik dengan format ID|Teks.");
+    return;
+  }
+  if (!options.some((option) => option.id === correctOptionId)) {
+    notify("✕ Correct Option ID harus cocok dengan salah satu ID opsi.");
+    return;
+  }
+  if (questionBankData.some((item) => item.question_id === questionId && item.question_id !== editQuestionId)) {
+    notify("✕ Question ID sudah digunakan.");
+    return;
+  }
+
+  const existing = questionBankData.find((item) => item.question_id === editQuestionId);
+  const status = existing?.status || "draft";
+  const currentVersion = Number(existing?.version) || 1;
+  const version = existing && status === "published" ? currentVersion + 1 : currentVersion;
+  const question = {
+    question_id: questionId,
+    course_code: $("bank-course-code").value.trim(),
+    topic: $("bank-topic").value.trim(),
+    type: $("bank-type").value.trim(),
+    difficulty: $("bank-difficulty").value,
+    points: Number($("bank-points").value),
+    status,
+    stem: $("bank-stem").value.trim(),
+    options,
+    answer_key: {
+      correct_option_id: correctOptionId,
+      explanation: $("bank-explanation").value.trim(),
+    },
+    seb_policy: {
+      shuffle_options: $("bank-shuffle-options").checked,
+      allow_review_flag: $("bank-allow-review").checked,
+      requires_seb: $("bank-requires-seb").checked,
+    },
+    version,
+    updated_at: new Date().toISOString(),
+  };
+
+  const previousQuestionBank = questionBankData.slice();
+  if (existing) {
+    questionBankData[questionBankData.indexOf(existing)] = question;
+  } else {
+    questionBankData.push(question);
+  }
+  try {
+    persistQuestionBank();
+    populateQuestionTopicFilter();
+    renderQuestionBank();
+    closeQuestionModal();
+    notify(`✓ Soal ${questionId} berhasil ${existing ? "diperbarui" : "ditambahkan"}.`);
+  } catch (err) {
+    questionBankData = previousQuestionBank;
+    notify(`✕ Gagal menyimpan bank soal lokal: ${err.message}`);
+  }
+}
+
+function toggleQuestionStatus(questionId) {
+  const question = questionBankData.find((item) => item.question_id === questionId);
+  if (!question) return;
+  const previous = {
+    status: question.status,
+    version: question.version,
+    updated_at: question.updated_at,
+  };
+  question.status = question.status === "published" ? "draft" : "published";
+  question.version = (Number(question.version) || 1) + 1;
+  question.updated_at = new Date().toISOString();
+  try {
+    persistQuestionBank();
+    renderQuestionBank();
+    questionBankNotify?.(`✓ Status soal ${questionId} diubah menjadi ${question.status}.`);
+  } catch (err) {
+    question.status = previous.status;
+    question.version = previous.version;
+    question.updated_at = previous.updated_at;
+    questionBankNotify?.(`✕ Gagal menyimpan status soal: ${err.message}`);
+  }
+}
+
 function renderDosenMateriList(list, notify) {
   cachedDosenMateri = list || [];
   const box = $("dosen-materi-list");
@@ -1094,7 +1360,10 @@ export async function loadDosenContent(notify) {
 }
 
 export async function loadDashboardContent(user, notify) {
-  if (user.role === "dosen") return loadDosenContent(notify);
+  if (user.role === "dosen") {
+    loadQuestionBank(notify);
+    return loadDosenContent(notify);
+  }
   renderTujuanPembelajaran();
   if ($("lms-materi-grid")) $("lms-materi-grid").innerHTML = `<div class="empty-state-box">Memuat materi...</div>`;
   if ($("lms-tugas-history")) $("lms-tugas-history").innerHTML = `<div class="empty-state-box">Memuat riwayat tugas...</div>`;
@@ -1147,11 +1416,39 @@ export function showDashboardView(user, notify) {
 }
 
 export function initDashboardUI({ onLogout, notify }) {
+  questionBankNotify = notify;
   document.querySelectorAll(".sidebar-nav-item").forEach((btn) => {
     btn.addEventListener("click", () => switchSidebarTab(btn.dataset.lmsTab));
   });
   $("btn-hero-start")?.addEventListener("click", () => switchSidebarTab("mhs-materi"));
   $("btn-dosen-hero-grade")?.addEventListener("click", () => switchSidebarTab("dosen-penilaian"));
+  $("bank-search-input")?.addEventListener("input", renderQuestionBank);
+  $("bank-status-filter")?.addEventListener("change", renderQuestionBank);
+  $("bank-topic-filter")?.addEventListener("change", renderQuestionBank);
+  $("btn-reset-bank-filters")?.addEventListener("click", () => {
+    resetBankFilters();
+  });
+  $("btn-add-bank-question")?.addEventListener("click", () => openQuestionModal());
+  $("btn-bank-question-cancel")?.addEventListener("click", closeQuestionModal);
+  $("bank-question-modal")?.addEventListener("click", (e) => {
+    if (e.target === $("bank-question-modal")) closeQuestionModal();
+  });
+  $("form-bank-question")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    saveQuestionFromForm(notify);
+  });
+  $("btn-reset-bank-sample")?.addEventListener("click", async () => {
+    if (!window.confirm("Reset semua perubahan Bank Soal ke data sampel?")) return;
+    try {
+      localStorage.removeItem(QUESTION_BANK_STORAGE_KEY);
+      const loaded = await loadQuestionBank(notify, true);
+      if (!loaded) return;
+      resetBankFilters();
+      notify("✓ Bank Soal dikembalikan ke data sampel.");
+    } catch (err) {
+      notify(`✕ Gagal reset Bank Soal: ${err.message}`);
+    }
+  });
   $("btn-mobile-sidebar")?.addEventListener("click", () => toggleMobileSidebar());
   $("sidebar-backdrop")?.addEventListener("click", () => toggleMobileSidebar(true));
 
@@ -1257,8 +1554,9 @@ export function initDashboardUI({ onLogout, notify }) {
     if (e.target === logoutModal) closeLogoutModal();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && logoutModal && !logoutModal.classList.contains("hidden")) {
-      closeLogoutModal();
+    if (e.key === "Escape") {
+      if (logoutModal && !logoutModal.classList.contains("hidden")) closeLogoutModal();
+      if ($("bank-question-modal") && !$("bank-question-modal").classList.contains("hidden")) closeQuestionModal();
     }
   });
 

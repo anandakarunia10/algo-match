@@ -201,13 +201,17 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
               <span>3. Kelola Materi (CRUD)</span>
             </button>
+            <button type="button" class="sidebar-nav-item" data-lms-tab="dosen-bank-soal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              <span>4. Bank Soal</span>
+            </button>
             <button type="button" class="sidebar-nav-item" data-lms-tab="dosen-rekap-game">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="15" cy="11" r="1"></circle><circle cx="18" cy="13" r="1"></circle></svg>
-              <span>4. Rekap ALGO MATCH</span>
+              <span>5. Rekap ALGO MATCH</span>
             </button>
             <button type="button" class="sidebar-nav-item" data-lms-tab="dosen-log-aktivitas">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-              <span>5. Log Aktivitas</span>
+              <span>6. Log Aktivitas</span>
             </button>
           </nav>
         </div>
@@ -473,6 +477,45 @@
           </div>
         </div>
 
+        <div id="panel-dosen-bank-soal" class="lms-panel hidden">
+          <div class="panel-page-header">
+            <span class="badge badge-yellow">Katalog Evaluasi</span>
+            <h1 class="panel-page-title">Bank Soal</h1>
+            <p class="lms-muted-text">Lihat ringkasan soal algoritma dari data sampel tanpa menampilkan kunci jawaban.</p>
+          </div>
+
+          <div class="card bank-filter-panel">
+            <div class="bank-toolbar-actions">
+              <button type="button" id="btn-add-bank-question" class="btn btn-primary btn-sm">Tambah Soal</button>
+              <button type="button" id="btn-reset-bank-sample" class="btn btn-secondary btn-sm">Reset ke Data Sampel</button>
+            </div>
+            <div class="bank-filter-grid">
+              <div class="form-group">
+                <label for="bank-search-input" class="form-label">Cari Soal</label>
+                <input type="search" id="bank-search-input" class="form-input" placeholder="Cari ID, mata kuliah, topik, tipe, atau tingkat..." />
+              </div>
+              <div class="form-group">
+                <label for="bank-status-filter" class="form-label">Status</label>
+                <select id="bank-status-filter" class="form-input">
+                  <option value="">Semua Status</option>
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bank-topic-filter" class="form-label">Topik</label>
+                <select id="bank-topic-filter" class="form-input">
+                  <option value="">Semua Topik</option>
+                </select>
+              </div>
+              <button type="button" id="btn-reset-bank-filters" class="btn btn-secondary bank-reset-btn">Reset Filter</button>
+            </div>
+            <div id="bank-counter" class="bank-counter" aria-live="polite">Menampilkan 0 dari 0 data</div>
+          </div>
+
+          <div id="bank-question-list" class="bank-question-list"></div>
+        </div>
+
         <div id="panel-dosen-rekap-game" class="lms-panel hidden">
           <div class="panel-page-header">
             <span class="badge badge-green">Analitik Praktikum</span>
@@ -612,6 +655,74 @@
       </div>
     </section>
   </main>
+
+  <div id="bank-question-modal" class="lms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="bank-question-modal-title">
+    <div class="lms-modal-card bank-modal-card">
+      <h2 id="bank-question-modal-title" class="lms-modal-title">Tambah Soal</h2>
+      <p id="bank-question-modal-desc" class="lms-modal-desc">Isi detail soal dan kunci jawaban. Kunci jawaban tidak ditampilkan pada kartu daftar.</p>
+      <form id="form-bank-question">
+        <input type="hidden" id="bank-edit-question-id" value="" />
+        <div class="bank-form-grid">
+          <div class="form-group">
+            <label for="bank-question-id" class="form-label">Question ID</label>
+            <input type="text" id="bank-question-id" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="bank-course-code" class="form-label">Course Code</label>
+            <input type="text" id="bank-course-code" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="bank-topic" class="form-label">Topik</label>
+            <input type="text" id="bank-topic" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="bank-type" class="form-label">Type</label>
+            <input type="text" id="bank-type" class="form-input" value="multiple_choice" required />
+          </div>
+          <div class="form-group">
+            <label for="bank-difficulty" class="form-label">Difficulty</label>
+            <select id="bank-difficulty" class="form-input" required>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bank-points" class="form-label">Points</label>
+            <input type="number" id="bank-points" class="form-input" min="1" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bank-stem" class="form-label">Stem</label>
+          <textarea id="bank-stem" class="form-input" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="bank-options" class="form-label">Options (minimal 2)</label>
+          <textarea id="bank-options" class="form-input" rows="5" placeholder="A|Jawaban pertama&#10;B|Jawaban kedua" required></textarea>
+          <small class="bank-field-help">Tulis satu opsi per baris dengan format ID|Teks.</small>
+        </div>
+        <div class="bank-form-grid">
+          <div class="form-group">
+            <label for="bank-correct-option-id" class="form-label">Correct Option ID</label>
+            <input type="text" id="bank-correct-option-id" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="bank-explanation" class="form-label">Explanation</label>
+            <textarea id="bank-explanation" class="form-input" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="bank-checkbox-grid">
+          <label class="bank-checkbox"><input type="checkbox" id="bank-shuffle-options" /> Shuffle Options</label>
+          <label class="bank-checkbox"><input type="checkbox" id="bank-allow-review" /> Allow Review Flag</label>
+          <label class="bank-checkbox"><input type="checkbox" id="bank-requires-seb" /> Requires SEB</label>
+        </div>
+        <div class="lms-modal-actions">
+          <button type="button" id="btn-bank-question-cancel" class="btn btn-secondary btn-sm">Batal</button>
+          <button type="submit" id="btn-bank-question-save" class="btn btn-primary btn-sm">Simpan Soal</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <div id="logout-confirm-modal" class="lms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
     <div class="lms-modal-card">

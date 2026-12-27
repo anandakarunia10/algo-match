@@ -589,6 +589,160 @@ body.lms-in-dashboard .main-wrapper {
   flex-wrap: wrap;
 }
 
+.bank-filter-panel {
+  margin-bottom: 20px;
+}
+
+.bank-toolbar-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.bank-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(150px, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.bank-filter-grid .form-group {
+  margin: 0;
+}
+
+.bank-reset-btn {
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.bank-counter {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.bank-question-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.bank-question-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid #2563EB;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.bank-question-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.bank-question-id {
+  display: block;
+  color: #2563EB;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.bank-question-topic {
+  color: var(--dark-navy);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.bank-question-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.bank-question-meta strong {
+  color: var(--dark-navy);
+}
+
+.bank-question-footer {
+  border-top: 1px solid var(--border-color);
+  margin-top: 14px;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bank-question-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bank-seb-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #F8FAFC;
+  color: #64748B;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.bank-seb-pill.is-required {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.bank-modal-card {
+  max-width: 760px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.bank-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bank-field-help {
+  display: block;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.bank-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+
+.bank-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--dark-navy);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
 .btn-danger-outline {
   background-color: var(--soft-red);
   color: var(--error-red);
@@ -663,6 +817,12 @@ body.lms-in-dashboard .main-wrapper {
   .bukti-layout {
     grid-template-columns: 1fr;
   }
+  .bank-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bank-filter-grid .form-group:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 640px) {
@@ -687,6 +847,20 @@ body.lms-in-dashboard .main-wrapper {
 
   .card {
     padding: 16px;
+  }
+  .bank-filter-grid,
+  .bank-question-meta {
+    grid-template-columns: 1fr;
+  }
+  .bank-form-grid,
+  .bank-checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+  .bank-filter-grid .form-group:first-child {
+    grid-column: auto;
+  }
+  .bank-toolbar-actions {
+    flex-direction: column;
   }
 }
 
@@ -1462,6 +1636,28 @@ body.lms-in-dashboard .main-wrapper {
   background-color: #1E293B;
   border-color: #334155;
   color: #E2E8F0;
+}
+
+[data-theme="dark"] .bank-question-card {
+  background-color: #1E293B;
+  border-color: #334155;
+  border-left-color: #2563EB;
+}
+
+[data-theme="dark"] .bank-seb-pill {
+  background-color: #334155;
+  color: #CBD5E1;
+}
+
+[data-theme="dark"] .bank-seb-pill.is-required {
+  background-color: #78350F;
+  color: #FEF3C7;
+}
+
+[data-theme="dark"] .bank-checkbox {
+  background-color: #0F172A;
+  border-color: #334155;
+  color: #F1F5F9;
 }
 
 [data-theme="dark"] #eval-quiz-container,
