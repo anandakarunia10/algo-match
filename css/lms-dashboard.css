@@ -712,6 +712,94 @@ body.lms-in-dashboard .main-wrapper {
   overflow-y: auto;
 }
 
+.exam-set-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.exam-set-list {
+  display: grid;
+  gap: 14px;
+}
+
+.exam-set-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid #2563EB;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.exam-set-card.is-draft {
+  border-left-color: #F59E0B;
+}
+
+.exam-set-head,
+.exam-set-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.exam-set-title {
+  color: var(--dark-navy);
+  margin: 4px 0 6px;
+}
+
+.exam-set-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  margin: 12px 0;
+}
+
+.exam-question-picker {
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.exam-question-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--dark-navy);
+}
+
+.exam-question-option:last-child {
+  border-bottom: 0;
+}
+
+.exam-question-option small {
+  display: block;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.exam-payload-output {
+  max-height: 55vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background-color: #F8FAFC;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 14px;
+  color: #0F172A;
+  font-size: 0.78rem;
+}
+
 .bank-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1642,6 +1730,19 @@ body.lms-in-dashboard .main-wrapper {
   background-color: #1E293B;
   border-color: #334155;
   border-left-color: #2563EB;
+}
+
+[data-theme="dark"] .exam-set-card,
+[data-theme="dark"] .exam-question-picker,
+[data-theme="dark"] .exam-payload-output {
+  background-color: #1E293B;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .exam-set-title,
+[data-theme="dark"] .exam-question-option,
+[data-theme="dark"] .exam-payload-output {
+  color: #F8FAFC;
 }
 
 [data-theme="dark"] .bank-seb-pill {
