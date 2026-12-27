@@ -20,6 +20,15 @@ let cachedDosenSnapshot = {};
 let questionBankData = [];
 let questionBankNotify = null;
 let examSetData = [];
+let practiceIndex = 0;
+let practiceAnswers = new Map();
+let practiceFlags = new Set();
+let practiceSubmitted = new Set();
+let activeCbtExam = null;
+let cbtIndex = 0;
+let cbtAnswers = new Map();
+let cbtTimerId = null;
+let cbtDeadline = 0;
 const $ = (id) => document.getElementById(id);
 const QUESTION_BANK_STORAGE_KEY = "algo_lms_question_bank";
 const EXAM_SET_STORAGE_KEY = "algo_lms_exam_sets";
@@ -718,6 +727,241 @@ function resetBankFilters() {
   renderQuestionBank();
 }
 
+function getPublishedQuestions() {
+  return questionBankData.filter((item) => item.status === "published");
+}
+
+function populatePracticeTopicFilter() {
+  const filter = $("practice-topic-filter");
+  if (!filter) return;
+  const selected = filter.value;
+  const topics = [...new Set(getPublishedQuestions().map((item) => item.topic).filter(Boolean))].sort();
+  filter.innerHTML = `<option value="">Semua Topik</option>${topics
+    .map((topic) => `<option value="${escapeQuestionText(topic)}">${escapeQuestionText(topic)}</option>`)
+    .join("")}`;
+  filter.value = topics.includes(selected) ? selected : "";
+}
+
+function getPracticeQuestions() {
+  const topic = $("practice-topic-filter")?.value || "";
+  return getPublishedQuestions().filter((item) => !topic || item.topic === topic);
+}
+
+function renderPracticeQuestion() {
+  const container = $("practice-question-container");
+  const counter = $("practice-counter");
+  if (!container || !counter) return;
+  const questions = getPracticeQuestions();
+  counter.textContent = `${questions.length} soal published`;
+  if (!questions.length) {
+    container.innerHTML = `<div class="empty-state-box">Belum ada soal published untuk topik ini.</div>`;
+    return;
+  }
+  practiceIndex = Math.min(practiceIndex, questions.length - 1);
+  const question = questions[practiceIndex];
+  const submitted = practiceSubmitted.has(question.question_id);
+  const selected = practiceAnswers.get(question.question_id);
+  const correctId = question.answer_key?.correct_option_id;
+  container.innerHTML = `
+    <article class="card practice-question-card">
+      <div class="practice-question-head">
+        <div>
+          <span class="bank-question-id">${escapeQuestionText(question.question_id)} • ${escapeQuestionText(question.topic)}</span>
+          <h2 class="practice-question-stem">${escapeQuestionText(question.stem)}</h2>
+        </div>
+        <span class="badge badge-blue">${practiceIndex + 1}/${questions.length}</span>
+      </div>
+      <div class="practice-options">
+        ${question.options
+          .map(
+            (option) => `
+            <label class="practice-option ${submitted && option.id === correctId ? "is-correct" : ""} ${submitted && selected === option.id && option.id !== correctId ? "is-wrong" : ""}">
+              <input type="radio" name="practice-answer" value="${escapeQuestionText(option.id)}" ${selected === option.id ? "checked" : ""} ${submitted ? "disabled" : ""} />
+              <span><strong>${escapeQuestionText(option.id)}.</strong> ${escapeQuestionText(option.text)}</span>
+            </label>`
+          )
+          .join("")}
+      </div>
+      <label class="practice-review">
+        <input type="checkbox" id="practice-review" ${practiceFlags.has(question.question_id) ? "checked" : ""} />
+        <span>Tandai ragu-ragu</span>
+      </label>
+      ${submitted ? `<div class="practice-explanation"><strong>Pembahasan:</strong> ${escapeQuestionText(question.answer_key?.explanation || "-")}</div>` : ""}
+      <div class="practice-actions">
+        <button type="button" id="btn-practice-prev" class="btn btn-secondary btn-sm" ${practiceIndex === 0 ? "disabled" : ""}>Sebelumnya</button>
+        <button type="button" id="btn-practice-submit" class="btn btn-primary btn-sm" ${submitted ? "disabled" : ""}>Submit Jawaban</button>
+        <button type="button" id="btn-practice-next" class="btn btn-secondary btn-sm" ${practiceIndex === questions.length - 1 ? "disabled" : ""}>Berikutnya</button>
+      </div>
+    </article>`;
+
+  container.querySelectorAll('input[name="practice-answer"]').forEach((input) => {
+    input.addEventListener("change", () => practiceAnswers.set(question.question_id, input.value));
+  });
+  $("practice-review")?.addEventListener("change", (event) => {
+    if (event.target.checked) practiceFlags.add(question.question_id);
+    else practiceFlags.delete(question.question_id);
+  });
+  $("btn-practice-prev")?.addEventListener("click", () => {
+    practiceIndex -= 1;
+    renderPracticeQuestion();
+  });
+  $("btn-practice-next")?.addEventListener("click", () => {
+    practiceIndex += 1;
+    renderPracticeQuestion();
+  });
+  $("btn-practice-submit")?.addEventListener("click", () => {
+    if (!practiceAnswers.has(question.question_id)) {
+      questionBankNotify?.("✕ Pilih satu jawaban terlebih dahulu.");
+      return;
+    }
+    practiceSubmitted.add(question.question_id);
+    renderPracticeQuestion();
+  });
+}
+
+function renderCbtExamList() {
+  const list = $("cbt-exam-list");
+  if (!list) return;
+  const exams = examSetData.filter((exam) => exam.status === "published");
+  list.innerHTML = exams.length
+    ? exams
+        .map(
+          (exam) => `
+          <article class="exam-set-card">
+            <div class="exam-set-head">
+              <div>
+                <span class="bank-question-id">${escapeQuestionText(exam.exam_id)}</span>
+                <h2 class="exam-set-title">${escapeQuestionText(exam.title)}</h2>
+              </div>
+              <span class="badge badge-blue">Published</span>
+            </div>
+            <div class="exam-set-meta">
+              <span><strong>Durasi:</strong> ${escapeQuestionText(exam.duration_minutes)} menit</span>
+              <span><strong>Soal:</strong> ${exam.question_refs?.length || 0}</span>
+              <span><strong>SEB:</strong> ${exam.requires_seb ? "Diperlukan" : "Tidak Diperlukan"}</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm btn-cbt-exam" data-exam-id="${escapeQuestionText(exam.exam_id)}">Buka Paket</button>
+          </article>`
+        )
+        .join("")
+    : `<div class="empty-state-box">Belum ada Paket Ujian published.</div>`;
+  list.querySelectorAll(".btn-cbt-exam").forEach((button) => {
+    button.addEventListener("click", () => openCbtGate(button.dataset.examId));
+  });
+}
+
+function openCbtGate(examId) {
+  const exam = examSetData.find((item) => item.exam_id === examId && item.status === "published");
+  if (!exam) return;
+  activeCbtExam = exam;
+  $("cbt-gate-warning").innerHTML = exam.requires_seb
+    ? `<strong>Gate SEB Diperlukan</strong><p>Gunakan Safe Exam Browser sebelum memulai ujian ini.</p>`
+    : `<strong>SEB Tidak Diperlukan</strong><p>Paket ini dapat dikerjakan langsung.</p>`;
+  $("cbt-payload-preview").textContent = JSON.stringify(buildExamPayload(exam), null, 2);
+  $("cbt-gate").classList.remove("hidden");
+  $("cbt-workspace").classList.add("hidden");
+}
+
+function renderCbtNav(payload) {
+  const nav = $("cbt-question-nav");
+  if (!nav) return;
+  nav.innerHTML = payload.questions
+    .map(
+      (_, index) => `<button type="button" class="cbt-nav-btn ${index === cbtIndex ? "active" : ""} ${cbtAnswers.has(payload.questions[index].question_id) ? "answered" : ""}" data-cbt-index="${index}">${index + 1}</button>`
+    )
+    .join("");
+  nav.querySelectorAll("[data-cbt-index]").forEach((button) => {
+    button.addEventListener("click", () => {
+      cbtIndex = Number(button.dataset.cbtIndex);
+      renderCbtQuestion(payload);
+    });
+  });
+}
+
+function renderCbtQuestion(payload) {
+  const container = $("cbt-question-container");
+  if (!container) return;
+  const question = payload.questions[cbtIndex];
+  if (!question) return;
+  container.innerHTML = `
+    <div class="cbt-question-head">
+      <span class="bank-question-id">${escapeQuestionText(question.question_id)} • ${escapeQuestionText(question.points)} poin</span>
+      <h2 class="practice-question-stem">${escapeQuestionText(question.stem)}</h2>
+    </div>
+    <div class="practice-options">
+      ${question.options
+        .map(
+          (option) => `
+          <label class="practice-option">
+            <input type="radio" name="cbt-answer" value="${escapeQuestionText(option.id)}" ${cbtAnswers.get(question.question_id) === option.id ? "checked" : ""} />
+            <span><strong>${escapeQuestionText(option.id)}.</strong> ${escapeQuestionText(option.text)}</span>
+          </label>`
+        )
+        .join("")}
+    </div>`;
+  container.querySelectorAll('input[name="cbt-answer"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      cbtAnswers.set(question.question_id, input.value);
+      renderCbtNav(payload);
+    });
+  });
+  renderCbtNav(payload);
+}
+
+function updateCbtTimer() {
+  const remaining = Math.max(0, cbtDeadline - Date.now());
+  const minutes = Math.floor(remaining / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+  $("cbt-timer").textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  if (remaining <= 0) submitCbt();
+}
+
+function startCbt() {
+  if (!activeCbtExam) return;
+  const payload = buildExamPayload(activeCbtExam);
+  if (!payload.questions.length) {
+    questionBankNotify?.("✕ Paket belum memiliki soal published.");
+    return;
+  }
+  cbtIndex = 0;
+  cbtAnswers = new Map();
+  cbtDeadline = Date.now() + Math.max(1, Number(activeCbtExam.duration_minutes) || 1) * 60000;
+  $("cbt-exam-title").textContent = activeCbtExam.title;
+  $("cbt-gate").classList.add("hidden");
+  $("cbt-workspace").classList.remove("hidden");
+  $("cbt-score").classList.add("hidden");
+  $("btn-cbt-submit").disabled = false;
+  renderCbtQuestion(payload);
+  clearInterval(cbtTimerId);
+  updateCbtTimer();
+  cbtTimerId = setInterval(updateCbtTimer, 250);
+}
+
+function submitCbt() {
+  if (!activeCbtExam) return;
+  clearInterval(cbtTimerId);
+  cbtTimerId = null;
+  const payload = buildExamPayload(activeCbtExam);
+  let score = 0;
+  let maxScore = 0;
+  payload.questions.forEach((question) => {
+    const source = questionBankData.find((item) => item.question_id === question.question_id && item.status === "published");
+    const points = Number(question.points) || 0;
+    maxScore += points;
+    if (source?.answer_key?.correct_option_id === cbtAnswers.get(question.question_id)) score += points;
+  });
+  $("cbt-score").textContent = `Skor lokal: ${score} / ${maxScore} (${cbtAnswers.size}/${payload.questions.length} soal dijawab)`;
+  $("cbt-score").classList.remove("hidden");
+  $("btn-cbt-submit").disabled = true;
+}
+
+function renderStudentPracticeData() {
+  populatePracticeTopicFilter();
+  practiceIndex = 0;
+  renderPracticeQuestion();
+  renderCbtExamList();
+}
+
 function renderQuestionBank() {
   const list = $("bank-question-list");
   const counter = $("bank-counter");
@@ -1128,10 +1372,12 @@ function toggleQuestionStatus(questionId) {
   }
 
   function buildExamPayload(exam) {
+    const questionRefs = [];
     const questions = exam.question_refs
       .map((ref) => {
-        const question = questionBankData.find((item) => item.question_id === ref.question_id);
+        const question = questionBankData.find((item) => item.question_id === ref.question_id && item.status === "published");
         if (!question) return null;
+        questionRefs.push({ question_id: question.question_id, version: ref.version });
         return {
           question_id: question.question_id,
           version: ref.version,
@@ -1151,7 +1397,7 @@ function toggleQuestionStatus(questionId) {
       requires_seb: exam.requires_seb,
       shuffle_options: exam.shuffle_options,
       status: exam.status,
-      question_refs: exam.question_refs,
+      question_refs: questionRefs,
       questions,
     };
   }
@@ -1576,6 +1822,9 @@ export async function loadDashboardContent(user, notify) {
     loadExamSets(notify);
     return loadDosenContent(notify);
   }
+  await loadQuestionBank(notify);
+  loadExamSets(notify);
+  renderStudentPracticeData();
   renderTujuanPembelajaran();
   if ($("lms-materi-grid")) $("lms-materi-grid").innerHTML = `<div class="empty-state-box">Memuat materi...</div>`;
   if ($("lms-tugas-history")) $("lms-tugas-history").innerHTML = `<div class="empty-state-box">Memuat riwayat tugas...</div>`;
@@ -1622,7 +1871,9 @@ export function showDashboardView(user, notify) {
     $("hero-welcome-title").textContent = `Halo, ${user.nama}! Mari Mulai Petualangan Belajarmu.`;
     const saved = localStorage.getItem("algo_lms_active_tab_mhs");
     const valid = saved && saved.startsWith("mhs-") && $(`panel-${saved}`);
-    switchSidebarTab(valid ? saved : "mhs-pendahuluan");
+    const hashTarget = window.location.hash.slice(1);
+    const requested = hashTarget?.startsWith("mhs-") && $(`panel-${hashTarget}`) ? hashTarget : null;
+    switchSidebarTab(requested || (valid ? saved : "mhs-pendahuluan"));
   }
   loadDashboardContent(user, notify);
 }
@@ -1633,6 +1884,12 @@ export function initDashboardUI({ onLogout, notify }) {
     btn.addEventListener("click", () => switchSidebarTab(btn.dataset.lmsTab));
   });
   $("btn-hero-start")?.addEventListener("click", () => switchSidebarTab("mhs-materi"));
+  $("practice-topic-filter")?.addEventListener("change", () => {
+    practiceIndex = 0;
+    renderPracticeQuestion();
+  });
+  $("btn-cbt-start")?.addEventListener("click", startCbt);
+  $("btn-cbt-submit")?.addEventListener("click", submitCbt);
   $("btn-dosen-hero-grade")?.addEventListener("click", () => switchSidebarTab("dosen-penilaian"));
   $("bank-search-input")?.addEventListener("input", renderQuestionBank);
   $("bank-status-filter")?.addEventListener("change", renderQuestionBank);
