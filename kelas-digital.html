@@ -205,13 +205,17 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
               <span>4. Bank Soal</span>
             </button>
+            <button type="button" class="sidebar-nav-item" data-lms-tab="dosen-paket-ujian">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M8 2v4M16 2v4M3 10h18"></path></svg>
+              <span>5. Paket Ujian</span>
+            </button>
             <button type="button" class="sidebar-nav-item" data-lms-tab="dosen-rekap-game">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="15" cy="11" r="1"></circle><circle cx="18" cy="13" r="1"></circle></svg>
-              <span>5. Rekap ALGO MATCH</span>
+              <span>6. Rekap ALGO MATCH</span>
             </button>
             <button type="button" class="sidebar-nav-item" data-lms-tab="dosen-log-aktivitas">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-              <span>6. Log Aktivitas</span>
+              <span>7. Log Aktivitas</span>
             </button>
           </nav>
         </div>
@@ -516,6 +520,19 @@
           <div id="bank-question-list" class="bank-question-list"></div>
         </div>
 
+        <div id="panel-dosen-paket-ujian" class="lms-panel hidden">
+          <div class="panel-page-header">
+            <span class="badge badge-blue">Manajemen CBT</span>
+            <h1 class="panel-page-title">Paket Ujian</h1>
+            <p class="lms-muted-text">Susun paket ujian dari soal published dan lihat payload sesi CBT tanpa kunci jawaban.</p>
+          </div>
+          <div class="card exam-set-toolbar">
+            <button type="button" id="btn-add-exam-set" class="btn btn-primary btn-sm">Buat Paket Ujian</button>
+            <span id="exam-set-counter" class="bank-counter" aria-live="polite">0 Paket Ujian</span>
+          </div>
+          <div id="exam-set-list" class="exam-set-list"></div>
+        </div>
+
         <div id="panel-dosen-rekap-game" class="lms-panel hidden">
           <div class="panel-page-header">
             <span class="badge badge-green">Analitik Praktikum</span>
@@ -658,69 +675,134 @@
 
   <div id="bank-question-modal" class="lms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="bank-question-modal-title">
     <div class="lms-modal-card bank-modal-card">
-      <h2 id="bank-question-modal-title" class="lms-modal-title">Tambah Soal</h2>
-      <p id="bank-question-modal-desc" class="lms-modal-desc">Isi detail soal dan kunci jawaban. Kunci jawaban tidak ditampilkan pada kartu daftar.</p>
       <form id="form-bank-question">
-        <input type="hidden" id="bank-edit-question-id" value="" />
-        <div class="bank-form-grid">
-          <div class="form-group">
-            <label for="bank-question-id" class="form-label">Question ID</label>
-            <input type="text" id="bank-question-id" class="form-input" required />
+        <div class="modal-sticky-header">
+          <div>
+            <h2 id="bank-question-modal-title" class="lms-modal-title">Tambah Soal</h2>
+            <p id="bank-question-modal-desc" class="lms-modal-desc">Isi detail soal dan kunci jawaban. Kunci jawaban tidak ditampilkan pada kartu daftar.</p>
           </div>
-          <div class="form-group">
-            <label for="bank-course-code" class="form-label">Course Code</label>
-            <input type="text" id="bank-course-code" class="form-input" required />
+          <button type="button" id="btn-bank-question-close" class="modal-close-btn" aria-label="Tutup form soal">&times;</button>
+        </div>
+        <div class="modal-scroll-body">
+          <input type="hidden" id="bank-edit-question-id" value="" />
+          <div class="bank-form-grid bank-form-grid--metadata">
+            <div class="form-group">
+              <label for="bank-question-id" class="form-label">Question ID</label>
+              <input type="text" id="bank-question-id" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="bank-course-code" class="form-label">Course Code</label>
+              <input type="text" id="bank-course-code" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="bank-type" class="form-label">Type</label>
+              <input type="text" id="bank-type" class="form-input" value="multiple_choice" required />
+            </div>
+            <div class="form-group">
+              <label for="bank-difficulty" class="form-label">Difficulty</label>
+              <select id="bank-difficulty" class="form-input" required>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bank-points" class="form-label">Points</label>
+              <input type="number" id="bank-points" class="form-input" min="1" required />
+            </div>
           </div>
           <div class="form-group">
             <label for="bank-topic" class="form-label">Topik</label>
             <input type="text" id="bank-topic" class="form-input" required />
           </div>
           <div class="form-group">
-            <label for="bank-type" class="form-label">Type</label>
-            <input type="text" id="bank-type" class="form-input" value="multiple_choice" required />
+            <label for="bank-stem" class="form-label">Stem</label>
+            <textarea id="bank-stem" class="form-input" rows="3" required></textarea>
           </div>
           <div class="form-group">
-            <label for="bank-difficulty" class="form-label">Difficulty</label>
-            <select id="bank-difficulty" class="form-input" required>
-              <option value="easy">Easy</option>
-              <option value="medium">Medium</option>
-              <option value="hard">Hard</option>
-            </select>
+            <label for="bank-options" class="form-label">Options (minimal 2)</label>
+            <textarea id="bank-options" class="form-input bank-options-input" rows="5" placeholder="A|Jawaban pertama&#10;B|Jawaban kedua" required></textarea>
+            <small class="bank-field-help">Tulis satu opsi per baris dengan format ID|Teks.</small>
           </div>
-          <div class="form-group">
-            <label for="bank-points" class="form-label">Points</label>
-            <input type="number" id="bank-points" class="form-input" min="1" required />
+          <div class="bank-answer-grid">
+            <div class="form-group">
+              <label for="bank-correct-option-id" class="form-label">Correct Option ID</label>
+              <input type="text" id="bank-correct-option-id" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="bank-explanation" class="form-label">Explanation</label>
+              <textarea id="bank-explanation" class="form-input bank-explanation-input" rows="5" required></textarea>
+            </div>
           </div>
-        </div>
-        <div class="form-group">
-          <label for="bank-stem" class="form-label">Stem</label>
-          <textarea id="bank-stem" class="form-input" rows="3" required></textarea>
-        </div>
-        <div class="form-group">
-          <label for="bank-options" class="form-label">Options (minimal 2)</label>
-          <textarea id="bank-options" class="form-input" rows="5" placeholder="A|Jawaban pertama&#10;B|Jawaban kedua" required></textarea>
-          <small class="bank-field-help">Tulis satu opsi per baris dengan format ID|Teks.</small>
-        </div>
-        <div class="bank-form-grid">
-          <div class="form-group">
-            <label for="bank-correct-option-id" class="form-label">Correct Option ID</label>
-            <input type="text" id="bank-correct-option-id" class="form-input" required />
-          </div>
-          <div class="form-group">
-            <label for="bank-explanation" class="form-label">Explanation</label>
-            <textarea id="bank-explanation" class="form-input" rows="3" required></textarea>
+          <div class="bank-checkbox-grid" role="group" aria-label="Kebijakan soal">
+            <label class="bank-checkbox" for="bank-shuffle-options"><input type="checkbox" id="bank-shuffle-options" /> <span>Shuffle Options</span></label>
+            <label class="bank-checkbox" for="bank-allow-review"><input type="checkbox" id="bank-allow-review" /> <span>Allow Review Flag</span></label>
+            <label class="bank-checkbox" for="bank-requires-seb"><input type="checkbox" id="bank-requires-seb" /> <span>Requires SEB</span></label>
           </div>
         </div>
-        <div class="bank-checkbox-grid">
-          <label class="bank-checkbox"><input type="checkbox" id="bank-shuffle-options" /> Shuffle Options</label>
-          <label class="bank-checkbox"><input type="checkbox" id="bank-allow-review" /> Allow Review Flag</label>
-          <label class="bank-checkbox"><input type="checkbox" id="bank-requires-seb" /> Requires SEB</label>
-        </div>
-        <div class="lms-modal-actions">
+        <div class="lms-modal-actions modal-sticky-footer">
           <button type="button" id="btn-bank-question-cancel" class="btn btn-secondary btn-sm">Batal</button>
           <button type="submit" id="btn-bank-question-save" class="btn btn-primary btn-sm">Simpan Soal</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div id="exam-set-modal" class="lms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="exam-set-modal-title">
+    <div class="lms-modal-card bank-modal-card">
+      <form id="form-exam-set">
+        <div class="modal-sticky-header">
+          <div>
+            <h2 id="exam-set-modal-title" class="lms-modal-title">Buat Paket Ujian</h2>
+            <p class="lms-modal-desc">Pilih hanya soal berstatus published. Versi soal disimpan saat paket disimpan.</p>
+          </div>
+          <button type="button" id="btn-exam-set-close" class="modal-close-btn" aria-label="Tutup form paket ujian">&times;</button>
+        </div>
+        <div class="modal-scroll-body">
+          <input type="hidden" id="exam-edit-id" value="" />
+          <div class="bank-form-grid bank-form-grid--exam">
+            <div class="form-group">
+              <label for="exam-id" class="form-label">Exam ID</label>
+              <input type="text" id="exam-id" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="exam-title" class="form-label">Judul Paket</label>
+              <input type="text" id="exam-title" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="exam-course-code" class="form-label">Course Code</label>
+              <input type="text" id="exam-course-code" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="exam-duration" class="form-label">Durasi (menit)</label>
+              <input type="number" id="exam-duration" class="form-input" min="1" required />
+            </div>
+          </div>
+          <div class="bank-checkbox-grid" role="group" aria-label="Kebijakan paket ujian">
+            <label class="bank-checkbox" for="exam-requires-seb"><input type="checkbox" id="exam-requires-seb" /> <span>Requires SEB</span></label>
+            <label class="bank-checkbox" for="exam-shuffle-options"><input type="checkbox" id="exam-shuffle-options" /> <span>Shuffle Options</span></label>
+          </div>
+          <fieldset class="exam-question-fieldset">
+            <legend class="form-label">Daftar Soal Published</legend>
+            <div id="exam-question-picker" class="exam-question-picker"></div>
+          </fieldset>
+        </div>
+        <div class="lms-modal-actions modal-sticky-footer">
+          <button type="button" id="btn-exam-set-cancel" class="btn btn-secondary btn-sm">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm">Simpan Paket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="exam-payload-modal" class="lms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="exam-payload-modal-title">
+    <div class="lms-modal-card bank-modal-card">
+      <h2 id="exam-payload-modal-title" class="lms-modal-title">Preview Payload CBT</h2>
+      <p class="lms-modal-desc">Payload ini tidak menyertakan answer_key maupun explanation.</p>
+      <pre id="exam-payload-output" class="exam-payload-output"></pre>
+      <div class="lms-modal-actions">
+        <button type="button" id="btn-exam-payload-close" class="btn btn-secondary btn-sm">Tutup</button>
+      </div>
     </div>
   </div>
 

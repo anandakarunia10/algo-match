@@ -19,8 +19,10 @@ let cachedVideoLogs = [];
 let cachedDosenSnapshot = {};
 let questionBankData = [];
 let questionBankNotify = null;
+let examSetData = [];
 const $ = (id) => document.getElementById(id);
 const QUESTION_BANK_STORAGE_KEY = "algo_lms_question_bank";
+const EXAM_SET_STORAGE_KEY = "algo_lms_exam_sets";
 
 const EVAL_QUESTIONS = [
   {
@@ -952,6 +954,215 @@ function toggleQuestionStatus(questionId) {
   }
 }
 
+  function loadExamSets(notify) {
+    const list = $("exam-set-list");
+    try {
+      const stored = localStorage.getItem(EXAM_SET_STORAGE_KEY);
+      examSetData = stored ? JSON.parse(stored) : [];
+      if (
+        !Array.isArray(examSetData) ||
+        examSetData.some((exam) => !exam?.exam_id || !Array.isArray(exam.question_refs))
+      ) {
+        throw new Error("Format Paket Ujian lokal tidak valid.");
+      }
+      renderExamSets();
+    } catch (err) {
+      examSetData = [];
+      if (list) list.innerHTML = `<div class="empty-state-box">${escapeQuestionText(err.message)}</div>`;
+      notify?.(`✕ ${err.message || "Gagal memuat Paket Ujian."}`);
+    }
+  }
+
+  function persistExamSets() {
+    localStorage.setItem(EXAM_SET_STORAGE_KEY, JSON.stringify(examSetData));
+  }
+
+  function renderExamSets() {
+    const list = $("exam-set-list");
+    const counter = $("exam-set-counter");
+    if (!list || !counter) return;
+    counter.textContent = `${examSetData.length} Paket Ujian`;
+    list.innerHTML = examSetData.length
+      ? examSetData
+          .map(
+            (exam) => `
+            <article class="exam-set-card ${exam.status === "draft" ? "is-draft" : ""}">
+              <div class="exam-set-head">
+                <div>
+                  <span class="bank-question-id">${escapeQuestionText(exam.exam_id)}</span>
+                  <h2 class="exam-set-title">${escapeQuestionText(exam.title)}</h2>
+                </div>
+                <span class="badge ${exam.status === "published" ? "badge-blue" : "badge-yellow"}">${escapeQuestionText(exam.status)}</span>
+              </div>
+              <div class="exam-set-meta">
+                <span><strong>Course:</strong> ${escapeQuestionText(exam.course_code)}</span>
+                <span><strong>Durasi:</strong> ${escapeQuestionText(exam.duration_minutes)} menit</span>
+                <span><strong>Soal:</strong> ${exam.question_refs?.length || 0}</span>
+                <span><strong>SEB:</strong> ${exam.requires_seb ? "Ya" : "Tidak"}</span>
+                <span><strong>Acak Opsi:</strong> ${exam.shuffle_options ? "Ya" : "Tidak"}</span>
+              </div>
+              <div class="exam-set-actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-preview-exam" data-exam-id="${escapeQuestionText(exam.exam_id)}">Preview Payload CBT</button>
+                <div class="bank-question-actions">
+                  <button type="button" class="btn btn-secondary btn-sm btn-edit-exam" data-exam-id="${escapeQuestionText(exam.exam_id)}">Edit</button>
+                  <button type="button" class="btn ${exam.status === "published" ? "btn-secondary" : "btn-primary"} btn-sm btn-toggle-exam-status" data-exam-id="${escapeQuestionText(exam.exam_id)}">
+                    ${exam.status === "published" ? "Kembalikan ke Draft" : "Publish"}
+                  </button>
+                </div>
+              </div>
+            </article>`
+          )
+          .join("")
+      : `<div class="empty-state-box">Belum ada Paket Ujian.</div>`;
+
+    list.querySelectorAll(".btn-edit-exam").forEach((btn) => {
+      btn.addEventListener("click", () => openExamSetModal(examSetData.find((exam) => exam.exam_id === btn.dataset.examId)));
+    });
+    list.querySelectorAll(".btn-toggle-exam-status").forEach((btn) => {
+      btn.addEventListener("click", () => toggleExamSetStatus(btn.dataset.examId));
+    });
+    list.querySelectorAll(".btn-preview-exam").forEach((btn) => {
+      btn.addEventListener("click", () => previewExamPayload(btn.dataset.examId));
+    });
+  }
+
+  function toggleExamSetStatus(examId) {
+    const exam = examSetData.find((item) => item.exam_id === examId);
+    if (!exam) return;
+    const previous = exam.status;
+    exam.status = exam.status === "published" ? "draft" : "published";
+    try {
+      persistExamSets();
+      renderExamSets();
+      questionBankNotify?.(`✓ Paket Ujian ${examId} diubah menjadi ${exam.status}.`);
+    } catch (err) {
+      exam.status = previous;
+      questionBankNotify?.(`✕ Gagal menyimpan status Paket Ujian: ${err.message}`);
+    }
+  }
+
+  function closeExamSetModal() {
+    $("exam-set-modal")?.classList.add("hidden");
+  }
+
+  function openExamSetModal(exam = null) {
+    const form = $("form-exam-set");
+    if (!form) return;
+    form.reset();
+    $("exam-edit-id").value = exam?.exam_id || "";
+    $("exam-set-modal-title").textContent = exam ? "Edit Paket Ujian" : "Buat Paket Ujian";
+    $("exam-id").value = exam?.exam_id || "";
+    $("exam-title").value = exam?.title || "";
+    $("exam-course-code").value = exam?.course_code || "";
+    $("exam-duration").value = exam?.duration_minutes || 60;
+    $("exam-requires-seb").checked = exam?.requires_seb ?? false;
+    $("exam-shuffle-options").checked = exam?.shuffle_options ?? false;
+    const selectedIds = new Set(exam?.question_refs?.map((ref) => ref.question_id) || []);
+    const published = questionBankData.filter((item) => item.status === "published");
+    $("exam-question-picker").innerHTML = published.length
+      ? published
+          .map(
+            (item) => `
+            <label class="exam-question-option">
+              <input type="checkbox" name="exam-question" value="${escapeQuestionText(item.question_id)}" ${selectedIds.has(item.question_id) ? "checked" : ""} />
+              <span><strong>${escapeQuestionText(item.question_id)} — ${escapeQuestionText(item.topic)}</strong><small>Versi ${escapeQuestionText(item.version)} • ${escapeQuestionText(item.stem)}</small></span>
+            </label>`
+          )
+          .join("")
+      : `<div class="empty-state-box">Belum ada soal published.</div>`;
+    document.querySelectorAll(".exam-question-option").forEach((label) => {
+      const input = label.querySelector('input[type="checkbox"]');
+      if (!input) return;
+      const syncSelected = () => label.classList.toggle("is-selected", input.checked);
+      syncSelected();
+      input.addEventListener("change", syncSelected);
+    });
+    $("exam-set-modal").classList.remove("hidden");
+    $("exam-id").focus();
+  }
+
+  function saveExamSetFromForm(notify) {
+    const editId = $("exam-edit-id").value;
+    const examId = $("exam-id").value.trim();
+    if (examSetData.some((exam) => exam.exam_id === examId && exam.exam_id !== editId)) {
+      notify("✕ Exam ID sudah digunakan.");
+      return;
+    }
+    const selected = [...document.querySelectorAll('input[name="exam-question"]:checked')];
+    if (!selected.length) {
+      notify("✕ Pilih minimal satu soal published.");
+      return;
+    }
+    const questionRefs = selected.map((input) => {
+      const question = questionBankData.find((item) => item.question_id === input.value && item.status === "published");
+      return question ? { question_id: question.question_id, version: Number(question.version) || 1 } : null;
+    });
+    if (questionRefs.some((ref) => !ref)) {
+      notify("✕ Soal terpilih tidak lagi berstatus published.");
+      return;
+    }
+    const existing = examSetData.find((exam) => exam.exam_id === editId);
+    const exam = {
+      exam_id: examId,
+      title: $("exam-title").value.trim(),
+      course_code: $("exam-course-code").value.trim(),
+      duration_minutes: Number($("exam-duration").value),
+      requires_seb: $("exam-requires-seb").checked,
+      shuffle_options: $("exam-shuffle-options").checked,
+      question_refs: questionRefs,
+      status: existing?.status || "draft",
+      updated_at: new Date().toISOString(),
+    };
+    const previous = examSetData.slice();
+    if (existing) examSetData[examSetData.indexOf(existing)] = exam;
+    else examSetData.push(exam);
+    try {
+      persistExamSets();
+      renderExamSets();
+      closeExamSetModal();
+      notify(`✓ Paket Ujian ${examId} berhasil ${existing ? "diperbarui" : "dibuat"}.`);
+    } catch (err) {
+      examSetData = previous;
+      notify(`✕ Gagal menyimpan Paket Ujian: ${err.message}`);
+    }
+  }
+
+  function buildExamPayload(exam) {
+    const questions = exam.question_refs
+      .map((ref) => {
+        const question = questionBankData.find((item) => item.question_id === ref.question_id);
+        if (!question) return null;
+        return {
+          question_id: question.question_id,
+          version: ref.version,
+          type: question.type,
+          difficulty: question.difficulty,
+          points: question.points,
+          stem: question.stem,
+          options: question.options.map((option) => ({ id: option.id, text: option.text })),
+        };
+      })
+      .filter(Boolean);
+    return {
+      exam_id: exam.exam_id,
+      title: exam.title,
+      course_code: exam.course_code,
+      duration_minutes: exam.duration_minutes,
+      requires_seb: exam.requires_seb,
+      shuffle_options: exam.shuffle_options,
+      status: exam.status,
+      question_refs: exam.question_refs,
+      questions,
+    };
+  }
+
+  function previewExamPayload(examId) {
+    const exam = examSetData.find((item) => item.exam_id === examId);
+    if (!exam) return;
+    $("exam-payload-output").textContent = JSON.stringify(buildExamPayload(exam), null, 2);
+    $("exam-payload-modal").classList.remove("hidden");
+  }
+
 function renderDosenMateriList(list, notify) {
   cachedDosenMateri = list || [];
   const box = $("dosen-materi-list");
@@ -1361,7 +1572,8 @@ export async function loadDosenContent(notify) {
 
 export async function loadDashboardContent(user, notify) {
   if (user.role === "dosen") {
-    loadQuestionBank(notify);
+    await loadQuestionBank(notify);
+    loadExamSets(notify);
     return loadDosenContent(notify);
   }
   renderTujuanPembelajaran();
@@ -1430,6 +1642,7 @@ export function initDashboardUI({ onLogout, notify }) {
   });
   $("btn-add-bank-question")?.addEventListener("click", () => openQuestionModal());
   $("btn-bank-question-cancel")?.addEventListener("click", closeQuestionModal);
+  $("btn-bank-question-close")?.addEventListener("click", closeQuestionModal);
   $("bank-question-modal")?.addEventListener("click", (e) => {
     if (e.target === $("bank-question-modal")) closeQuestionModal();
   });
@@ -1448,6 +1661,22 @@ export function initDashboardUI({ onLogout, notify }) {
     } catch (err) {
       notify(`✕ Gagal reset Bank Soal: ${err.message}`);
     }
+  });
+  $("btn-add-exam-set")?.addEventListener("click", () => openExamSetModal());
+  $("btn-exam-set-cancel")?.addEventListener("click", closeExamSetModal);
+  $("btn-exam-set-close")?.addEventListener("click", closeExamSetModal);
+  $("exam-set-modal")?.addEventListener("click", (e) => {
+    if (e.target === $("exam-set-modal")) closeExamSetModal();
+  });
+  $("form-exam-set")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    saveExamSetFromForm(notify);
+  });
+  $("btn-exam-payload-close")?.addEventListener("click", () => {
+    $("exam-payload-modal")?.classList.add("hidden");
+  });
+  $("exam-payload-modal")?.addEventListener("click", (e) => {
+    if (e.target === $("exam-payload-modal")) $("exam-payload-modal").classList.add("hidden");
   });
   $("btn-mobile-sidebar")?.addEventListener("click", () => toggleMobileSidebar());
   $("sidebar-backdrop")?.addEventListener("click", () => toggleMobileSidebar(true));
