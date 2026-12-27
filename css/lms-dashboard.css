@@ -690,6 +690,160 @@ body.lms-in-dashboard .main-wrapper {
   flex-wrap: wrap;
 }
 
+.practice-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.practice-toolbar .form-group {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.practice-question-card,
+.cbt-gate,
+.cbt-workspace {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.practice-question-head,
+.cbt-workspace-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.practice-question-stem {
+  color: var(--dark-navy);
+  font-size: 1.08rem;
+  line-height: 1.55;
+  margin: 6px 0 0;
+}
+
+.practice-options {
+  display: grid;
+  gap: 10px;
+}
+
+.practice-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: #F8FAFC;
+  color: var(--dark-navy);
+  cursor: pointer;
+}
+
+.practice-option input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.practice-option.is-correct {
+  border-color: #16A34A;
+  background-color: #F0FDF4;
+}
+
+.practice-option.is-wrong {
+  border-color: #DC2626;
+  background-color: #FEF2F2;
+}
+
+.practice-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.practice-explanation {
+  margin-top: 14px;
+  padding: 12px;
+  border-left: 4px solid #2563EB;
+  border-radius: 8px;
+  background-color: #EFF6FF;
+  color: var(--dark-navy);
+}
+
+.practice-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.cbt-gate,
+.cbt-workspace {
+  margin-top: 20px;
+}
+
+.cbt-seb-warning {
+  padding: 12px;
+  border: 1px solid #F59E0B;
+  border-radius: 10px;
+  background-color: #FFFBEB;
+  color: #92400E;
+  margin-bottom: 16px;
+}
+
+.cbt-timer {
+  display: block;
+  color: #DC2626;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.cbt-question-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.cbt-nav-btn {
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: var(--dark-navy);
+  cursor: pointer;
+}
+
+.cbt-nav-btn.active {
+  border-color: #2563EB;
+  background-color: #2563EB;
+  color: #FFFFFF;
+}
+
+.cbt-nav-btn.answered:not(.active) {
+  background-color: #DCFCE7;
+  border-color: #16A34A;
+}
+
+.cbt-score {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #16A34A;
+  border-radius: 10px;
+  background-color: #F0FDF4;
+  color: #166534;
+  font-weight: 800;
+}
+
 .bank-seb-pill {
   display: inline-flex;
   align-items: center;
@@ -1242,6 +1396,18 @@ body.lms-in-dashboard .main-wrapper {
   }
   .bank-toolbar-actions {
     flex-direction: column;
+  }
+  .practice-toolbar,
+  .practice-question-head,
+  .cbt-workspace-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .practice-actions {
+    flex-direction: column;
+  }
+  .practice-actions .btn {
+    width: 100%;
   }
 }
 
@@ -2023,6 +2189,41 @@ body.lms-in-dashboard .main-wrapper {
   background-color: #1E293B;
   border-color: #334155;
   border-left-color: #2563EB;
+}
+
+[data-theme="dark"] .practice-option,
+[data-theme="dark"] .cbt-nav-btn {
+  background-color: #0F172A;
+  border-color: #334155;
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .practice-option.is-correct,
+[data-theme="dark"] .cbt-score {
+  background-color: #14532D;
+  border-color: #22C55E;
+  color: #DCFCE7;
+}
+
+[data-theme="dark"] .practice-option.is-wrong {
+  background-color: #7F1D1D;
+  border-color: #EF4444;
+}
+
+[data-theme="dark"] .practice-explanation {
+  background-color: #1E3A8A;
+  color: #DBEAFE;
+}
+
+[data-theme="dark"] .cbt-seb-warning {
+  background-color: #78350F;
+  border-color: #F59E0B;
+  color: #FEF3C7;
+}
+
+[data-theme="dark"] .cbt-nav-btn.answered:not(.active) {
+  background-color: #14532D;
+  border-color: #22C55E;
 }
 
 [data-theme="dark"] .exam-set-card,
