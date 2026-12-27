@@ -1070,6 +1070,13 @@ function toggleQuestionStatus(questionId) {
           )
           .join("")
       : `<div class="empty-state-box">Belum ada soal published.</div>`;
+    document.querySelectorAll(".exam-question-option").forEach((label) => {
+      const input = label.querySelector('input[type="checkbox"]');
+      if (!input) return;
+      const syncSelected = () => label.classList.toggle("is-selected", input.checked);
+      syncSelected();
+      input.addEventListener("change", syncSelected);
+    });
     $("exam-set-modal").classList.remove("hidden");
     $("exam-id").focus();
   }
@@ -1635,6 +1642,7 @@ export function initDashboardUI({ onLogout, notify }) {
   });
   $("btn-add-bank-question")?.addEventListener("click", () => openQuestionModal());
   $("btn-bank-question-cancel")?.addEventListener("click", closeQuestionModal);
+  $("btn-bank-question-close")?.addEventListener("click", closeQuestionModal);
   $("bank-question-modal")?.addEventListener("click", (e) => {
     if (e.target === $("bank-question-modal")) closeQuestionModal();
   });
@@ -1656,6 +1664,7 @@ export function initDashboardUI({ onLogout, notify }) {
   });
   $("btn-add-exam-set")?.addEventListener("click", () => openExamSetModal());
   $("btn-exam-set-cancel")?.addEventListener("click", closeExamSetModal);
+  $("btn-exam-set-close")?.addEventListener("click", closeExamSetModal);
   $("exam-set-modal")?.addEventListener("click", (e) => {
     if (e.target === $("exam-set-modal")) closeExamSetModal();
   });
