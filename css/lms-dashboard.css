@@ -704,6 +704,19 @@ body.lms-in-dashboard .main-wrapper {
   margin: 0;
 }
 
+.practice-toolbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.practice-toolbar-actions .btn {
+  flex-shrink: 0;
+}
+
 .practice-question-card,
 .cbt-gate,
 .cbt-workspace {
@@ -775,6 +788,16 @@ body.lms-in-dashboard .main-wrapper {
   border-radius: 8px;
   background-color: #EFF6FF;
   color: var(--dark-navy);
+}
+
+.practice-result {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-primary);
+  color: var(--dark-navy);
+  font-weight: 700;
 }
 
 .practice-actions {
@@ -1402,6 +1425,12 @@ body.lms-in-dashboard .main-wrapper {
   .cbt-workspace-head {
     flex-direction: column;
     align-items: stretch;
+  }
+  .practice-toolbar-actions {
+    width: 100%;
+  }
+  .practice-toolbar-actions .btn {
+    width: 100%;
   }
   .practice-actions {
     flex-direction: column;

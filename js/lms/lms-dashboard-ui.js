@@ -21,9 +21,8 @@ let questionBankData = [];
 let questionBankNotify = null;
 let examSetData = [];
 let practiceIndex = 0;
-let practiceAnswers = new Map();
-let practiceFlags = new Set();
-let practiceSubmitted = new Set();
+let practiceBatchIndex = 0;
+let practiceProgress = { topics: {} };
 let activeCbtExam = null;
 let cbtIndex = 0;
 let cbtAnswers = new Map();
@@ -32,6 +31,8 @@ let cbtDeadline = 0;
 const $ = (id) => document.getElementById(id);
 const QUESTION_BANK_STORAGE_KEY = "algo_lms_question_bank";
 const EXAM_SET_STORAGE_KEY = "algo_lms_exam_sets";
+const PRACTICE_PROGRESS_STORAGE_KEY = "algo_lms_practice_progress";
+const PRACTICE_BATCH_SIZE = 10;
 
 const EVAL_QUESTIONS = [
   {
@@ -727,6 +728,62 @@ function resetBankFilters() {
   renderQuestionBank();
 }
 
+function loadPracticeProgress(notify) {
+  const stored = localStorage.getItem(PRACTICE_PROGRESS_STORAGE_KEY);
+  if (!stored) {
+    practiceProgress = { topics: {} };
+    return;
+  }
+  try {
+    const parsed = JSON.parse(stored);
+    if (!parsed || typeof parsed !== "object" || !parsed.topics || typeof parsed.topics !== "object") {
+      throw new Error("Format progres latihan lokal tidak valid.");
+    }
+    practiceProgress = parsed;
+  } catch (err) {
+    practiceProgress = { topics: {} };
+    notify?.(`✕ Gagal memuat progres latihan: ${err.message}`);
+  }
+}
+
+function persistPracticeProgress() {
+  localStorage.setItem(PRACTICE_PROGRESS_STORAGE_KEY, JSON.stringify(practiceProgress));
+}
+
+function savePracticeProgress() {
+  try {
+    persistPracticeProgress();
+    return true;
+  } catch (err) {
+    questionBankNotify?.(`✕ Gagal menyimpan progres latihan: ${err.message}`);
+    return false;
+  }
+}
+
+function getPracticeTopicProgress(topic, create = false) {
+  if (!topic) return null;
+  let state = practiceProgress.topics[topic];
+  if (!state || typeof state !== "object") {
+    if (!create) return null;
+    state = { answers: {}, flags: [], submitted: [] };
+    practiceProgress.topics[topic] = state;
+  }
+  if (!state.answers || typeof state.answers !== "object") state.answers = {};
+  if (!Array.isArray(state.flags)) state.flags = [];
+  if (!Array.isArray(state.submitted)) state.submitted = [];
+  return state;
+}
+
+function hasPracticeProgress(topic) {
+  const hasState = (state) =>
+    state &&
+    (Object.keys(state.answers || {}).length > 0 ||
+      (state.flags || []).length > 0 ||
+      (state.submitted || []).length > 0);
+  if (topic) return hasState(getPracticeTopicProgress(topic));
+  return Object.values(practiceProgress.topics).some(hasState);
+}
+
 function getPublishedQuestions() {
   return questionBankData.filter((item) => item.status === "published");
 }
@@ -740,11 +797,18 @@ function populatePracticeTopicFilter() {
     .map((topic) => `<option value="${escapeQuestionText(topic)}">${escapeQuestionText(topic)}</option>`)
     .join("")}`;
   filter.value = topics.includes(selected) ? selected : "";
+  filter.dataset.currentTopic = filter.value;
 }
 
 function getPracticeQuestions() {
   const topic = $("practice-topic-filter")?.value || "";
   return getPublishedQuestions().filter((item) => !topic || item.topic === topic);
+}
+
+function getPracticeVisibleQuestions(questions) {
+  if ($("practice-topic-filter")?.value) return questions;
+  const start = practiceBatchIndex * PRACTICE_BATCH_SIZE;
+  return questions.slice(start, start + PRACTICE_BATCH_SIZE);
 }
 
 function renderPracticeQuestion() {
@@ -757,11 +821,37 @@ function renderPracticeQuestion() {
     container.innerHTML = `<div class="empty-state-box">Belum ada soal published untuk topik ini.</div>`;
     return;
   }
-  practiceIndex = Math.min(practiceIndex, questions.length - 1);
-  const question = questions[practiceIndex];
-  const submitted = practiceSubmitted.has(question.question_id);
-  const selected = practiceAnswers.get(question.question_id);
+  const selectedTopic = $("practice-topic-filter")?.value || "";
+  const batchCount = selectedTopic ? 1 : Math.ceil(questions.length / PRACTICE_BATCH_SIZE);
+  practiceBatchIndex = Math.max(0, Math.min(practiceBatchIndex, batchCount - 1));
+  const visibleQuestions = getPracticeVisibleQuestions(questions);
+  practiceIndex = Math.min(practiceIndex, visibleQuestions.length - 1);
+  const question = visibleQuestions[practiceIndex];
+  const topic = selectedTopic || question.topic;
+  const topicProgress = getPracticeTopicProgress(topic);
+  const submitted = topicProgress?.submitted.includes(question.question_id) || false;
+  const selected = topicProgress?.answers[question.question_id];
   const correctId = question.answer_key?.correct_option_id;
+  const topicQuestions = getPublishedQuestions().filter((item) => item.topic === topic);
+  const submittedQuestions = topicQuestions.filter((item) => topicProgress?.submitted.includes(item.question_id));
+  const correctCount = submittedQuestions.filter(
+    (item) => topicProgress?.answers[item.question_id] === item.answer_key?.correct_option_id
+  ).length;
+  const score = submittedQuestions.reduce(
+    (total, item) =>
+      topicProgress?.answers[item.question_id] === item.answer_key?.correct_option_id
+        ? total + (Number(item.points) || 0)
+        : total,
+    0
+  );
+  const maxScore = topicQuestions.reduce((total, item) => total + (Number(item.points) || 0), 0);
+  const reviewCount = topicProgress?.flags.filter((id) =>
+    topicQuestions.some((item) => item.question_id === id)
+  ).length || 0;
+  const batchLabel = selectedTopic
+    ? ""
+    : ` • Batch ${practiceBatchIndex + 1}/${batchCount}`;
+  counter.textContent = `${questions.length} soal published${batchLabel}`;
   container.innerHTML = `
     <article class="card practice-question-card">
       <div class="practice-question-head">
@@ -769,7 +859,7 @@ function renderPracticeQuestion() {
           <span class="bank-question-id">${escapeQuestionText(question.question_id)} • ${escapeQuestionText(question.topic)}</span>
           <h2 class="practice-question-stem">${escapeQuestionText(question.stem)}</h2>
         </div>
-        <span class="badge badge-blue">${practiceIndex + 1}/${questions.length}</span>
+        <span class="badge badge-blue">${practiceBatchIndex * PRACTICE_BATCH_SIZE + practiceIndex + 1}/${questions.length}</span>
       </div>
       <div class="practice-options">
         ${question.options
@@ -783,40 +873,79 @@ function renderPracticeQuestion() {
           .join("")}
       </div>
       <label class="practice-review">
-        <input type="checkbox" id="practice-review" ${practiceFlags.has(question.question_id) ? "checked" : ""} />
+        <input type="checkbox" id="practice-review" ${topicProgress?.flags.includes(question.question_id) ? "checked" : ""} />
         <span>Tandai ragu-ragu</span>
       </label>
+      ${submittedQuestions.length
+        ? `<div class="practice-result">Skor topik: ${score}/${maxScore} poin • Benar: ${correctCount}/${topicQuestions.length} soal • Ragu-ragu: ${reviewCount} soal</div>`
+        : ""}
       ${submitted ? `<div class="practice-explanation"><strong>Pembahasan:</strong> ${escapeQuestionText(question.answer_key?.explanation || "-")}</div>` : ""}
       <div class="practice-actions">
-        <button type="button" id="btn-practice-prev" class="btn btn-secondary btn-sm" ${practiceIndex === 0 ? "disabled" : ""}>Sebelumnya</button>
+        <button type="button" id="btn-practice-prev" class="btn btn-secondary btn-sm" ${practiceIndex === 0 && (!selectedTopic && practiceBatchIndex === 0) ? "disabled" : ""}>Sebelumnya</button>
         <button type="button" id="btn-practice-submit" class="btn btn-primary btn-sm" ${submitted ? "disabled" : ""}>Submit Jawaban</button>
-        <button type="button" id="btn-practice-next" class="btn btn-secondary btn-sm" ${practiceIndex === questions.length - 1 ? "disabled" : ""}>Berikutnya</button>
+        <button type="button" id="btn-practice-next" class="btn btn-secondary btn-sm" ${practiceIndex === visibleQuestions.length - 1 && (selectedTopic || practiceBatchIndex === batchCount - 1) ? "disabled" : ""}>Berikutnya</button>
       </div>
     </article>`;
 
   container.querySelectorAll('input[name="practice-answer"]').forEach((input) => {
-    input.addEventListener("change", () => practiceAnswers.set(question.question_id, input.value));
+    input.addEventListener("change", () => {
+      const state = getPracticeTopicProgress(topic, true);
+      state.answers[question.question_id] = input.value;
+      savePracticeProgress();
+    });
   });
   $("practice-review")?.addEventListener("change", (event) => {
-    if (event.target.checked) practiceFlags.add(question.question_id);
-    else practiceFlags.delete(question.question_id);
+    const state = getPracticeTopicProgress(topic, true);
+    if (event.target.checked && !state.flags.includes(question.question_id)) state.flags.push(question.question_id);
+    if (!event.target.checked) state.flags = state.flags.filter((id) => id !== question.question_id);
+    savePracticeProgress();
   });
   $("btn-practice-prev")?.addEventListener("click", () => {
-    practiceIndex -= 1;
+    if (practiceIndex > 0) practiceIndex -= 1;
+    else if (!selectedTopic && practiceBatchIndex > 0) {
+      practiceBatchIndex -= 1;
+      practiceIndex = PRACTICE_BATCH_SIZE - 1;
+    }
     renderPracticeQuestion();
   });
   $("btn-practice-next")?.addEventListener("click", () => {
-    practiceIndex += 1;
+    if (practiceIndex < visibleQuestions.length - 1) practiceIndex += 1;
+    else if (!selectedTopic && practiceBatchIndex < batchCount - 1) {
+      practiceBatchIndex += 1;
+      practiceIndex = 0;
+    }
     renderPracticeQuestion();
   });
   $("btn-practice-submit")?.addEventListener("click", () => {
-    if (!practiceAnswers.has(question.question_id)) {
+    const state = getPracticeTopicProgress(topic);
+    if (!state?.answers[question.question_id]) {
       questionBankNotify?.("✕ Pilih satu jawaban terlebih dahulu.");
       return;
     }
-    practiceSubmitted.add(question.question_id);
+    const current = getPracticeTopicProgress(topic, true);
+    if (!current.submitted.includes(question.question_id)) current.submitted.push(question.question_id);
+    savePracticeProgress();
     renderPracticeQuestion();
   });
+}
+
+function resetCurrentPracticeTopic() {
+  const selectedTopic = $("practice-topic-filter")?.value || "";
+  const questions = getPracticeQuestions();
+  const visibleQuestions = getPracticeVisibleQuestions(questions);
+  const question = visibleQuestions[practiceIndex];
+  const topic = selectedTopic || question?.topic;
+  if (!topic) return;
+  if (!hasPracticeProgress(topic)) {
+    questionBankNotify?.("Belum ada progres latihan untuk topik ini.");
+    return;
+  }
+  if (!window.confirm(`Ulangi topik "${topic}"? Progres dan hasil topik ini akan dihapus.`)) return;
+  delete practiceProgress.topics[topic];
+  savePracticeProgress();
+  practiceIndex = 0;
+  practiceBatchIndex = 0;
+  renderPracticeQuestion();
 }
 
 function renderCbtExamList() {
@@ -958,6 +1087,7 @@ function submitCbt() {
 function renderStudentPracticeData() {
   populatePracticeTopicFilter();
   practiceIndex = 0;
+  practiceBatchIndex = 0;
   renderPracticeQuestion();
   renderCbtExamList();
 }
@@ -1880,14 +2010,23 @@ export function showDashboardView(user, notify) {
 
 export function initDashboardUI({ onLogout, notify }) {
   questionBankNotify = notify;
+  loadPracticeProgress(notify);
   document.querySelectorAll(".sidebar-nav-item").forEach((btn) => {
     btn.addEventListener("click", () => switchSidebarTab(btn.dataset.lmsTab));
   });
   $("btn-hero-start")?.addEventListener("click", () => switchSidebarTab("mhs-materi"));
-  $("practice-topic-filter")?.addEventListener("change", () => {
+  $("practice-topic-filter")?.addEventListener("change", (event) => {
+    const previousTopic = $("practice-topic-filter").dataset.currentTopic || "";
+    if (hasPracticeProgress(previousTopic) && !window.confirm("Pindah topik? Progres atau hasil topik sebelumnya belum di-reset.")) {
+      event.target.value = previousTopic;
+      return;
+    }
+    $("practice-topic-filter").dataset.currentTopic = event.target.value;
     practiceIndex = 0;
+    practiceBatchIndex = 0;
     renderPracticeQuestion();
   });
+  $("btn-practice-reset")?.addEventListener("click", resetCurrentPracticeTopic);
   $("btn-cbt-start")?.addEventListener("click", startCbt);
   $("btn-cbt-submit")?.addEventListener("click", submitCbt);
   $("btn-dosen-hero-grade")?.addEventListener("click", () => switchSidebarTab("dosen-penilaian"));
