@@ -195,23 +195,35 @@ function loadYouTubeAPI() {
   return ytApiPromise;
 }
 
+function isVideoEnded(v) {
+  return (
+    v?.endedByPlayer === true ||
+    v?.statusTuntas === "Tuntas" ||
+    v?.selesai === true ||
+    v?.status === "ENDED"
+  );
+}
+
 function flushVideoSession(row) {
   const s = activeVideoSessions.get(row);
-  if (!s || s.sent) return;
+  if (!s) return;
   if (s.playStartMs) {
     s.durasiDetik += Math.round((Date.now() - s.playStartMs) / 1000);
     s.playStartMs = null;
     if (s.player?.getCurrentTime) {
       s.posisiDetikTerakhir = Math.round(s.player.getCurrentTime() || 0);
+      s.maxPosDetik = Math.max(s.maxPosDetik || 0, s.posisiDetikTerakhir);
     }
   } else if (!s.waktuMulai) {
     s.waktuMulai = formatLocalDateTime(new Date(s.openedMs));
     s.durasiDetik = Math.round((Date.now() - s.openedMs) / 1000);
   }
-  activeVideoSessions.delete(row);
+  const endedByPlayer = s.endedByPlayer === true;
+  if (endedByPlayer) activeVideoSessions.delete(row);
   if (s.durasiDetik < 3 || !s.user?.nim) return;
-  s.sent = true;
   apiLogVideo({
+    sessionId: s.sessionId,
+    embedKey: s.embedKey,
     nim: s.user.nim,
     nama: s.user.nama,
     pertemuan: s.pertemuan,
@@ -220,7 +232,9 @@ function flushVideoSession(row) {
     waktuSelesai: formatLocalDateTime(new Date()),
     durasiDetik: s.durasiDetik,
     posisiDetikTerakhir: s.posisiDetikTerakhir,
-    selesai: !!s.ended,
+    maxPosDetik: s.maxPosDetik || s.posisiDetikTerakhir || 0,
+    endedByPlayer,
+    selesai: endedByPlayer,
   }).catch(() => {});
 }
 
@@ -232,16 +246,21 @@ function startVideoSession(row, user) {
   if (activeVideoSessions.has(row)) return;
   const iframe = row.querySelector("iframe[data-yt-id]");
   if (!iframe || !user?.nim) return;
+  const ytId = iframe.dataset.ytId || "unknown";
+  const slot = row.dataset.materiKey || row.dataset.judul || "0";
   const session = {
+    sessionId: `${user.nim}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    embedKey: `yt:${ytId}:${slot}`,
     user,
     pertemuan: row.dataset.pertemuan || "",
     judulMateri: row.dataset.judul || "",
     waktuMulai: null,
     durasiDetik: 0,
     posisiDetikTerakhir: 0,
+    maxPosDetik: 0,
+    endedByPlayer: false,
     playStartMs: null,
     openedMs: Date.now(),
-    sent: false,
     player: null,
   };
   activeVideoSessions.set(row, session);
@@ -260,9 +279,10 @@ function startVideoSession(row, user) {
             }
             if (session.player?.getCurrentTime) {
               session.posisiDetikTerakhir = Math.round(session.player.getCurrentTime() || 0);
+              session.maxPosDetik = Math.max(session.maxPosDetik || 0, session.posisiDetikTerakhir);
             }
             if (ev.data === YT.PlayerState.ENDED) {
-              session.ended = true;
+              session.endedByPlayer = true;
               flushVideoSession(row);
             }
           }
@@ -1766,7 +1786,7 @@ function buildRekapMahasiswa(data) {
     if (!entry) return;
     entry.sesiVideo += 1;
     entry.durasiVideo += Number(v.durasiDetik) || 0;
-    if (Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED") {
+    if (isVideoEnded(v)) {
       entry.tuntasVideo += 1;
     }
   });
@@ -1818,7 +1838,7 @@ function getFilteredLogs() {
     total: cachedVideoLogs.length,
     rows: cachedVideoLogs.filter((v) => {
       const matchQuery = `${v.nim || ""} ${v.nama || ""} ${v.pertemuan || ""} ${v.judulMateri || ""}`.toLowerCase().includes(query);
-      const isDone = Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED";
+      const isDone = isVideoEnded(v);
       const statusLabel = isDone ? "Tuntas" : "Sebagian";
       const matchQuick = !quick || statusLabel === quick;
       return matchQuery && matchQuick;
@@ -1844,7 +1864,7 @@ function exportFilteredLogsToCsv() {
       : type === "rekap"
         ? rows.map((r) => [r.nim, r.nama, r.loginTerakhir, `${r.durasiVideo} dtk`, `${r.sesiVideo} / ${r.tuntasVideo} Tuntas`, `${r.tugasCount} Tugas`, r.skorAlgo !== null ? r.skorAlgo : "-"])
         : rows.map((v) => {
-          const isDone = Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED";
+          const isDone = isVideoEnded(v);
           return [
             v.timestampCatat || v.timestamp || v.waktuCatat || "-",
             v.nim || "-",
@@ -1913,7 +1933,7 @@ function renderDosenLogAktivitas() {
       ? rows
           .map(
             (v) => {
-              const isDone = Number(v.durasiDetik) >= 60 || v.selesai === true || v.status === "ENDED";
+              const isDone = isVideoEnded(v);
               return `
           <tr>
             <td>${v.timestampCatat || v.timestamp || v.waktuCatat || "-"}</td>
