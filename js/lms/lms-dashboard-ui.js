@@ -31,6 +31,62 @@ let cbtAnswers = new Map();
 let cbtTimerId = null;
 let cbtDeadline = 0;
 const $ = (id) => document.getElementById(id);
+
+const MATERIAL_TYPE_MAP = {
+  "Modul PDF": "pdf",
+  pdf: "pdf",
+  Video: "video",
+  video: "video",
+  Slide: "slide",
+  slide: "slide",
+  Referensi: "article",
+  article: "article",
+  "E-Book Web": "ebook",
+  ebook: "ebook",
+};
+
+const MATERIAL_TYPE_LABELS = {
+  video: "Video",
+  pdf: "Modul PDF",
+  slide: "Slide",
+  ebook: "E-Book Web",
+  article: "Referensi",
+};
+
+const MATERIAL_TYPE_TO_SELECT_VALUE = {
+  pdf: "Modul PDF",
+  video: "Video",
+  slide: "Slide",
+  article: "Referensi",
+  ebook: "E-Book Web",
+};
+
+function normalizeMaterialType(rawType) {
+  const key = String(rawType || "").trim();
+  return MATERIAL_TYPE_MAP[key] || MATERIAL_TYPE_MAP[key.toLowerCase()] || "article";
+}
+
+function normalizeMaterialUrl(rawUrl) {
+  const trimmed = String(rawUrl || "").trim();
+  if (!trimmed || /^(javascript|data|vbscript):/i.test(trimmed)) {
+    return { valid: false, error: "URL materi tidak valid atau protokol tidak diizinkan." };
+  }
+  const withProto = /^https?:\/\//i.test(trimmed) ? trimmed.replace(/^http:\/\//i, "https://") : `https://${trimmed}`;
+  try {
+    const parsed = new URL(withProto);
+    if (parsed.protocol !== "https:") {
+      return { valid: false, error: "Format URL materi tidak valid." };
+    }
+    const url = parsed.toString();
+    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+    const embedUrl = driveMatch
+      ? `https://drive.google.com/file/d/${driveMatch[1]}/preview`
+      : getYouTubeEmbedUrl(url) || url;
+    return { valid: true, url, embedUrl };
+  } catch {
+    return { valid: false, error: "Format URL materi tidak valid." };
+  }
+}
 const QUESTION_BANK_STORAGE_KEY = "algo_lms_question_bank";
 const EXAM_SET_STORAGE_KEY = "algo_lms_exam_sets";
 const PRACTICE_PROGRESS_STORAGE_KEY = "algo_lms_practice_progress";
@@ -338,8 +394,12 @@ function renderMateriList(list, ctx = {}) {
         .map((m, mIdx) => {
           const itemKey = `${grp.title}::${m.judul || mIdx}`;
           const isDone = !!doneMap[itemKey];
-          const embedUrl = getYouTubeEmbedUrl(m.link);
-          const ytId = extractYouTubeId(m.link);
+          const normType = normalizeMaterialType(m.tipe);
+          const rawLink = m.link || m.url || "";
+          const urlInfo = normalizeMaterialUrl(rawLink);
+          const safeUrl = urlInfo.valid ? urlInfo.url : "#";
+          const embedUrl = getYouTubeEmbedUrl(safeUrl);
+          const ytId = extractYouTubeId(safeUrl);
           const apiEmbedUrl = embedUrl
             ? `${embedUrl}${embedUrl.includes("?") ? "&" : "?"}enablejsapi=1`
             : null;
@@ -347,8 +407,13 @@ function renderMateriList(list, ctx = {}) {
             ? `<div class="video-embed-wrapper">
                  <iframe src="${apiEmbedUrl}" data-yt-id="${ytId || ""}" title="${m.judul}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
                </div>
-               <a href="${m.link}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm acc-yt-fallback">Buka Video di YouTube</a>`
-            : `<a href="${m.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka Materi</a>`;
+               <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm acc-yt-fallback">Buka Video di YouTube</a>`
+            : urlInfo.valid && urlInfo.embedUrl !== safeUrl
+              ? `<div class="video-embed-wrapper">
+                   <iframe src="${urlInfo.embedUrl}" title="${m.judul}" allowfullscreen loading="lazy"></iframe>
+                 </div>
+                 <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm acc-yt-fallback">Buka di tab baru</a>`
+              : `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka di tab baru</a>`;
 
           return `
             <div class="acc-row" data-materi-key="${itemKey}" data-pertemuan="${grp.title}" data-judul="${m.judul}">
@@ -358,7 +423,7 @@ function renderMateriList(list, ctx = {}) {
                 </span>
                 <span class="acc-info">
                   <span class="acc-title">${m.judul}</span>
-                  <span class="acc-sub">${m.tipe || "Materi"} • ${m.deskripsi || "Pelajari bahan ajar ini"}</span>
+                  <span class="acc-sub"><span class="badge badge-blue">${MATERIAL_TYPE_LABELS[normType] || "Materi"}</span> • ${m.deskripsi || "Pelajari bahan ajar ini"}</span>
                 </span>
                 <span class="acc-status ${isDone ? "acc-status-done" : "acc-status-todo"}">${isDone ? "✓ Done" : "To do"}</span>
               </button>
@@ -538,6 +603,8 @@ function renderTugasHistory(list, targetId = "lms-tugas-history") {
   box.innerHTML = list
     .map((t) => {
       const graded = t.nilai !== "Belum Dinilai";
+      const rawTugasLink = String(t.linkJawaban || "").trim();
+      const safeTugasLink = /^https?:\/\//i.test(rawTugasLink) ? rawTugasLink : "#";
       return `
         <div class="tugas-history-item">
           <div class="tugas-item-head">
@@ -546,7 +613,7 @@ function renderTugasHistory(list, targetId = "lms-tugas-history") {
           </div>
           <div class="tugas-item-meta">Dikirim: ${t.timestamp} • Catatan: ${t.catatan}</div>
           <div class="tugas-item-footer">
-            <a href="${t.linkJawaban}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Lihat Tautan Jawaban</a>
+            <a href="${safeTugasLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Lihat Tautan Jawaban</a>
           </div>
         </div>`;
     })
@@ -713,8 +780,8 @@ function startEditMateri(m) {
   $("materi-edit-row").value = m.rowNumber;
   $("materi-pertemuan").value = m.pertemuan;
   $("materi-judul").value = m.judul;
-  $("materi-tipe").value = m.tipe;
-  $("materi-link").value = m.link;
+  $("materi-tipe").value = MATERIAL_TYPE_TO_SELECT_VALUE[normalizeMaterialType(m.tipe)] || "Referensi";
+  $("materi-link").value = m.link || m.url || "";
   $("materi-deskripsi").value = m.deskripsi;
   $("materi-form-badge").textContent = `Edit Konten (${m.id})`;
   $("materi-form-heading").textContent = "Perbarui Modul Materi";
@@ -1603,16 +1670,21 @@ function renderDosenMateriList(list, notify) {
   }
   box.innerHTML = cachedDosenMateri
     .map((m) => {
-      const isEmbed = Boolean(getYouTubeEmbedUrl(m.link));
+      const rawLink = m.link || m.url || "";
+      const urlInfo = normalizeMaterialUrl(rawLink);
+      const safeLink = urlInfo.valid ? urlInfo.url : "#";
+      const isEmbed = Boolean(getYouTubeEmbedUrl(safeLink));
+      const normType = normalizeMaterialType(m.tipe);
+      const typeLabel = MATERIAL_TYPE_LABELS[normType] || "Referensi";
       return `
         <div class="tugas-history-item">
           <div class="tugas-item-head">
             <span class="tugas-item-title">${m.pertemuan} — ${m.judul}</span>
-            <span class="badge ${isEmbed ? "badge-green" : "badge-yellow"}">${isEmbed ? "YouTube Embed" : m.tipe}</span>
+            <span class="badge ${isEmbed ? "badge-green" : "badge-yellow"}">${isEmbed ? "YouTube Embed" : typeLabel}</span>
           </div>
           <div class="tugas-item-meta">${m.deskripsi}</div>
           <div class="tugas-item-footer">
-            <a href="${m.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Cek Tautan</a>
+            <a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Cek Tautan</a>
             <div class="dosen-materi-actions">
               <button type="button" class="btn btn-secondary btn-sm btn-edit-materi" data-row="${m.rowNumber}">Edit</button>
               <button type="button" class="btn btn-danger-outline btn-sm btn-delete-materi" data-row="${m.rowNumber}">Hapus</button>
@@ -2207,12 +2279,19 @@ export function initDashboardUI({ onLogout, notify }) {
 
   $("form-add-materi")?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const urlRes = normalizeMaterialUrl($("materi-link").value);
+    if (!urlRes.valid) {
+      notify?.(`✕ ${urlRes.error}`);
+      return;
+    }
     const editRow = $("materi-edit-row").value.trim();
     const payload = {
       pertemuan: $("materi-pertemuan").value.trim(),
       judul: $("materi-judul").value.trim(),
-      tipe: $("materi-tipe").value,
-      link: $("materi-link").value.trim(),
+      tipe: normalizeMaterialType($("materi-tipe").value),
+      link: urlRes.url,
+      url: urlRes.url,
+      embedUrl: urlRes.embedUrl,
       deskripsi: $("materi-deskripsi").value.trim(),
     };
     const btn = $("btn-add-materi");
