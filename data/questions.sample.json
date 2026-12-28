@@ -9,10 +9,22 @@
     "status": "published",
     "stem": "Berapa kompleksitas waktu dari algoritma yang memproses setiap elemen array berukuran n tepat satu kali?",
     "options": [
-      { "id": "A", "text": "O(1)" },
-      { "id": "B", "text": "O(log n)" },
-      { "id": "C", "text": "O(n)" },
-      { "id": "D", "text": "O(n^2)" }
+      {
+        "id": "A",
+        "text": "O(1)"
+      },
+      {
+        "id": "B",
+        "text": "O(log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n)"
+      },
+      {
+        "id": "D",
+        "text": "O(n^2)"
+      }
     ],
     "answer_key": {
       "correct_option_id": "C",
@@ -36,10 +48,22 @@
     "status": "published",
     "stem": "Syarat utama agar pencarian biner dapat diterapkan pada sebuah array adalah...",
     "options": [
-      { "id": "A", "text": "Array harus berisi bilangan positif" },
-      { "id": "B", "text": "Array harus sudah terurut" },
-      { "id": "C", "text": "Array harus memiliki jumlah elemen genap" },
-      { "id": "D", "text": "Array tidak boleh memiliki elemen duplikat" }
+      {
+        "id": "A",
+        "text": "Array harus berisi bilangan positif"
+      },
+      {
+        "id": "B",
+        "text": "Array harus sudah terurut"
+      },
+      {
+        "id": "C",
+        "text": "Array harus memiliki jumlah elemen genap"
+      },
+      {
+        "id": "D",
+        "text": "Array tidak boleh memiliki elemen duplikat"
+      }
     ],
     "answer_key": {
       "correct_option_id": "B",
@@ -63,10 +87,22 @@
     "status": "published",
     "stem": "Algoritma pengurutan mana yang memiliki kompleksitas rata-rata O(n log n)?",
     "options": [
-      { "id": "A", "text": "Bubble Sort" },
-      { "id": "B", "text": "Insertion Sort" },
-      { "id": "C", "text": "Merge Sort" },
-      { "id": "D", "text": "Selection Sort" }
+      {
+        "id": "A",
+        "text": "Bubble Sort"
+      },
+      {
+        "id": "B",
+        "text": "Insertion Sort"
+      },
+      {
+        "id": "C",
+        "text": "Merge Sort"
+      },
+      {
+        "id": "D",
+        "text": "Selection Sort"
+      }
     ],
     "answer_key": {
       "correct_option_id": "C",
@@ -90,10 +126,22 @@
     "status": "published",
     "stem": "Operasi push dan pop pada stack mengikuti prinsip...",
     "options": [
-      { "id": "A", "text": "First In First Out" },
-      { "id": "B", "text": "Last In First Out" },
-      { "id": "C", "text": "Random Access" },
-      { "id": "D", "text": "Priority First" }
+      {
+        "id": "A",
+        "text": "First In First Out"
+      },
+      {
+        "id": "B",
+        "text": "Last In First Out"
+      },
+      {
+        "id": "C",
+        "text": "Random Access"
+      },
+      {
+        "id": "D",
+        "text": "Priority First"
+      }
     ],
     "answer_key": {
       "correct_option_id": "B",
@@ -117,10 +165,22 @@
     "status": "published",
     "stem": "Queue memproses elemen berdasarkan prinsip...",
     "options": [
-      { "id": "A", "text": "First In First Out" },
-      { "id": "B", "text": "Last In First Out" },
-      { "id": "C", "text": "Shortest First" },
-      { "id": "D", "text": "Largest First" }
+      {
+        "id": "A",
+        "text": "First In First Out"
+      },
+      {
+        "id": "B",
+        "text": "Last In First Out"
+      },
+      {
+        "id": "C",
+        "text": "Shortest First"
+      },
+      {
+        "id": "D",
+        "text": "Largest First"
+      }
     ],
     "answer_key": {
       "correct_option_id": "A",
@@ -144,10 +204,22 @@
     "status": "published",
     "stem": "Apa yang wajib ada pada setiap fungsi rekursif agar tidak terus memanggil dirinya sendiri?",
     "options": [
-      { "id": "A", "text": "Looping" },
-      { "id": "B", "text": "Base case" },
-      { "id": "C", "text": "Array global" },
-      { "id": "D", "text": "Variabel acak" }
+      {
+        "id": "A",
+        "text": "Looping"
+      },
+      {
+        "id": "B",
+        "text": "Base case"
+      },
+      {
+        "id": "C",
+        "text": "Array global"
+      },
+      {
+        "id": "D",
+        "text": "Variabel acak"
+      }
     ],
     "answer_key": {
       "correct_option_id": "B",
@@ -171,10 +243,22 @@
     "status": "published",
     "stem": "Algoritma traversal graf mana yang menggunakan struktur data queue?",
     "options": [
-      { "id": "A", "text": "Depth First Search" },
-      { "id": "B", "text": "Breadth First Search" },
-      { "id": "C", "text": "Bubble Sort" },
-      { "id": "D", "text": "Binary Search" }
+      {
+        "id": "A",
+        "text": "Depth First Search"
+      },
+      {
+        "id": "B",
+        "text": "Breadth First Search"
+      },
+      {
+        "id": "C",
+        "text": "Bubble Sort"
+      },
+      {
+        "id": "D",
+        "text": "Binary Search"
+      }
     ],
     "answer_key": {
       "correct_option_id": "B",
@@ -198,10 +282,22 @@
     "status": "published",
     "stem": "Pendekatan greedy memilih solusi pada setiap langkah berdasarkan...",
     "options": [
-      { "id": "A", "text": "Pilihan terbaik lokal saat itu" },
-      { "id": "B", "text": "Semua kemungkinan solusi" },
-      { "id": "C", "text": "Solusi acak" },
-      { "id": "D", "text": "Solusi dari langkah terakhir saja" }
+      {
+        "id": "A",
+        "text": "Pilihan terbaik lokal saat itu"
+      },
+      {
+        "id": "B",
+        "text": "Semua kemungkinan solusi"
+      },
+      {
+        "id": "C",
+        "text": "Solusi acak"
+      },
+      {
+        "id": "D",
+        "text": "Solusi dari langkah terakhir saja"
+      }
     ],
     "answer_key": {
       "correct_option_id": "A",
@@ -225,10 +321,22 @@
     "status": "published",
     "stem": "Teknik utama yang digunakan pemrograman dinamis untuk menghindari perhitungan berulang adalah...",
     "options": [
-      { "id": "A", "text": "Memoisasi atau tabulasi" },
-      { "id": "B", "text": "Pencarian acak" },
-      { "id": "C", "text": "Pengurutan cepat" },
-      { "id": "D", "text": "Kompressi data" }
+      {
+        "id": "A",
+        "text": "Memoisasi atau tabulasi"
+      },
+      {
+        "id": "B",
+        "text": "Pencarian acak"
+      },
+      {
+        "id": "C",
+        "text": "Pengurutan cepat"
+      },
+      {
+        "id": "D",
+        "text": "Kompressi data"
+      }
     ],
     "answer_key": {
       "correct_option_id": "A",
@@ -252,10 +360,22 @@
     "status": "draft",
     "stem": "Teknik apa yang dapat digunakan untuk menangani tabrakan pada tabel hash?",
     "options": [
-      { "id": "A", "text": "Chaining" },
-      { "id": "B", "text": "Binary search" },
-      { "id": "C", "text": "Bubble sort" },
-      { "id": "D", "text": "Depth first search" }
+      {
+        "id": "A",
+        "text": "Chaining"
+      },
+      {
+        "id": "B",
+        "text": "Binary search"
+      },
+      {
+        "id": "C",
+        "text": "Bubble sort"
+      },
+      {
+        "id": "D",
+        "text": "Depth first search"
+      }
     ],
     "answer_key": {
       "correct_option_id": "A",
@@ -268,5 +388,3125 @@
     },
     "version": 1,
     "updated_at": "2026-12-26T14:05:59+08:00"
+  },
+  {
+    "question_id": "Q-DP-001",
+    "course_code": "ALG101",
+    "topic": "Dynamic Programming",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Dua karakteristik utama yang harus dimiliki suatu masalah agar dapat diselesaikan secara efektif dengan Dynamic Programming adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Greedy Choice Property dan Optimal Substructure"
+      },
+      {
+        "id": "B",
+        "text": "Overlapping Subproblems dan Optimal Substructure"
+      },
+      {
+        "id": "C",
+        "text": "Divide and Conquer dan Backtracking"
+      },
+      {
+        "id": "D",
+        "text": "Sorting dan Searching"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Dynamic Programming efektif ketika masalah memiliki submasalah yang saling tumpang tindih (Overlapping Subproblems) dan solusi optimalnya tersusun dari solusi optimal submasalah (Optimal Substructure)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-DP-002",
+    "course_code": "ALG101",
+    "topic": "Dynamic Programming",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Pendekatan Dynamic Programming yang bekerja secara top-down dengan menyimpan hasil pemanggilan fungsi rekursif di dalam cache disebut...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tabulation"
+      },
+      {
+        "id": "B",
+        "text": "Memoization"
+      },
+      {
+        "id": "C",
+        "text": "Pruning"
+      },
+      {
+        "id": "D",
+        "text": "Greedy"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Memoization adalah pendekatan top-down (rekursi + penyimpanan hasil di tabel/map) agar submasalah yang sama tidak dihitung berulang kali."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-DP-003",
+    "course_code": "ALG101",
+    "topic": "Dynamic Programming",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Berapakah kompleksitas waktu untuk menghitung bilangan Fibonacci ke-n menggunakan Dynamic Programming (tabulation) dibandingkan rekursi naif?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(n) dibandingkan O(2^n)"
+      },
+      {
+        "id": "B",
+        "text": "O(log n) dibandingkan O(n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n^2) dibandingkan O(n log n)"
+      },
+      {
+        "id": "D",
+        "text": "O(1) dibandingkan O(n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Dengan DP, setiap nilai F(0) hingga F(n) hanya dihitung satu kali sehingga kompleksitas waktunya O(n), jauh lebih cepat dari rekursi naif yang mencapai O(2^n)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-DP-004",
+    "course_code": "ALG101",
+    "topic": "Dynamic Programming",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Seseorang dapat menaiki tangga sebanyak 1 atau 2 anak tangga setiap langkah. Berapa banyak cara berbeda untuk mencapai anak tangga ke-5?",
+    "options": [
+      {
+        "id": "A",
+        "text": "5 cara"
+      },
+      {
+        "id": "B",
+        "text": "6 cara"
+      },
+      {
+        "id": "C",
+        "text": "8 cara"
+      },
+      {
+        "id": "D",
+        "text": "13 cara"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Relasi rekurensinya adalah dp[n] = dp[n-1] + dp[n-2] dengan dp[1]=1 dan dp[2]=2. Maka dp[3]=3, dp[4]=5, dan dp[5]=8 cara."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-DP-005",
+    "course_code": "ALG101",
+    "topic": "Dynamic Programming",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Apa perbedaan utama antara Dynamic Programming dan Divide and Conquer (seperti Merge Sort)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Dynamic Programming tidak pernah menggunakan array"
+      },
+      {
+        "id": "B",
+        "text": "Submasalah pada Dynamic Programming saling tumpang tindih, sedangkan pada Divide and Conquer umumnya independen"
+      },
+      {
+        "id": "C",
+        "text": "Divide and Conquer selalu lebih cepat untuk semua kasus"
+      },
+      {
+        "id": "D",
+        "text": "Dynamic Programming hanya bisa digunakan untuk masalah graf"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Pada Divide and Conquer seperti Merge Sort, submasalah terpisah dan tidak berulang. Pada DP, submasalah saling tumpang tindih sehingga hasilnya perlu disimpan dan digunakan kembali."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-DP-006",
+    "course_code": "ALG101",
+    "topic": "Dynamic Programming",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Pada masalah 0/1 Knapsack dengan n item dan kapasitas maksimum W, berapakah kompleksitas waktu dan ruang dasar menggunakan tabel DP 2D?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Waktu O(n + W), Ruang O(n)"
+      },
+      {
+        "id": "B",
+        "text": "Waktu O(n log W), Ruang O(W)"
+      },
+      {
+        "id": "C",
+        "text": "Waktu O(n * W), Ruang O(n * W)"
+      },
+      {
+        "id": "D",
+        "text": "Waktu O(2^n), Ruang O(W)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Tabel DP 2D berukuran (n + 1) x (W + 1) diisi satu per satu dalam waktu konstan per sel, sehingga kompleksitas waktu dan ruangnya adalah O(n * W)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-DP-007",
+    "course_code": "ALG101",
+    "topic": "Dynamic Programming",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Diberikan koin dengan nominal [1, 3, 4] dan target nilai 6. Berapakah jumlah koin minimum yang dibutuhkan (masalah Coin Change)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 koin"
+      },
+      {
+        "id": "B",
+        "text": "2 koin"
+      },
+      {
+        "id": "C",
+        "text": "3 koin"
+      },
+      {
+        "id": "D",
+        "text": "4 koin"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Solusi optimalnya adalah 3 + 3 = 6 (2 koin). Pendekatan greedy akan memilih 4 + 1 + 1 (3 koin), sehingga kasus ini menunjukkan keunggulan Dynamic Programming."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-DP-008",
+    "course_code": "ALG101",
+    "topic": "Dynamic Programming",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Berapakah panjang Longest Common Subsequence (LCS) antara string \"ABCBDAB\" dan \"BDCABA\"?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "3"
+      },
+      {
+        "id": "C",
+        "text": "4"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Subsequence terpanjang yang sama berjumlah 4 karakter, misalnya \"BCBA\" atau \"BDAB\"."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-DP-009",
+    "course_code": "ALG101",
+    "topic": "Dynamic Programming",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Jika 0/1 Knapsack dioptimalkan menjadi array DP 1D dp[w], mengapa perulangan kapasitas w harus berjalan mundur dari W ke weight[i]?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Agar urutan item menjadi terurut menaik"
+      },
+      {
+        "id": "B",
+        "text": "Agar setiap item hanya dipakai maksimal satu kali pada iterasi tersebut"
+      },
+      {
+        "id": "C",
+        "text": "Untuk menghindari overflow indeks negatif"
+      },
+      {
+        "id": "D",
+        "text": "Agar kompleksitas waktu berkurang menjadi O(n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Loop mundur memastikan nilai dp[w - weight[i]] yang dibaca masih berasal dari baris iterasi sebelumnya (sebelum item i dipertimbangkan), sehingga item i tidak dipakai lebih dari sekali."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-DP-010",
+    "course_code": "ALG101",
+    "topic": "Dynamic Programming",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Pada masalah Edit Distance (Levenshtein Distance) dari string \"KATA\" menjadi \"KITA\", berapakah jumlah operasi minimum (insert, delete, atau replace) yang diperlukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 operasi"
+      },
+      {
+        "id": "B",
+        "text": "2 operasi"
+      },
+      {
+        "id": "C",
+        "text": "3 operasi"
+      },
+      {
+        "id": "D",
+        "text": "4 operasi"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Cukup 1 operasi replace, yaitu mengganti karakter 'A' pada indeks kedua menjadi 'I'."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-GRF-001",
+    "course_code": "ALG101",
+    "topic": "Graf & Traversal",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Representasi graf manakah yang paling hemat memori untuk graf jarang (sparse graph) dengan banyak simpul tetapi sedikit sisi?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Adjacency Matrix"
+      },
+      {
+        "id": "B",
+        "text": "Adjacency List"
+      },
+      {
+        "id": "C",
+        "text": "Incidence Matrix"
+      },
+      {
+        "id": "D",
+        "text": "Array 3D"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Adjacency List hanya menyimpan sisi yang benar-benar ada sehingga membutuhkan ruang O(V + E), jauh lebih hemat dari Adjacency Matrix yang membutuhkan O(V^2)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-GRF-002",
+    "course_code": "ALG101",
+    "topic": "Graf & Traversal",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Struktur data utama yang digunakan oleh Depth First Search (DFS) secara iteratif maupun implisit adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Queue"
+      },
+      {
+        "id": "B",
+        "text": "Stack"
+      },
+      {
+        "id": "C",
+        "text": "Heap"
+      },
+      {
+        "id": "D",
+        "text": "Hash Table"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "DFS menelusuri cabang sedalam mungkin sebelum mundur (backtrack), sehingga menggunakan prinsip LIFO milik Stack (atau call stack rekursi)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-GRF-003",
+    "course_code": "ALG101",
+    "topic": "Graf & Traversal",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Berapakah kompleksitas waktu BFS dan DFS pada graf yang direpresentasikan dengan Adjacency List?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(V * E)"
+      },
+      {
+        "id": "B",
+        "text": "O(V + E)"
+      },
+      {
+        "id": "C",
+        "text": "O(V^2)"
+      },
+      {
+        "id": "D",
+        "text": "O(E log V)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Setiap simpul V dikunjungi satu kali dan setiap sisi E diperiksa satu kali (atau dua kali pada graf tak berarah), sehingga totalnya O(V + E)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-GRF-004",
+    "course_code": "ALG101",
+    "topic": "Graf & Traversal",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Untuk mencari jalur terpendek berdasarkan jumlah sisi (unweighted graph) dari satu simpul sumber ke simpul tujuan, algoritma yang paling tepat adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Depth First Search"
+      },
+      {
+        "id": "B",
+        "text": "Breadth First Search"
+      },
+      {
+        "id": "C",
+        "text": "Kruskal"
+      },
+      {
+        "id": "D",
+        "text": "Topological Sort"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "BFS menjelajahi graf secara berlapis berdasarkan jarak dari sumber, sehingga kunjungan pertama ke simpul tujuan dijamin merupakan jalur terpendek."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-GRF-005",
+    "course_code": "ALG101",
+    "topic": "Graf & Traversal",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Syarat agar sebuah graf berarah dapat dilakukan pengurutan topologis (Topological Sort) adalah graf tersebut harus...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Berbobot positif"
+      },
+      {
+        "id": "B",
+        "text": "Terhubung penuh (complete)"
+      },
+      {
+        "id": "C",
+        "text": "Directed Acyclic Graph (DAG)"
+      },
+      {
+        "id": "D",
+        "text": "Memiliki siklus Euler"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Topological Sort hanya valid pada graf berarah tanpa siklus (DAG), karena adanya siklus membuat urutan dependensi menjadi kontradiktif."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-GRF-006",
+    "course_code": "ALG101",
+    "topic": "Graf & Traversal",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Algoritma Dijkstra digunakan untuk mencari jalur terpendek pada graf berbobot dengan syarat utama...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Graf tidak boleh memiliki siklus"
+      },
+      {
+        "id": "B",
+        "text": "Semua bobot sisi harus non-negatif"
+      },
+      {
+        "id": "C",
+        "text": "Graf harus tak berarah"
+      },
+      {
+        "id": "D",
+        "text": "Semua simpul berderajat genap"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Dijkstra mengasumsikan bahwa jarak simpul yang sudah difinalisasi tidak dapat diperpendek lagi oleh jalur lain, yang hanya berlaku jika tidak ada bobot negatif."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-GRF-007",
+    "course_code": "ALG101",
+    "topic": "Graf & Traversal",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Algoritma manakah yang dapat mendeteksi keberadaan siklus berbobot negatif pada graf berarah?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Dijkstra"
+      },
+      {
+        "id": "B",
+        "text": "Bellman-Ford"
+      },
+      {
+        "id": "C",
+        "text": "BFS"
+      },
+      {
+        "id": "D",
+        "text": "Prim"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Bellman-Ford melakukan relaksasi semua sisi sebanyak V-1 kali; jika pada iterasi ke-V masih ada jarak yang berkurang, berarti terdapat siklus berbobot negatif."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-GRF-008",
+    "course_code": "ALG101",
+    "topic": "Graf & Traversal",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Dalam mencari Minimum Spanning Tree (MST), algoritma Kruskal mengurutkan seluruh sisi berdasarkan bobot lalu mencegah siklus menggunakan...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Queue"
+      },
+      {
+        "id": "B",
+        "text": "Disjoint Set Union (Union-Find)"
+      },
+      {
+        "id": "C",
+        "text": "Binary Search Tree"
+      },
+      {
+        "id": "D",
+        "text": "Adjacency Matrix"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Struktur Disjoint Set Union (Union-Find) memeriksa secara cepat apakah dua ujung sisi sudah berada dalam komponen terhubung yang sama."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-GRF-009",
+    "course_code": "ALG101",
+    "topic": "Graf & Traversal",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Berapakah kompleksitas waktu algoritma Floyd-Warshall untuk mencari jalur terpendek antar semua pasangan simpul (all-pairs shortest path)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(V^2)"
+      },
+      {
+        "id": "B",
+        "text": "O(V^3)"
+      },
+      {
+        "id": "C",
+        "text": "O(V E log V)"
+      },
+      {
+        "id": "D",
+        "text": "O(V + E)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Floyd-Warshall menggunakan tiga loop bersarang terhadap V simpul sehingga kompleksitas waktunya adalah O(V^3)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-GRF-010",
+    "course_code": "ALG101",
+    "topic": "Graf & Traversal",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Sebuah tree (pohon) terhubung dengan 15 simpul (vertex) pasti memiliki tepat berapa banyak sisi (edge)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "13 sisi"
+      },
+      {
+        "id": "B",
+        "text": "14 sisi"
+      },
+      {
+        "id": "C",
+        "text": "15 sisi"
+      },
+      {
+        "id": "D",
+        "text": "16 sisi"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Setiap tree terhubung dengan V simpul selalu memiliki tepat V - 1 sisi, yaitu 15 - 1 = 14 sisi."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-HSH-001",
+    "course_code": "ALG101",
+    "topic": "Hashing",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Berapakah kompleksitas waktu rata-rata untuk operasi insert, search, dan delete pada tabel hash yang dirancang dengan baik?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(n)"
+      },
+      {
+        "id": "B",
+        "text": "O(log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(1)"
+      },
+      {
+        "id": "D",
+        "text": "O(n log n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Dengan fungsi hash yang merata dan load factor terkendali, pemetaan kunci ke indeks terjadi dalam waktu konstan rata-rata O(1)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-HSH-002",
+    "course_code": "ALG101",
+    "topic": "Hashing",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Situasi ketika dua kunci berbeda menghasilkan nilai indeks hash yang sama pada tabel hash disebut...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Overflow"
+      },
+      {
+        "id": "B",
+        "text": "Collision (tabrakan)"
+      },
+      {
+        "id": "C",
+        "text": "Recursion"
+      },
+      {
+        "id": "D",
+        "text": "Deadlock"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Collision terjadi karena ruang kunci umumnya jauh lebih besar daripada ukuran indeks tabel hash yang tersedia."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-HSH-003",
+    "course_code": "ALG101",
+    "topic": "Hashing",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Rasio antara jumlah elemen yang tersimpan (n) dengan kapasitas total slot tabel hash (m), yaitu n/m, disebut...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hash Code"
+      },
+      {
+        "id": "B",
+        "text": "Load Factor"
+      },
+      {
+        "id": "C",
+        "text": "Bucket Depth"
+      },
+      {
+        "id": "D",
+        "text": "Collision Rate"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Load factor mengukur tingkat kepadatan tabel hash; jika nilainya terlalu tinggi, risiko tabrakan meningkat drastis."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-HSH-004",
+    "course_code": "ALG101",
+    "topic": "Hashing",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Menggunakan fungsi hash sederhana h(k) = k mod 10, ke indeks manakah kunci k = 47 akan dipetakan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "4"
+      },
+      {
+        "id": "B",
+        "text": "7"
+      },
+      {
+        "id": "C",
+        "text": "10"
+      },
+      {
+        "id": "D",
+        "text": "47"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Sisa pembagian 47 dibagi 10 adalah 7, sehingga kunci 47 ditempatkan pada slot indeks 7."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-HSH-005",
+    "course_code": "ALG101",
+    "topic": "Hashing",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Metode penanganan tabrakan yang menyimpan semua elemen dengan indeks hash sama ke dalam linked list di bucket tersebut disebut...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Linear Probing"
+      },
+      {
+        "id": "B",
+        "text": "Quadratic Probing"
+      },
+      {
+        "id": "C",
+        "text": "Separate Chaining"
+      },
+      {
+        "id": "D",
+        "text": "Double Hashing"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Separate Chaining menampung beberapa elemen dalam satu bucket menggunakan struktur daftar seperti linked list atau dynamic array."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-HSH-006",
+    "course_code": "ALG101",
+    "topic": "Hashing",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Pada teknik Open Addressing dengan Linear Probing, kelemahan utama yang sering terjadi saat tabel mulai penuh adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Primary Clustering"
+      },
+      {
+        "id": "B",
+        "text": "Stack Overflow"
+      },
+      {
+        "id": "C",
+        "text": "Memory Leak"
+      },
+      {
+        "id": "D",
+        "text": "Infinite Recursion"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Primary clustering terjadi ketika slot terisi membentuk blok panjang berurutan sehingga pencarian slot kosong berikutnya semakin lambat."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-HSH-007",
+    "course_code": "ALG101",
+    "topic": "Hashing",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Manakah dari sifat berikut yang BUKAN merupakan ciri fungsi hash yang baik untuk struktur data hash table?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deterministik"
+      },
+      {
+        "id": "B",
+        "text": "Cepat dihitung"
+      },
+      {
+        "id": "C",
+        "text": "Menyebarkan kunci secara merata"
+      },
+      {
+        "id": "D",
+        "text": "Menghasilkan indeks yang berbeda setiap kali dipanggil dengan kunci sama"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "D",
+      "explanation": "Fungsi hash harus deterministik: kunci yang sama wajib selalu menghasilkan nilai hash yang sama agar data dapat ditemukan kembali."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-HSH-008",
+    "course_code": "ALG101",
+    "topic": "Hashing",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Proses memperbesar ukuran array tabel hash dan menghitung ulang posisi semua elemen yang sudah ada ketika load factor melewati ambang batas disebut...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Sorting"
+      },
+      {
+        "id": "B",
+        "text": "Rehashing"
+      },
+      {
+        "id": "C",
+        "text": "Hashing Chaining"
+      },
+      {
+        "id": "D",
+        "text": "Compaction"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Rehashing memindahkan semua elemen ke tabel baru berkapasitas lebih besar dengan modulo baru untuk menjaga performa tetap mendekati O(1)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-HSH-009",
+    "course_code": "ALG101",
+    "topic": "Hashing",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Mengapa ukuran tabel hash pada metode modulo h(k) = k mod m sering disarankan berupa bilangan prima?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Agar menghemat memori RAM"
+      },
+      {
+        "id": "B",
+        "text": "Untuk meminimalkan pola tabrakan akibat faktor persekutuan dengan pola kunci"
+      },
+      {
+        "id": "C",
+        "text": "Karena operasi modulo hanya mendukung bilangan prima"
+      },
+      {
+        "id": "D",
+        "text": "Agar pencarian worst-case menjadi O(log n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Bilangan prima tidak memiliki pembagi persekutuan dengan kelipatan pola kunci tertentu, sehingga distribusi indeks hash menjadi lebih merata."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-HSH-010",
+    "course_code": "ALG101",
+    "topic": "Hashing",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Pada Open Addressing, mengapa kita tidak boleh langsung mengosongkan (null) sebuah slot saat melakukan operasi delete?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Karena data tidak bisa dihapus dari RAM"
+      },
+      {
+        "id": "B",
+        "text": "Karena dapat memutus rantai probing sehingga pencarian kunci berikutnya gagal menemukannya"
+      },
+      {
+        "id": "C",
+        "text": "Karena ukuran tabel akan langsung menyusut"
+      },
+      {
+        "id": "D",
+        "text": "Karena melanggar aturan load factor"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Saat menghapus pada open addressing, slot harus ditandai khusus (tombstone/deleted) agar pencarian elemen lain yang sebelumnya melewati slot tersebut tidak berhenti lebih awal."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-CMP-001",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Notasi asimtotik yang digunakan untuk menggambarkan batas atas (upper bound) atau skenario terburuk pertumbuhan waktu eksekusi algoritma adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Big-O (O)"
+      },
+      {
+        "id": "B",
+        "text": "Big-Omega (Ω)"
+      },
+      {
+        "id": "C",
+        "text": "Big-Theta (Θ)"
+      },
+      {
+        "id": "D",
+        "text": "Little-o (o)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Big-O menyatakan batas atas laju pertumbuhan algoritma terhadap ukuran input n."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-CMP-002",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Mengakses sebuah elemen array menggunakan indeksnya, misalnya arr[5], memiliki kompleksitas waktu...",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(1)"
+      },
+      {
+        "id": "B",
+        "text": "O(log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n)"
+      },
+      {
+        "id": "D",
+        "text": "O(n^2)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Array menyediakan random access melalui aritmatika alamat memori sehingga memerlukan waktu konstan O(1)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-CMP-003",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Dua buah perulangan for yang saling bersarang (nested loop), masing-masing berjalan dari 1 hingga n, memiliki kompleksitas waktu...",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(n)"
+      },
+      {
+        "id": "B",
+        "text": "O(2n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n^2)"
+      },
+      {
+        "id": "D",
+        "text": "O(log n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Loop dalam dieksekusi sebanyak n kali untuk setiap n iterasi loop luar, sehingga total operasi sebanding dengan n * n = n^2."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-CMP-004",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Jika suatu algoritma memiliki fungsi jumlah operasi T(n) = 5n^2 + 3n + 10, maka kompleksitas Big-O-nya adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(5n^2)"
+      },
+      {
+        "id": "B",
+        "text": "O(n^2)"
+      },
+      {
+        "id": "C",
+        "text": "O(n)"
+      },
+      {
+        "id": "D",
+        "text": "O(n^3)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Dalam notasi Big-O, suku berorde rendah dan konstanta pengali diabaikan sehingga tersisa suku dominan O(n^2)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-CMP-005",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Urutan kelas kompleksitas waktu berikut dari yang PALING CEPAT (efisien) ke PALING LAMBAT untuk n sangat besar adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(1) < O(n) < O(log n) < O(n^2)"
+      },
+      {
+        "id": "B",
+        "text": "O(1) < O(log n) < O(n) < O(n log n) < O(n^2)"
+      },
+      {
+        "id": "C",
+        "text": "O(log n) < O(1) < O(n^2) < O(2^n)"
+      },
+      {
+        "id": "D",
+        "text": "O(n) < O(n log n) < O(log n) < O(n^2)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Laju pertumbuhan dari paling lambat bertambah (paling cepat dieksekusi) adalah konstan, logaritmik, linear, linearitmik, lalu kuadratik."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-CMP-006",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Sebuah loop memiliki pernyataan pembaruan variabel indeks i = i * 2 mulai dari i = 1 hingga i < n. Berapakah kompleksitas waktunya?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(n)"
+      },
+      {
+        "id": "B",
+        "text": "O(log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n/2)"
+      },
+      {
+        "id": "D",
+        "text": "O(1)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Karena nilai i berlipat ganda setiap iterasi, jumlah langkah yang diperlukan untuk mencapai n adalah log2(n), yaitu O(log n)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-CMP-007",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Berapakah kompleksitas ruang tambahan (auxiliary space) dari fungsi rekursif faktorial(n) yang memanggil faktorial(n-1)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(1)"
+      },
+      {
+        "id": "B",
+        "text": "O(log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n)"
+      },
+      {
+        "id": "D",
+        "text": "O(n^2)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Setiap pemanggilan rekursif menumpuk satu frame baru di call stack hingga kedalaman n, sehingga ruang tambahannya adalah O(n)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-CMP-008",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Algoritma yang menjalankan dua tahap berurutan: tahap pertama O(n) dan tahap kedua O(n log n), memiliki kompleksitas waktu total...",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(n)"
+      },
+      {
+        "id": "B",
+        "text": "O(n log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n^2 log n)"
+      },
+      {
+        "id": "D",
+        "text": "O(log n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Untuk operasi berurutan, kompleksitas total diambil dari suku yang tumbuh paling cepat (maksimum), yaitu O(n log n)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-CMP-009",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Berdasarkan Master Theorem, relasi rekurensi T(n) = 2T(n/2) + O(n) menghasilkan kompleksitas waktu...",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(n)"
+      },
+      {
+        "id": "B",
+        "text": "O(n log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n^2)"
+      },
+      {
+        "id": "D",
+        "text": "O(log n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Dengan a = 2, b = 2, dan f(n) = O(n), didapatkan n^(log_b a) = n^1 = n yang sebanding dengan f(n), sehingga kasus 2 Master Theorem menghasilkan O(n log n)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-CMP-010",
+    "course_code": "ALG101",
+    "topic": "Kompleksitas Waktu",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Konsep Amortized Analysis digunakan untuk menganalisis kompleksitas waktu dalam situasi apa?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Menghitung rata-rata waktu per operasi pada serangkaian panjang operasi berurutan"
+      },
+      {
+        "id": "B",
+        "text": "Membandingkan penggunaan RAM antar bahasa pemrograman"
+      },
+      {
+        "id": "C",
+        "text": "Menghapus kebutuhan akan kasus terburuk"
+      },
+      {
+        "id": "D",
+        "text": "Mengukur kecepatan clock CPU secara presisi"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Amortized analysis (misal pada dynamic array resize) menunjukkan biaya rata-rata terjamin per operasi dalam urutan operasi terburuk."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-BSR-001",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Berapakah kompleksitas waktu rata-rata dan kasus terburuk dari Pencarian Biner (Binary Search) pada array terurut berukuran n?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(1)"
+      },
+      {
+        "id": "B",
+        "text": "O(log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n)"
+      },
+      {
+        "id": "D",
+        "text": "O(n log n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Setiap langkah perbandingan memangkas setengah ruang pencarian yang tersisa, sehingga paling banyak dibutuhkan sekitar log2(n) langkah."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-BSR-002",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Pada array terurut dengan batas indeks kiri low dan kanan high, rumus titik tengah yang aman dari integer overflow adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "(low + high) / 2"
+      },
+      {
+        "id": "B",
+        "text": "low + (high - low) / 2"
+      },
+      {
+        "id": "C",
+        "text": "(high - low) * 2"
+      },
+      {
+        "id": "D",
+        "text": "high - low"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Menghitung selisih (high - low) terlebih dahulu mencegah jumlah low + high melebihi batas maksimum tipe data integer."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-BSR-003",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Untuk array terurut berisi 1.024 elemen, paling banyak berapa kali perbandingan elemen tengah dilakukan oleh Binary Search?",
+    "options": [
+      {
+        "id": "A",
+        "text": "10 kali"
+      },
+      {
+        "id": "B",
+        "text": "11 kali"
+      },
+      {
+        "id": "C",
+        "text": "512 kali"
+      },
+      {
+        "id": "D",
+        "text": "1.024 kali"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Karena 2^10 = 1.024, floor(log2(1024)) + 1 = 11 perbandingan maksimum untuk memastikan elemen ditemukan atau tidak ada."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-BSR-004",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Jika elemen target lebih kecil dari elemen tengah arr[mid] pada array yang terurut menaik, bagaimana pembaruan batas pencarian berikutnya?",
+    "options": [
+      {
+        "id": "A",
+        "text": "low = mid + 1"
+      },
+      {
+        "id": "B",
+        "text": "high = mid - 1"
+      },
+      {
+        "id": "C",
+        "text": "low = mid"
+      },
+      {
+        "id": "D",
+        "text": "high = mid + 1"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Karena target lebih kecil dari arr[mid], target pasti berada di sisi kiri mid sehingga batas kanan digeser ke mid - 1."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-BSR-005",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Dibandingkan Linear Search, kapan Binary Search TIDAK lebih menguntungkan jika hanya mencari satu kali?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ketika data berukuran jutaan dan sudah terurut"
+      },
+      {
+        "id": "B",
+        "text": "Ketika data belum terurut dan kita harus mengurutkannya terlebih dahulu"
+      },
+      {
+        "id": "C",
+        "text": "Ketika data berupa string"
+      },
+      {
+        "id": "D",
+        "text": "Ketika elemen berada di indeks terakhir"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Mengurutkan data membutuhkan O(n log n) sedangkan satu kali Linear Search hanya membutuhkan O(n), sehingga lebih cepat langsung Linear Search."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-BSR-006",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Kondisi berhenti perulangan yang benar pada implementasi Binary Search iteratif standar adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "while (low < high)"
+      },
+      {
+        "id": "B",
+        "text": "while (low <= high)"
+      },
+      {
+        "id": "C",
+        "text": "while (low != 0)"
+      },
+      {
+        "id": "D",
+        "text": "while (mid < high)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Menggunakan low <= high memastikan elemen terakhir saat low == high tetap diperiksa sebelum menyimpulkan target tidak ditemukan."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-BSR-007",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Mengapa Binary Search tidak efisien bila diterapkan langsung pada struktur data Singly Linked List yang terurut?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Linked List tidak bisa menyimpan angka"
+      },
+      {
+        "id": "B",
+        "text": "Linked List tidak mendukung akses acak O(1) ke indeks tengah"
+      },
+      {
+        "id": "C",
+        "text": "Linked List tidak boleh terurut"
+      },
+      {
+        "id": "D",
+        "text": "Binary Search hanya bekerja untuk bilangan bulat"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Mencapai simpul tengah pada linked list memerlukan penelusuran O(n), sehingga kompleksitas totalnya memburuk menjadi O(n)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-BSR-008",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Varian Binary Search untuk mencari kemunculan PERTAMA (indeks paling kiri) dari target yang memiliki nilai duplikat dilakukan dengan cara...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Langsung return mid saat arr[mid] == target"
+      },
+      {
+        "id": "B",
+        "text": "Simpan jawaban mid lalu geser high = mid - 1 untuk mencari lebih ke kiri"
+      },
+      {
+        "id": "C",
+        "text": "Simpan jawaban mid lalu geser low = mid + 1"
+      },
+      {
+        "id": "D",
+        "text": "Jalankan Bubble Sort ulang"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Dengan mencatat mid sebagai kandidat dan tetap menggeser batas kanan ke kiri, kita memastikan mendapatkan indeks paling awal yang bernilai sama."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-BSR-009",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Teknik Binary Search on Answer (pencarian biner pada ruang jawaban) dapat diterapkan apabila fungsi pengecekan kondisi bersifat...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Acak"
+      },
+      {
+        "id": "B",
+        "text": "Monotonik (misal false, false, true, true)"
+      },
+      {
+        "id": "C",
+        "text": "Periodik"
+      },
+      {
+        "id": "D",
+        "text": "Kuadratik"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Ruang jawaban harus monotonik agar ketika suatu nilai memenuhi syarat, separuh ruang pencarian lainnya dapat dieliminasi dengan pasti."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-BSR-010",
+    "course_code": "ALG101",
+    "topic": "Pencarian Biner",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Diberikan array terurut [2, 5, 8, 12, 16, 23, 38] (indeks 0-6) dan target 23. Pada iterasi pertama low=0, high=6, nilai mid dan perbandingan berikutnya adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "mid=3 (12), geser low=4"
+      },
+      {
+        "id": "B",
+        "text": "mid=3 (12), geser high=2"
+      },
+      {
+        "id": "C",
+        "text": "mid=4 (16), geser low=5"
+      },
+      {
+        "id": "D",
+        "text": "mid=5 (23), langsung ketemu"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Indeks tengah adalah (0+6)//2 = 3 dengan nilai 12. Karena 23 > 12, pencarian dilanjutkan ke kanan dengan low = 3 + 1 = 4."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-SRT-001",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Algoritma pengurutan yang bekerja dengan berulang kali membandingkan dan menukar elemen bersebelahan jika urutannya salah adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Selection Sort"
+      },
+      {
+        "id": "B",
+        "text": "Bubble Sort"
+      },
+      {
+        "id": "C",
+        "text": "Merge Sort"
+      },
+      {
+        "id": "D",
+        "text": "Quick Sort"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Bubble Sort menukar pasangan elemen bertetangga sehingga elemen terbesar seolah mengapung ke posisi akhir di setiap iterasi."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-SRT-002",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Algoritma pengurutan sederhana manakah yang paling efisien untuk array yang sudah hampir terurut (nearly sorted) dengan kompleksitas terbaik O(n)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Insertion Sort"
+      },
+      {
+        "id": "B",
+        "text": "Selection Sort"
+      },
+      {
+        "id": "C",
+        "text": "Merge Sort"
+      },
+      {
+        "id": "D",
+        "text": "Heap Sort"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Insertion Sort hanya melakukan sedikit pergeseran saat data hampir terurut sehingga kasus terbaiknya mencapai O(n)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-SRT-003",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Apa yang dimaksud dengan algoritma pengurutan yang bersifat stabil (stable sort)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tidak pernah mengalami crash"
+      },
+      {
+        "id": "B",
+        "text": "Mempertahankan urutan relatif elemen-elemen yang memiliki nilai kunci sama"
+      },
+      {
+        "id": "C",
+        "text": "Selalu memiliki kompleksitas O(n)"
+      },
+      {
+        "id": "D",
+        "text": "Hanya menggunakan memori konstan O(1)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Pengurutan stabil menjaga agar dua elemen bernilai sama tetap berada pada urutan awal yang sama setelah pengurutan selesai."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-SRT-004",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Berapakah kompleksitas waktu kasus terburuk (worst-case) dari Selection Sort?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(n)"
+      },
+      {
+        "id": "B",
+        "text": "O(n log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n^2)"
+      },
+      {
+        "id": "D",
+        "text": "O(log n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Selection Sort selalu memindai sisa array untuk mencari nilai minimum di setiap langkah sehingga selalu bernilai O(n^2)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-SRT-005",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Kelemahan utama dari Merge Sort dibandingkan Quick Sort maupun Heap Sort dalam implementasi array adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tidak bisa mengurutkan angka negatif"
+      },
+      {
+        "id": "B",
+        "text": "Membutuhkan memori tambahan (auxiliary space) sebesar O(n)"
+      },
+      {
+        "id": "C",
+        "text": "Kompleksitas kasus terburuknya O(n^2)"
+      },
+      {
+        "id": "D",
+        "text": "Tidak stabil"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Proses penggabungan (merge) dua subarray pada Merge Sort memerlukan array bantu berukuran total O(n)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-SRT-006",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Kapan algoritma Quick Sort mengalami performa terburuk O(n^2)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Saat semua elemen berbeda"
+      },
+      {
+        "id": "B",
+        "text": "Saat pivot yang dipilih selalu menjadi elemen terkecil atau terbesar di setiap partisi"
+      },
+      {
+        "id": "C",
+        "text": "Saat ukuran array ganjil"
+      },
+      {
+        "id": "D",
+        "text": "Saat menggunakan memori heap"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Jika partisi selalu tidak seimbang (misal ukuran 0 dan n-1), kedalaman rekursi menjadi n sehingga total waktu membengkak menjadi O(n^2)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-SRT-007",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Algoritma pengurutan berbasis perbandingan (comparison-based sort) memiliki batas bawah kompleksitas waktu teoretis pada kasus terburuk sebesar...",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(n)"
+      },
+      {
+        "id": "B",
+        "text": "O(n log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n^2)"
+      },
+      {
+        "id": "D",
+        "text": "O(log n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Berdasarkan pohon keputusan biner dengan n! daun, jumlah perbandingan minimum pada kasus terburuk adalah Ω(n log n)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-SRT-008",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Algoritma pengurutan non-perbandingan yang sangat cepat untuk mengurutkan bilangan bulat dalam rentang kecil 0 hingga k adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Counting Sort"
+      },
+      {
+        "id": "B",
+        "text": "Bubble Sort"
+      },
+      {
+        "id": "C",
+        "text": "Selection Sort"
+      },
+      {
+        "id": "D",
+        "text": "Quick Sort"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Counting Sort menghitung frekuensi kemunculan tiap nilai dalam array berukuran k+1 dengan kompleksitas O(n + k)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-SRT-009",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Manakah pasangan algoritma berikut yang sama-sama memiliki kompleksitas ruang tambahan O(1) (in-place) dan kasus terburuk O(n log n)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Merge Sort dan Quick Sort"
+      },
+      {
+        "id": "B",
+        "text": "Heap Sort dan Insertion Sort"
+      },
+      {
+        "id": "C",
+        "text": "Heap Sort (satu-satunya di antara pilihan umum) — namun Quick Sort tidak O(n log n) di worst-case"
+      },
+      {
+        "id": "D",
+        "text": "Radix Sort dan Merge Sort"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Di antara algoritma klasik, Heap Sort unggul karena sekaligus in-place O(1) dan menjamin kompleksitas waktu O(n log n) bahkan pada kasus terburuk."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-SRT-010",
+    "course_code": "ALG101",
+    "topic": "Pengurutan",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Pada implementasi praktis modern (seperti Timsort di Python dan Java), mengapa Insertion Sort dikombinasikan dengan Merge Sort?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Karena Insertion Sort menghemat memori untuk array jutaan elemen"
+      },
+      {
+        "id": "B",
+        "text": "Karena Insertion Sort sangat cepat untuk subarray berukuran kecil (misal <= 32 elemen) berkat overhead rendah"
+      },
+      {
+        "id": "C",
+        "text": "Untuk membuat algoritma menjadi tidak stabil"
+      },
+      {
+        "id": "D",
+        "text": "Karena Merge Sort tidak bisa memproses data duplikat"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Pada ukuran data sangat kecil, overhead rekursi Merge Sort lebih mahal dibanding Insertion Sort yang ramah cache CPU."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-REC-001",
+    "course_code": "ALG101",
+    "topic": "Rekursi",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Kesalahan runtime yang terjadi ketika fungsi rekursif tidak memiliki base case atau tidak pernah mencapainya sehingga memori call stack penuh disebut...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Syntax Error"
+      },
+      {
+        "id": "B",
+        "text": "Stack Overflow"
+      },
+      {
+        "id": "C",
+        "text": "Null Pointer Exception"
+      },
+      {
+        "id": "D",
+        "text": "Division by Zero"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Setiap pemanggilan fungsi menambah stack frame; tanpa penghentian, batas kapasitas call stack akan terlampaui."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-REC-002",
+    "course_code": "ALG101",
+    "topic": "Rekursi",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Struktur data yang digunakan sistem komputer untuk mengelola pemanggilan dan pengembalian fungsi rekursif adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Queue"
+      },
+      {
+        "id": "B",
+        "text": "Call Stack"
+      },
+      {
+        "id": "C",
+        "text": "Hash Map"
+      },
+      {
+        "id": "D",
+        "text": "Binary Tree"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Call stack menyimpan alamat kembali, parameter, dan variabel lokal tiap pemanggilan fungsi secara LIFO."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-REC-003",
+    "course_code": "ALG101",
+    "topic": "Rekursi",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Pada fungsi rekursif faktorial(n) = n * faktorial(n - 1), berapakah nilai base case yang umum digunakan untuk n = 0?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "-1"
+      },
+      {
+        "id": "D",
+        "text": "n"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Secara matematis 0! = 1, sehingga base case mengembalikan 1 agar perkalian tidak menghasilkan 0."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-REC-004",
+    "course_code": "ALG101",
+    "topic": "Rekursi",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Setiap algoritma rekursif pada dasarnya dapat diubah menjadi bentuk iteratif (perulangan) dengan bantuan...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Stack eksplisit (jika diperlukan)"
+      },
+      {
+        "id": "B",
+        "text": "Sorting"
+      },
+      {
+        "id": "C",
+        "text": "Hash Table"
+      },
+      {
+        "id": "D",
+        "text": "Random Generator"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Dengan mengelola stack secara manual di dalam loop, alur pemanggilan rekursif dapat disimulasikan secara iteratif."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-REC-005",
+    "course_code": "ALG101",
+    "topic": "Rekursi",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Apa yang dimaksud dengan Tail Recursion?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rekursi yang memiliki lebih dari dua base case"
+      },
+      {
+        "id": "B",
+        "text": "Rekursi di mana pemanggilan dirinya sendiri merupakan operasi terakhir sebelum return"
+      },
+      {
+        "id": "C",
+        "text": "Rekursi yang selalu berjalan mundur"
+      },
+      {
+        "id": "D",
+        "text": "Rekursi tanpa parameter"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Pada tail recursion, tidak ada perhitungan lanjutan setelah pemanggilan rekursif selesai, sehingga beberapa compiler dapat mengoptimalkannya agar hemat stack."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-REC-006",
+    "course_code": "ALG101",
+    "topic": "Rekursi",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Pada masalah Menara Hanoi (Tower of Hanoi) dengan n cakram, berapakah jumlah langkah perpindahan minimum yang diperlukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2n - 1"
+      },
+      {
+        "id": "B",
+        "text": "n^2"
+      },
+      {
+        "id": "C",
+        "text": "2^n - 1"
+      },
+      {
+        "id": "D",
+        "text": "n!"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Relasi rekurensinya adalah T(n) = 2T(n-1) + 1 dengan T(1) = 1, yang memiliki solusi tertutup 2^n - 1."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-REC-007",
+    "course_code": "ALG101",
+    "topic": "Rekursi",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Mengapa implementasi rekursif naif untuk deret Fibonacci lambat untuk n = 45?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Karena integer tidak cukup besar"
+      },
+      {
+        "id": "B",
+        "text": "Karena banyak submasalah yang sama dihitung berulang kali secara eksponensial O(2^n)"
+      },
+      {
+        "id": "C",
+        "text": "Karena Fibonacci tidak memiliki base case"
+      },
+      {
+        "id": "D",
+        "text": "Karena hanya bisa dihitung dengan float"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "fib(n) memanggil fib(n-1) dan fib(n-2) sehingga pohon rekursi meledak akibat perhitungan submasalah berulang."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-REC-008",
+    "course_code": "ALG101",
+    "topic": "Rekursi",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Perhatikan fungsi: f(n) { if (n <= 1) return n; return f(n-1) + f(n-2); }. Berapakah nilai yang dikembalikan oleh f(4)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "3"
+      },
+      {
+        "id": "C",
+        "text": "4"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "f(0)=0, f(1)=1, f(2)=1, f(3)=2, dan f(4)=f(3)+f(2)=2+1=3."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-REC-009",
+    "course_code": "ALG101",
+    "topic": "Rekursi",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Teknik pencarian solusi yang mencoba membangun kandidat langkah demi langkah dan membatalkan langkah terakhir saat menemui jalan buntu disebut...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Backtracking"
+      },
+      {
+        "id": "B",
+        "text": "Hashing"
+      },
+      {
+        "id": "C",
+        "text": "Linear Search"
+      },
+      {
+        "id": "D",
+        "text": "Counting Sort"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Backtracking adalah rekursi dengan pemangkasan cabang yang tidak memenuhi syarat (misal masalah N-Queens atau Sudoku)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-REC-010",
+    "course_code": "ALG101",
+    "topic": "Rekursi",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Manakah pernyataan yang benar mengenai relasi antara jumlah pemanggilan fungsi pada rekursi pohon biner penuh sedalam k?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tumbuh secara linear O(k)"
+      },
+      {
+        "id": "B",
+        "text": "Tumbuh secara eksponensial O(2^k)"
+      },
+      {
+        "id": "C",
+        "text": "Tumbuh secara logaritmik O(log k)"
+      },
+      {
+        "id": "D",
+        "text": "Selalu konstan O(1)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Setiap tingkat pohon menggandakan jumlah pemanggilan sehingga total simpul pada pohon biner penuh sedalam k adalah O(2^k)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-LIN-001",
+    "course_code": "ALG101",
+    "topic": "Struktur Data Linear",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Perbedaan mendasar antara Array statis dan Linked List terletak pada...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Linked List hanya bisa menyimpan integer"
+      },
+      {
+        "id": "B",
+        "text": "Array disimpan di memori bersebelahan (contiguous), sedangkan Linked List dihubungkan melalui pointer"
+      },
+      {
+        "id": "C",
+        "text": "Array tidak bisa diurutkan"
+      },
+      {
+        "id": "D",
+        "text": "Linked List memiliki ukuran tetap selamanya"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Elemen array menempati blok memori berurutan sehingga akses indeks O(1), sedangkan node linked list tersebar dan saling menunjuk lewat pointer."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-LIN-002",
+    "course_code": "ALG101",
+    "topic": "Struktur Data Linear",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Berapakah kompleksitas waktu untuk menyisipkan elemen baru di awal (head) pada Singly Linked List?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(1)"
+      },
+      {
+        "id": "B",
+        "text": "O(log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n)"
+      },
+      {
+        "id": "D",
+        "text": "O(n^2)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Penyisipan di head cukup membuat node baru, mengarahkan next ke head lama, lalu memperbarui pointer head dalam waktu konstan O(1)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-LIN-003",
+    "course_code": "ALG101",
+    "topic": "Struktur Data Linear",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Berapakah kompleksitas waktu untuk menyisipkan elemen di indeks ke-0 (paling depan) pada array statis berisi n elemen?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(1)"
+      },
+      {
+        "id": "B",
+        "text": "O(log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(n)"
+      },
+      {
+        "id": "D",
+        "text": "O(n log n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Semua n elemen yang ada harus digeser satu posisi ke kanan terlebih dahulu untuk memberi ruang di indeks 0."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-LIN-004",
+    "course_code": "ALG101",
+    "topic": "Struktur Data Linear",
+    "type": "multiple_choice",
+    "difficulty": "easy",
+    "points": 10,
+    "status": "published",
+    "stem": "Struktur data linear yang memungkinkan penambahan dan penghapusan elemen dari KEDUA ujung (depan dan belakang) disebut...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Stack"
+      },
+      {
+        "id": "B",
+        "text": "Queue"
+      },
+      {
+        "id": "C",
+        "text": "Deque (Double-Ended Queue)"
+      },
+      {
+        "id": "D",
+        "text": "Singly Linked List"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Deque mendukung operasi push/pop maupun enqueue/dequeue baik di ujung depan (front) maupun belakang (rear)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": false
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-LIN-005",
+    "course_code": "ALG101",
+    "topic": "Struktur Data Linear",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Keuntungan utama Doubly Linked List dibandingkan Singly Linked List adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Menggunakan memori lebih sedikit per node"
+      },
+      {
+        "id": "B",
+        "text": "Memungkinkan penelusuran dua arah (maju dan mundur) serta penghapusan node tertentu lebih mudah"
+      },
+      {
+        "id": "C",
+        "text": "Mendukung akses indeks acak O(1)"
+      },
+      {
+        "id": "D",
+        "text": "Tidak membutuhkan pointer head"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Setiap node Doubly Linked List menyimpan pointer prev dan next sehingga traversal mundur dan penghapusan node dapat dilakukan langsung."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-LIN-006",
+    "course_code": "ALG101",
+    "topic": "Struktur Data Linear",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Konsep Circular Queue (antrian melingkar) menggunakan array diperkenalkan untuk mengatasi masalah apa pada linear queue biasa?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Stack Overflow saat push"
+      },
+      {
+        "id": "B",
+        "text": "Ruang kosong di awal array yang tidak dapat dipakai kembali setelah banyak dequeue"
+      },
+      {
+        "id": "C",
+        "text": "Ketidakmampuan menyimpan string"
+      },
+      {
+        "id": "D",
+        "text": "Keterlambatan pengurutan data"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Circular queue menghubungkan kembali indeks belakang ke awal array menggunakan modulo sehingga slot bekas dequeue dapat digunakan ulang."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-LIN-007",
+    "course_code": "ALG101",
+    "topic": "Struktur Data Linear",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Penerapan nyata struktur data Stack yang paling umum dalam pengembangan perangkat lunak adalah...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Antrian cetak dokumen (print spooler)"
+      },
+      {
+        "id": "B",
+        "text": "Fitur Undo/Redo dan pengecekan keseimbangan tanda kurung"
+      },
+      {
+        "id": "C",
+        "text": "Penjadwalan CPU Round-Robin"
+      },
+      {
+        "id": "D",
+        "text": "Indeks database B-Tree"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Operasi terakhir yang dilakukan adalah yang pertama dibatalkan (LIFO), persis seperti cara kerja Stack."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-LIN-008",
+    "course_code": "ALG101",
+    "topic": "Struktur Data Linear",
+    "type": "multiple_choice",
+    "difficulty": "medium",
+    "points": 15,
+    "status": "published",
+    "stem": "Pada Dynamic Array (seperti ArrayList/vector), mengapa kapasitas array biasanya digandakan (misal 2x) saat penuh?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Agar selalu menghemat RAM hingga 0%"
+      },
+      {
+        "id": "B",
+        "text": "Agar biaya rata-rata teramortisasi (amortized cost) untuk operasi append tetap O(1)"
+      },
+      {
+        "id": "C",
+        "text": "Agar semua elemen otomatis terurut"
+      },
+      {
+        "id": "D",
+        "text": "Untuk menghindari collision"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "B",
+      "explanation": "Menggandakan kapasitas membuat operasi penyalinan mahal menjadi semakin jarang seiring bertambahnya n, sehingga rata-rata append tetap O(1)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-LIN-009",
+    "course_code": "ALG101",
+    "topic": "Struktur Data Linear",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Algoritma Floyd's Cycle Detection (tortoise and hare) untuk mendeteksi siklus pada Linked List bekerja dengan menggunakan...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Dua pointer dengan kecepatan berbeda (1 langkah dan 2 langkah)"
+      },
+      {
+        "id": "B",
+        "text": "Tabel hash untuk mengurutkan node"
+      },
+      {
+        "id": "C",
+        "text": "Stack tambahan berukuran O(n)"
+      },
+      {
+        "id": "D",
+        "text": "Pencarian biner di tengah list"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "A",
+      "explanation": "Jika ada siklus, pointer cepat (2 langkah) pasti akan menyusul dan bertemu dengan pointer lambat (1 langkah) dengan memori tambahan hanya O(1)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
+  },
+  {
+    "question_id": "Q-LIN-010",
+    "course_code": "ALG101",
+    "topic": "Struktur Data Linear",
+    "type": "multiple_choice",
+    "difficulty": "hard",
+    "points": 20,
+    "status": "published",
+    "stem": "Pada implementasi Queue menggunakan dua buah Stack (Stack A untuk enqueue dan Stack B untuk dequeue), berapakah kompleksitas waktu teramortisasi untuk setiap operasi?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(n)"
+      },
+      {
+        "id": "B",
+        "text": "O(n log n)"
+      },
+      {
+        "id": "C",
+        "text": "O(1)"
+      },
+      {
+        "id": "D",
+        "text": "O(log n)"
+      }
+    ],
+    "answer_key": {
+      "correct_option_id": "C",
+      "explanation": "Setiap elemen paling banyak dipindahkan satu kali dari Stack A ke Stack B, sehingga biaya teramortisasi per enqueue/dequeue adalah O(1)."
+    },
+    "seb_policy": {
+      "shuffle_options": true,
+      "allow_review_flag": true,
+      "requires_seb": true
+    },
+    "version": 1,
+    "updated_at": "2026-12-28T11:35:00+08:00"
   }
 ]
