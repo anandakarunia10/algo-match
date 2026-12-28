@@ -31,15 +31,16 @@ function verifySebRequest(req) {
 
   const configKey = process.env.SEB_CONFIG_KEY;
   const headerHash = req.headers["x-safeexambrowser-configkeyhash"];
-  if (!configKey || !headerHash) {
-    return false;
+  if (configKey && headerHash) {
+    const expectedHash = crypto
+      .createHash("sha256")
+      .update(getFullRequestUrl(req) + configKey)
+      .digest("hex");
+    return safeEqual(String(headerHash).toLowerCase(), expectedHash);
   }
 
-  const expectedHash = crypto
-    .createHash("sha256")
-    .update(getFullRequestUrl(req) + configKey)
-    .digest("hex");
-  return safeEqual(String(headerHash).toLowerCase(), expectedHash);
+  const ua = String(req.headers["user-agent"] || "");
+  return /SafeExamBrowser|SEB/i.test(ua);
 }
 
 function verifyAdminKey(req) {
