@@ -1,6 +1,11 @@
 import { getSession } from "./lms-session.js";
 import { initAuthUI, showAuthView } from "./lms-auth-ui.js";
-import { initDashboardUI, showDashboardView } from "./lms-dashboard-ui.js";
+import {
+  initDashboardUI,
+  showDashboardView,
+  startCbtFromGate,
+} from "./lms-dashboard-ui.js";
+import { initCbtSebGate } from "./cbt-seb-gate.js";
 
 function showToast(message) {
   const toast = document.getElementById("toast-notification");
@@ -58,20 +63,38 @@ function initThemeToggle() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
-  initAuthUI({
-    onLoginSuccess: (user) => showDashboardView(user, showToast),
-    notify: showToast,
-  });
 
   initDashboardUI({
     onLogout: () => showAuthView(),
     notify: showToast,
   });
 
-  const activeUser = getSession();
-  if (activeUser) {
-    showDashboardView(activeUser, showToast);
-  } else {
-    showAuthView();
+  const cbtSebActive = initCbtSebGate({
+    onSessionStarted: (activeSession) => {
+      showDashboardView(
+        {
+          nim: activeSession.nim,
+          nama: activeSession.student_name,
+          kelas: "CBT SEB",
+          role: "mahasiswa",
+        },
+        showToast
+      );
+      startCbtFromGate(activeSession);
+    },
+  });
+
+  if (!cbtSebActive) {
+    initAuthUI({
+      onLoginSuccess: (user) => showDashboardView(user, showToast),
+      notify: showToast,
+    });
+
+    const activeUser = getSession();
+    if (activeUser) {
+      showDashboardView(activeUser, showToast);
+    } else {
+      showAuthView();
+    }
   }
 });

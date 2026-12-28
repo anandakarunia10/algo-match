@@ -98,7 +98,7 @@ module.exports = async function handler(req, res) {
 
     const baseUrl =
       process.env.APP_BASE_URL || "https://algo-match-nine.vercel.app";
-    const startUrl = `${baseUrl}/?mode=cbt_seb&exam_id=${encodeURIComponent(
+    const startUrl = `${baseUrl}/kelas-digital.html?mode=cbt_seb&exam_id=${encodeURIComponent(
       exam.exam_id
     )}`;
     const quitUrl = `${baseUrl}/`;

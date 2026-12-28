@@ -28,6 +28,24 @@
   max-width: 400px;
 }
 
+.cbt-seb-gate {
+  width: 100%;
+  max-width: 400px;
+}
+
+.cbt-seb-code {
+  margin: 0 0 24px;
+  text-align: center;
+  color: #475569;
+}
+
+.cbt-seb-error {
+  min-height: 24px;
+  margin: 16px 0 0;
+  color: #DC2626;
+  text-align: center;
+}
+
 .auth-brand {
   display: flex;
   align-items: center;

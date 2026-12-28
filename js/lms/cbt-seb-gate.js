@@ -1,0 +1,63 @@
+import { apiStartCbtSession } from "./lms-api.js";
+
+const CBT_SESSION_KEY = "algo_cbt_session_v1";
+
+export function initCbtSebGate({ onSessionStarted }) {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("mode") !== "cbt_seb") return false;
+
+  const gate = document.getElementById("cbtSebGate");
+  const form = document.getElementById("form-cbt-seb");
+  const examCode = document.getElementById("cbt-seb-exam-code");
+  const nimInput = document.getElementById("cbt-seb-nim");
+  const nameInput = document.getElementById("cbt-seb-name");
+  const error = document.getElementById("cbt-seb-error");
+  const submitButton = document.getElementById("btn-cbt-seb-start");
+  const examId = params.get("exam_id") || "ALG101-UTS";
+
+  ["#lms-auth-section", ".auth-split-layout", ".auth-form-wrapper", "#form-login", "#form-register"].forEach((sel) => {
+    document.querySelectorAll(sel).forEach((el) => el.classList.add("hidden"));
+  });
+  gate?.classList.remove("hidden");
+  if (examCode) examCode.textContent = examId;
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const nim = nimInput.value.trim();
+    const studentName = nameInput.value.trim();
+
+    if (!nim || !studentName) {
+      error.textContent = "NIM dan Nama Lengkap wajib diisi.";
+      return;
+    }
+
+    error.textContent = "";
+    submitButton.disabled = true;
+
+    try {
+      const res = await apiStartCbtSession({
+        nim,
+        studentName,
+        examId,
+      });
+      const activeSession = {
+        ...res,
+        nim,
+        student_name: studentName,
+        exam_id: examId,
+        mode: "cbt_seb",
+      };
+      sessionStorage.setItem(CBT_SESSION_KEY, JSON.stringify(activeSession));
+      onSessionStarted?.(activeSession);
+    } catch (err) {
+      error.textContent =
+        err.status === 409
+          ? "NIM sudah memiliki sesi/submit untuk ujian tersebut."
+          : `Gagal memulai ujian CBT: ${err.message}`;
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+
+  return true;
+}

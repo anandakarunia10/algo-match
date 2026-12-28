@@ -42,6 +42,34 @@
   <main class="main-wrapper">
     <section id="lms-auth-section" class="auth-split-layout">
       <div class="auth-left-panel">
+        <section id="cbtSebGate" class="cbt-seb-gate hidden" aria-labelledby="cbt-seb-title">
+          <div class="auth-brand">
+            <span class="auth-brand-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </span>
+            <span class="auth-brand-text">ALGO CBT SEB</span>
+          </div>
+          <h1 id="cbt-seb-title" class="auth-title">Mulai Ujian CBT</h1>
+          <p class="cbt-seb-code">Kode ujian: <strong id="cbt-seb-exam-code">ALG101-UTS</strong></p>
+          <form id="form-cbt-seb">
+            <div class="auth-field">
+              <label for="cbt-seb-nim" class="auth-field-label">NIM</label>
+              <input type="text" id="cbt-seb-nim" class="auth-field-input" required />
+            </div>
+            <div class="auth-field">
+              <label for="cbt-seb-name" class="auth-field-label">Nama Lengkap</label>
+              <input type="text" id="cbt-seb-name" class="auth-field-input" required />
+            </div>
+            <button type="submit" id="btn-cbt-seb-start" class="btn btn-primary btn-full auth-submit-btn">
+              Mulai Ujian CBT
+            </button>
+          </form>
+          <p id="cbt-seb-error" class="cbt-seb-error" role="alert"></p>
+        </section>
+
         <div class="auth-form-wrapper">
           <div class="auth-brand">
             <span class="auth-brand-icon">

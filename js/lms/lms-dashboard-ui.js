@@ -36,6 +36,7 @@ let cbtAnswers = new Map();
 let cbtTimerId = null;
 let cbtDeadline = 0;
 const $ = (id) => document.getElementById(id);
+const CBT_SESSION_STORAGE_KEY = "algo_cbt_session_v1";
 
 const MATERIAL_TYPE_MAP = {
   "Modul PDF": "pdf",
@@ -1231,13 +1232,35 @@ async function submitCbt() {
   $("btn-cbt-submit").disabled = true;
 
   try {
-    const user = getSession();
+    let sessionId = cbtSessionId;
+    let nim = "";
+    let studentName = "";
+    let examId = activeCbtExam?.exam_id || "";
+    const isCbtSeb = new URLSearchParams(window.location.search).get("mode") === "cbt_seb";
+
+    if (isCbtSeb) {
+      const activeSession = JSON.parse(
+        sessionStorage.getItem(CBT_SESSION_STORAGE_KEY) || "null"
+      );
+      if (!activeSession?.session_id) {
+        throw new Error("Sesi CBT SEB tidak ditemukan. Mulai ulang ujian.");
+      }
+      sessionId = activeSession.session_id;
+      nim = activeSession.nim || "";
+      studentName = activeSession.student_name || "";
+      examId = activeSession.exam_id || "";
+    } else {
+      const user = getSession();
+      nim = user?.nim || "";
+      studentName = user?.nama || "";
+    }
+
     const answers = Object.fromEntries(cbtAnswers);
     const res = await apiSubmitCbtExam({
-      sessionId: cbtSessionId,
-      nim: user?.nim || "",
-      studentName: user?.nama || "",
-      examId: activeCbtExam.exam_id,
+      sessionId,
+      nim,
+      studentName,
+      examId,
       mode: "cbt_seb",
       answers,
     });
@@ -1251,7 +1274,40 @@ async function submitCbt() {
       $("btn-cbt-submit").disabled = false;
       cbtSubmitting = false;
     }
+
   }
+}
+
+export function startCbtFromGate(activeSession) {
+  if (!activeSession?.session_id || !Array.isArray(activeSession.questions)) return;
+
+  activeCbtExam = {
+    exam_id: activeSession.exam_id,
+    title: activeSession.title || activeSession.exam_id,
+  };
+  cbtSessionId = activeSession.session_id;
+  cbtPayload = {
+    ...activeCbtExam,
+    questions: activeSession.questions,
+  };
+  cbtDeadline = Date.parse(activeSession.deadline_at);
+  if (!Number.isFinite(cbtDeadline)) {
+    cbtDeadline = Date.now() + 120 * 60000;
+  }
+  cbtIndex = 0;
+  cbtAnswers = new Map();
+  cbtSubmitting = false;
+
+  switchSidebarTab("mhs-cbt");
+  $("cbt-exam-title").textContent = activeCbtExam.title;
+  $("cbt-workspace").classList.remove("hidden");
+  $("cbt-gate").classList.add("hidden");
+  $("cbt-score").classList.add("hidden");
+  $("btn-cbt-submit").disabled = false;
+  renderCbtQuestion(cbtPayload);
+  clearInterval(cbtTimerId);
+  updateCbtTimer();
+  cbtTimerId = setInterval(updateCbtTimer, 250);
 }
 
 function renderStudentPracticeData() {
