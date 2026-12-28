@@ -19,6 +19,8 @@ let cachedDosenMateri = [];
 let cachedLoginLogs = [];
 let cachedVideoLogs = [];
 let cachedDosenSnapshot = {};
+let recapActiveView = "cbt";
+let recapRows = [];
 let questionBankData = [];
 let questionBankNotify = null;
 let examSetData = [];
@@ -2151,6 +2153,130 @@ function renderDosenLogAktivitas() {
   }
 }
 
+function renderRecapTable() {
+  const query = ($("recap-search-input")?.value || "").trim().toLowerCase();
+  const statusBox = $("recap-status-box");
+  const tableWrap = $("recap-table-wrap");
+  const thead = $("recap-thead");
+  const tbody = $("recap-tbody");
+  if (!thead || !tbody || !statusBox || !tableWrap) return;
+
+  const filtered = recapRows.filter((r) =>
+    `${r.nim || ""} ${r.student_name || r.nama || ""} ${r.exam_id || ""} ${r.topic || ""} ${r.status || ""}`
+      .toLowerCase()
+      .includes(query)
+  );
+
+  if (!filtered.length) {
+    tableWrap.classList.add("hidden");
+    statusBox.classList.remove("hidden");
+    statusBox.textContent = "Belum ada data rekap untuk ditampilkan.";
+    return;
+  }
+
+  statusBox.classList.add("hidden");
+  tableWrap.classList.remove("hidden");
+
+  if (recapActiveView === "practice") {
+    thead.innerHTML = `<tr><th>NIM</th><th>Topik</th><th>Skor / %</th><th>Status</th><th>Waktu Submit</th></tr>`;
+    tbody.innerHTML = filtered
+      .map((r) => {
+        const score = r.percentage !== undefined ? `${r.score ?? 0} (${r.percentage}%)` : r.score ?? "-";
+        const status = r.is_correct === true ? "Benar" : r.is_correct === false ? "Salah" : r.status || "-";
+        return `<tr>
+          <td><strong>${r.nim || "-"}</strong></td>
+          <td>${r.topic || "-"}</td>
+          <td><span class="log-highlight-pill">${score}</span></td>
+          <td><span class="badge ${r.is_correct ? "badge-green" : "badge-yellow"}">${status}</span></td>
+          <td>${r.attempted_at || r.submitted_at || "-"}</td>
+        </tr>`;
+      })
+      .join("");
+    return;
+  }
+
+  thead.innerHTML = `<tr><th>NIM</th><th>Nama</th><th>Exam ID</th><th>Skor / %</th><th>Status</th><th>Waktu Submit</th></tr>`;
+  tbody.innerHTML = filtered
+    .map((r) => {
+      const score = r.percentage !== undefined ? `${r.score ?? 0} (${r.percentage}%)` : r.score ?? "-";
+      const status = r.status || "submitted";
+      return `<tr>
+        <td><strong>${r.nim || "-"}</strong></td>
+        <td>${r.student_name || r.nama || "-"}</td>
+        <td>${r.exam_id || "-"}</td>
+        <td><span class="log-highlight-pill">${score}</span></td>
+        <td><span class="badge badge-blue">${status}</span></td>
+        <td>${r.submitted_at || "-"}</td>
+      </tr>`;
+    })
+    .join("");
+}
+
+async function loadDosenRecapAdmin(notify) {
+  const keyInput = $("recap-admin-key");
+  const adminKey = (keyInput?.value || sessionStorage.getItem("algo_admin_key") || "").trim();
+  const statusBox = $("recap-status-box");
+  const tableWrap = $("recap-table-wrap");
+  if (!adminKey) {
+    tableWrap?.classList.add("hidden");
+    statusBox?.classList.remove("hidden");
+    if (statusBox) statusBox.textContent = "Masukkan Admin Key terlebih dahulu.";
+    return;
+  }
+  sessionStorage.setItem("algo_admin_key", adminKey);
+  tableWrap?.classList.add("hidden");
+  statusBox?.classList.remove("hidden");
+  if (statusBox) statusBox.textContent = "Memuat data rekap...";
+
+  try {
+    const res = await fetch(`/api/results-admin?view=${encodeURIComponent(recapActiveView)}`, {
+      headers: { "x-admin-key": adminKey },
+    });
+    if (res.status === 401 || res.status === 403) {
+      recapRows = [];
+      if (statusBox) statusBox.textContent = "Akses ditolak (401/403). Periksa Admin Key Anda.";
+      notify?.("✕ Kunci admin tidak valid.");
+      return;
+    }
+    if (!res.ok) {
+      recapRows = [];
+      if (statusBox) statusBox.textContent = `Gagal memuat data (${res.status}).`;
+      notify?.(`✕ Error server (${res.status}).`);
+      return;
+    }
+    const data = await res.json();
+    recapRows = Array.isArray(data) ? data : [];
+    renderRecapTable();
+  } catch (err) {
+    recapRows = [];
+    if (statusBox) statusBox.textContent = err?.message || "Gagal terhubung ke server.";
+    notify?.(`✕ ${err?.message || "Gagal memuat rekap."}`);
+  }
+}
+
+async function downloadSebConfig(notify) {
+  const examId = ($("recap-exam-id-input")?.value || "ALG101-UTS").trim();
+  const adminKey = ($("recap-admin-key")?.value || sessionStorage.getItem("algo_admin_key") || "").trim();
+  if (!examId) return notify?.("✕ Masukkan exam_id terlebih dahulu.");
+  try {
+    const headers = adminKey ? { "x-admin-key": adminKey } : {};
+    const res = await fetch(`/api/seb-config?exam_id=${encodeURIComponent(examId)}`, { headers });
+    if (!res.ok) {
+      notify?.(`✕ Gagal mengunduh .seb (${res.status}).`);
+      return;
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${examId}.seb`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    notify?.(`✕ ${err?.message || "Gagal mengunduh .seb."}`);
+  }
+}
+
 export async function loadDosenContent(notify) {
   if ($("dosen-tugas-list")) $("dosen-tugas-list").innerHTML = `<div class="empty-state-box">Memuat data mahasiswa...</div>`;
   if ($("dosen-materi-list")) $("dosen-materi-list").innerHTML = `<div class="empty-state-box">Memuat daftar materi...</div>`;
@@ -2381,6 +2507,24 @@ export function initDashboardUI({ onLogout, notify }) {
     renderDosenLogAktivitas();
   });
   $("btn-export-log-csv")?.addEventListener("click", exportFilteredLogsToCsv);
+  if ($("recap-admin-key")) {
+    $("recap-admin-key").value = sessionStorage.getItem("algo_admin_key") || "";
+  }
+  $("btn-recap-load")?.addEventListener("click", () => loadDosenRecapAdmin(notify));
+  $("recap-search-input")?.addEventListener("input", renderRecapTable);
+  $("btn-recap-tab-cbt")?.addEventListener("click", () => {
+    recapActiveView = "cbt";
+    $("btn-recap-tab-cbt")?.classList.replace("btn-secondary", "btn-primary");
+    $("btn-recap-tab-practice")?.classList.replace("btn-primary", "btn-secondary");
+    loadDosenRecapAdmin(notify);
+  });
+  $("btn-recap-tab-practice")?.addEventListener("click", () => {
+    recapActiveView = "practice";
+    $("btn-recap-tab-practice")?.classList.replace("btn-secondary", "btn-primary");
+    $("btn-recap-tab-cbt")?.classList.replace("btn-primary", "btn-secondary");
+    loadDosenRecapAdmin(notify);
+  });
+  $("btn-download-seb")?.addEventListener("click", () => downloadSebConfig(notify));
 
   $("form-add-materi")?.addEventListener("submit", async (e) => {
     e.preventDefault();
