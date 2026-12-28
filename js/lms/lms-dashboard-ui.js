@@ -11,6 +11,8 @@ import {
   apiGradeTugas,
   apiLogVideo,
   flushVideoLogQueue,
+  apiStartCbtSession,
+  apiSubmitCbtExam,
 } from "./lms-api.js";
 
 let cachedDosenMateri = [];
@@ -26,6 +28,9 @@ let practiceProgress = { topics: {} };
 let practiceConfirmCallback = null;
 let practiceConfirmReturnFocus = null;
 let activeCbtExam = null;
+let cbtSessionId = null;
+let cbtPayload = null;
+let cbtSubmitting = false;
 let cbtIndex = 0;
 let cbtAnswers = new Map();
 let cbtTimerId = null;
@@ -1163,46 +1168,90 @@ function updateCbtTimer() {
   const minutes = Math.floor(remaining / 60000);
   const seconds = Math.floor((remaining % 60000) / 1000);
   $("cbt-timer").textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-  if (remaining <= 0) submitCbt();
+  if (remaining <= 0 && !cbtSubmitting) submitCbt();
 }
 
-function startCbt() {
+async function startCbt() {
   if (!activeCbtExam) return;
-  const payload = buildExamPayload(activeCbtExam);
-  if (!payload.questions.length) {
-    questionBankNotify?.("✕ Paket belum memiliki soal published.");
+  const user = getSession();
+  if (!user?.nim) {
+    questionBankNotify?.("✕ Sesi mahasiswa tidak ditemukan. Silakan login kembali.");
     return;
   }
-  cbtIndex = 0;
-  cbtAnswers = new Map();
-  cbtDeadline = Date.now() + Math.max(1, Number(activeCbtExam.duration_minutes) || 1) * 60000;
-  $("cbt-exam-title").textContent = activeCbtExam.title;
-  $("cbt-gate").classList.add("hidden");
-  $("cbt-workspace").classList.remove("hidden");
-  $("cbt-score").classList.add("hidden");
-  $("btn-cbt-submit").disabled = false;
-  renderCbtQuestion(payload);
-  clearInterval(cbtTimerId);
-  updateCbtTimer();
-  cbtTimerId = setInterval(updateCbtTimer, 250);
+
+  $("btn-cbt-start").disabled = true;
+  try {
+    const res = await apiStartCbtSession({
+      nim: user.nim,
+      studentName: user.nama || "",
+      examId: activeCbtExam.exam_id,
+      durationMinutes: Math.max(1, Number(activeCbtExam.duration_minutes) || 120),
+      limit: Math.max(1, activeCbtExam.question_refs?.length || 20),
+    });
+    cbtSessionId = res.session_id;
+    const questions = Array.isArray(res.questions) && res.questions.length
+      ? res.questions
+      : buildExamPayload(activeCbtExam).questions;
+    cbtPayload = { ...activeCbtExam, questions };
+    const serverDeadline = Date.parse(res.deadline_at);
+    cbtDeadline = Number.isFinite(serverDeadline)
+      ? serverDeadline
+      : Date.now() + Math.max(1, Number(activeCbtExam.duration_minutes) || 120) * 60000;
+
+    cbtIndex = 0;
+    cbtAnswers = new Map();
+    cbtSubmitting = false;
+    $("cbt-exam-title").textContent = activeCbtExam.title;
+    $("cbt-workspace").classList.remove("hidden");
+    $("cbt-gate").classList.add("hidden");
+    $("cbt-score").classList.add("hidden");
+    $("btn-cbt-submit").disabled = false;
+    renderCbtQuestion(cbtPayload);
+    clearInterval(cbtTimerId);
+    updateCbtTimer();
+    cbtTimerId = setInterval(updateCbtTimer, 250);
+  } catch (err) {
+    if (err.status === 403) {
+      questionBankNotify?.("✕ Akses ditolak. Ujian ini wajib dijalankan melalui Safe Exam Browser.");
+    } else if (err.status === 409) {
+      questionBankNotify?.("✕ Ujian ini sudah pernah disubmit dan tidak dapat dikerjakan ulang.");
+    } else {
+      questionBankNotify?.(`✕ Gagal memulai ujian: ${err.message}`);
+    }
+  } finally {
+    $("btn-cbt-start").disabled = false;
+  }
 }
 
-function submitCbt() {
-  if (!activeCbtExam) return;
+async function submitCbt() {
+  if (!activeCbtExam || cbtSubmitting) return;
+  cbtSubmitting = true;
   clearInterval(cbtTimerId);
   cbtTimerId = null;
-  const payload = buildExamPayload(activeCbtExam);
-  let score = 0;
-  let maxScore = 0;
-  payload.questions.forEach((question) => {
-    const source = questionBankData.find((item) => item.question_id === question.question_id && item.status === "published");
-    const points = Number(question.points) || 0;
-    maxScore += points;
-    if (source?.answer_key?.correct_option_id === cbtAnswers.get(question.question_id)) score += points;
-  });
-  $("cbt-score").textContent = `Skor lokal: ${score} / ${maxScore} (${cbtAnswers.size}/${payload.questions.length} soal dijawab)`;
-  $("cbt-score").classList.remove("hidden");
   $("btn-cbt-submit").disabled = true;
+
+  try {
+    const user = getSession();
+    const answers = Object.fromEntries(cbtAnswers);
+    const res = await apiSubmitCbtExam({
+      sessionId: cbtSessionId,
+      nim: user?.nim || "",
+      studentName: user?.nama || "",
+      examId: activeCbtExam.exam_id,
+      mode: "cbt_seb",
+      answers,
+    });
+    $("cbt-score").textContent = `Skor: ${res.score} / ${res.max_score} (${res.percentage}%) — ID: ${res.result_id}`;
+    $("cbt-score").classList.remove("hidden");
+  } catch (err) {
+    if (err.status === 403 || err.status === 409) {
+      questionBankNotify?.(`✕ ${err.message}`);
+    } else {
+      questionBankNotify?.(`✕ Gagal mengirim ujian: ${err.message}`);
+      $("btn-cbt-submit").disabled = false;
+      cbtSubmitting = false;
+    }
+  }
 }
 
 function renderStudentPracticeData() {
