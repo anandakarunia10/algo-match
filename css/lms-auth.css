@@ -30,19 +30,189 @@
 
 .cbt-seb-gate {
   width: 100%;
-  max-width: 400px;
+  max-width: 760px;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #E2E8F0;
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.cbt-seb-header {
+  text-align: center;
+}
+
+.cbt-seb-brand {
+  margin-bottom: 12px;
+}
+
+.cbt-seb-badge {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #DBEAFE;
+  color: #1D4ED8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .cbt-seb-code {
-  margin: 0 0 24px;
+  margin: -14px 0 14px;
   text-align: center;
   color: #475569;
 }
 
+.cbt-seb-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border: 1px solid #FDE68A;
+  border-radius: 999px;
+  background: #FFFBEB;
+  color: #92400E;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cbt-seb-status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #F59E0B;
+}
+
+.cbt-seb-status.detected {
+  border-color: #BBF7D0;
+  background: #F0FDF4;
+  color: #166534;
+}
+
+.cbt-seb-status.detected .cbt-seb-status-dot {
+  background: #22C55E;
+}
+
+.cbt-seb-status.blocked {
+  border-color: #FECACA;
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+.cbt-seb-status.blocked .cbt-seb-status-dot {
+  background: #EF4444;
+}
+
+.cbt-seb-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 20px 0 0;
+}
+
+.cbt-seb-summary > div {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: #F8FAFC;
+}
+
+.cbt-seb-summary dt {
+  margin-bottom: 4px;
+  color: #64748B;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.cbt-seb-summary dd {
+  margin: 0;
+  color: #0F172A;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
 .cbt-seb-error {
-  min-height: 24px;
+  display: none;
   margin: 16px 0 0;
-  color: #DC2626;
+  padding: 11px 14px;
+  border: 1px solid #FCA5A5;
+  border-radius: 12px;
+  background: #FEF2F2;
+  color: #991B1B;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.cbt-seb-error:not(:empty) {
+  display: block;
+}
+
+.cbt-seb-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.cbt-seb-info,
+.cbt-seb-form {
+  min-width: 0;
+  padding: 18px;
+  border-radius: 16px;
+}
+
+.cbt-seb-info {
+  border: 1px solid #BFDBFE;
+  background: #EFF6FF;
+}
+
+.cbt-seb-info h2 {
+  margin: 0 0 10px;
+  color: #1E3A8A;
+  font-size: 1rem;
+}
+
+.cbt-seb-info ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #334155;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.cbt-seb-info li + li {
+  margin-top: 7px;
+}
+
+.cbt-seb-form {
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+}
+
+.cbt-seb-form .auth-field {
+  margin-bottom: 12px;
+}
+
+.cbt-seb-helper {
+  display: block;
+  margin-top: 5px;
+  color: #64748B;
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.cbt-seb-contact {
+  margin: 10px 0 0;
+  color: #64748B;
+  font-size: 0.72rem;
+  line-height: 1.4;
   text-align: center;
 }
 
@@ -298,6 +468,24 @@
   }
 }
 
+@media (max-width: 680px) {
+  .auth-left-panel {
+    padding: 20px 14px;
+  }
+
+  .cbt-seb-gate {
+    padding: 20px 16px;
+  }
+
+  .cbt-seb-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cbt-seb-content {
+    grid-template-columns: 1fr;
+  }
+}
+
 input[type="password"]::-ms-reveal,
 input[type="password"]::-ms-clear {
   display: none;
@@ -311,6 +499,45 @@ input[type="password"]::-webkit-caps-lock-indicator {
 [data-theme="dark"] .auth-split-layout,
 [data-theme="dark"] .auth-left-panel {
   background-color: #0F172A;
+}
+
+[data-theme="dark"] .cbt-seb-gate,
+[data-theme="dark"] .cbt-seb-form {
+  border-color: #334155;
+  background: #0F172A;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+}
+
+[data-theme="dark"] .cbt-seb-badge {
+  background: rgba(37, 99, 235, 0.24);
+  color: #93C5FD;
+}
+
+[data-theme="dark"] .cbt-seb-code,
+[data-theme="dark"] .cbt-seb-helper,
+[data-theme="dark"] .cbt-seb-contact {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .cbt-seb-summary > div {
+  background: #1E293B;
+}
+
+[data-theme="dark"] .cbt-seb-summary dd {
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .cbt-seb-info {
+  border-color: #1E40AF;
+  background: #172554;
+}
+
+[data-theme="dark"] .cbt-seb-info h2 {
+  color: #BFDBFE;
+}
+
+[data-theme="dark"] .cbt-seb-info ul {
+  color: #CBD5E1;
 }
 
 [data-theme="dark"] .auth-title {

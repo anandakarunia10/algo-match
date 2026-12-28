@@ -43,31 +43,63 @@
     <section id="lms-auth-section" class="auth-split-layout">
       <div class="auth-left-panel">
         <section id="cbtSebGate" class="cbt-seb-gate hidden" aria-labelledby="cbt-seb-title">
-          <div class="auth-brand">
-            <span class="auth-brand-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-              </svg>
-            </span>
-            <span class="auth-brand-text">ALGO CBT SEB</span>
+          <div class="cbt-seb-header">
+            <div class="auth-brand cbt-seb-brand">
+              <span class="auth-brand-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </span>
+              <span class="auth-brand-text">ALGOLMS</span>
+              <span class="cbt-seb-badge">ALGO CBT SEB</span>
+            </div>
+            <h1 id="cbt-seb-title" class="auth-title">Mulai Ujian CBT</h1>
+            <p class="cbt-seb-code">Kode ujian <strong id="cbt-seb-exam-code">ALG101-UTS</strong></p>
+            <div id="cbt-seb-status" class="cbt-seb-status" role="status" aria-live="polite">
+              <span class="cbt-seb-status-dot" aria-hidden="true"></span>
+              <span id="cbt-seb-status-text">Memeriksa status Safe Exam Browser...</span>
+            </div>
           </div>
-          <h1 id="cbt-seb-title" class="auth-title">Mulai Ujian CBT</h1>
-          <p class="cbt-seb-code">Kode ujian: <strong id="cbt-seb-exam-code">ALG101-UTS</strong></p>
-          <form id="form-cbt-seb">
-            <div class="auth-field">
-              <label for="cbt-seb-nim" class="auth-field-label">NIM</label>
-              <input type="text" id="cbt-seb-nim" class="auth-field-input" required />
-            </div>
-            <div class="auth-field">
-              <label for="cbt-seb-name" class="auth-field-label">Nama Lengkap</label>
-              <input type="text" id="cbt-seb-name" class="auth-field-input" required />
-            </div>
-            <button type="submit" id="btn-cbt-seb-start" class="btn btn-primary btn-full auth-submit-btn">
-              Mulai Ujian CBT
-            </button>
-          </form>
-          <p id="cbt-seb-error" class="cbt-seb-error" role="alert"></p>
+
+          <dl class="cbt-seb-summary" aria-label="Ringkasan ujian">
+            <div><dt>Mata kuliah</dt><dd id="cbt-seb-course">Algoritma &amp; Pemrograman Dasar</dd></div>
+            <div><dt>Durasi</dt><dd>Ditentukan server</dd></div>
+            <div><dt>Jumlah soal</dt><dd>Ditentukan server</dd></div>
+            <div><dt>Mode</dt><dd>Safe Exam Browser</dd></div>
+            <div><dt>Jadwal/status</dt><dd>Divalidasi server saat mulai</dd></div>
+          </dl>
+
+          <p id="cbt-seb-error" class="cbt-seb-error" role="alert" aria-live="assertive"></p>
+
+          <div class="cbt-seb-content">
+            <aside class="cbt-seb-info" aria-labelledby="cbt-seb-info-title">
+              <h2 id="cbt-seb-info-title">Sebelum mulai</h2>
+              <ul>
+                <li>Isi NIM dan Nama Lengkap sesuai data SIAKAD/LMS.</li>
+                <li>Jangan refresh atau menutup jendela paksa saat sesi berlangsung.</li>
+                <li>Jawaban akan otomatis disubmit saat deadline tercapai.</li>
+                <li>Akses divalidasi oleh server, termasuk kebijakan <strong>SEB_ENFORCE</strong>.</li>
+              </ul>
+            </aside>
+
+            <form id="form-cbt-seb" class="cbt-seb-form">
+              <div class="auth-field">
+                <label for="cbt-seb-nim" class="auth-field-label">NIM</label>
+                <input type="text" id="cbt-seb-nim" class="auth-field-input" inputmode="numeric" autocomplete="username" placeholder="Contoh: 202401001" aria-describedby="cbt-seb-nim-help" required />
+                <small id="cbt-seb-nim-help" class="cbt-seb-helper">Gunakan angka tanpa spasi.</small>
+              </div>
+              <div class="auth-field">
+                <label for="cbt-seb-name" class="auth-field-label">Nama Lengkap</label>
+                <input type="text" id="cbt-seb-name" class="auth-field-input" autocomplete="name" placeholder="Nama sesuai SIAKAD/LMS" aria-describedby="cbt-seb-name-help" required />
+                <small id="cbt-seb-name-help" class="cbt-seb-helper">Gunakan nama lengkap yang terdaftar.</small>
+              </div>
+              <button type="submit" id="btn-cbt-seb-start" class="btn btn-primary btn-full auth-submit-btn">
+                Mulai Ujian CBT
+              </button>
+              <p class="cbt-seb-contact">Gagal mulai atau menerima 403 Forbidden? Hubungi pengawas/dosen.</p>
+            </form>
+          </div>
         </section>
 
         <div class="auth-form-wrapper">
