@@ -11,10 +11,36 @@ module.exports = async function handler(req, res) {
     }
 
     const url = new URL(req.url, "http://localhost");
+    const view = url.searchParams.get("view") || "cbt";
+    const rawLimit = Number(url.searchParams.get("limit") || 200);
+    const limit =
+      Number.isInteger(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 500) : 200;
+
+    if (view === "practice") {
+      const params = new URLSearchParams({
+        select: "*",
+        order: "attempted_at.desc",
+        limit: String(limit),
+      });
+      const topic = url.searchParams.get("topic");
+      const nim = url.searchParams.get("nim");
+      if (topic && topic !== "ALL") {
+        params.set("topic", `eq.${topic}`);
+      }
+      if (nim) {
+        params.set("nim", `eq.${nim}`);
+      }
+
+      const attempts = await sbRequest(
+        `/rest/v1/practice_attempts?${params.toString()}`
+      );
+      return sendJson(res, 200, attempts);
+    }
+
     const params = new URLSearchParams({
       select: "*",
       order: "submitted_at.desc",
-      limit: "200",
+      limit: String(limit),
     });
 
     const mode = url.searchParams.get("mode");

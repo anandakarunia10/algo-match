@@ -1,6 +1,9 @@
 const crypto = require("crypto");
 
 function safeEqual(left, right) {
+  if (typeof left !== "string" || typeof right !== "string") {
+    return false;
+  }
   const leftBuffer = Buffer.from(left);
   const rightBuffer = Buffer.from(right);
   return (
@@ -42,11 +45,11 @@ function verifySebRequest(req) {
 function verifyAdminKey(req) {
   const adminKey = process.env.ADMIN_API_KEY;
   if (!adminKey) {
-    return true;
+    return process.env.NODE_ENV !== "production";
   }
 
   const headerKey = req.headers["x-admin-key"];
-  return Boolean(headerKey) && safeEqual(String(headerKey), adminKey);
+  return safeEqual(headerKey, adminKey);
 }
 
 module.exports = {
