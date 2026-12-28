@@ -197,6 +197,13 @@ function toggleMobileSidebar(forceClose = false) {
 
 function switchSidebarTab(targetId) {
   flushAllVideoSessions();
+  const role = getSession()?.role;
+  const isDosen = role === "dosen" || role === "admin";
+  if (targetId?.startsWith("dosen-") && !isDosen) {
+    targetId = "mhs-pendahuluan";
+    recapRows = [];
+    if ($("recap-tbody")) $("recap-tbody").innerHTML = "";
+  }
   if (targetId?.startsWith("dosen-")) {
     localStorage.setItem("algo_lms_active_tab_dosen", targetId);
   } else if (targetId?.startsWith("mhs-")) {
@@ -2154,6 +2161,8 @@ function renderDosenLogAktivitas() {
 }
 
 function renderRecapTable() {
+  const role = getSession()?.role;
+  if (role !== "dosen" && role !== "admin") return;
   const query = ($("recap-search-input")?.value || "").trim().toLowerCase();
   const statusBox = $("recap-status-box");
   const tableWrap = $("recap-table-wrap");
@@ -2213,6 +2222,8 @@ function renderRecapTable() {
 }
 
 async function loadDosenRecapAdmin(notify) {
+  const role = getSession()?.role;
+  if (role !== "dosen" && role !== "admin") return;
   const keyInput = $("recap-admin-key");
   const adminKey = (keyInput?.value || sessionStorage.getItem("algo_admin_key") || "").trim();
   const statusBox = $("recap-status-box");
@@ -2348,6 +2359,12 @@ export function showDashboardView(user, notify) {
 
   $("sidebar-menu-mahasiswa")?.classList.toggle("hidden", isDosen);
   $("sidebar-menu-dosen")?.classList.toggle("hidden", !isDosen);
+  document.querySelector('[data-lms-tab="dosen-recap-cbt"]')?.classList.toggle("hidden", !isDosen);
+  if (!isDosen) {
+    $("panel-dosen-recap-cbt")?.classList.add("hidden");
+    recapRows = [];
+    if ($("recap-tbody")) $("recap-tbody").innerHTML = "";
+  }
 
   if (isDosen) {
     $("dosen-hero-title").textContent = `Halo, ${user.nama}! Kelola Kelas Digital.`;
