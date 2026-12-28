@@ -15,10 +15,15 @@ export function initCbtSebGate({ onSessionStarted }) {
   const submitButton = document.getElementById("btn-cbt-seb-start");
   const examId = params.get("exam_id") || "ALG101-UTS";
 
-  ["#lms-auth-section", ".auth-split-layout", ".auth-form-wrapper", "#form-login", "#form-register"].forEach((sel) => {
+  [".auth-form-wrapper", "#form-login", "#form-register"].forEach((sel) => {
     document.querySelectorAll(sel).forEach((el) => el.classList.add("hidden"));
   });
-  gate?.classList.remove("hidden");
+  if (gate) {
+    gate.classList.remove("hidden");
+    gate.removeAttribute("hidden");
+    gate.style.display = "block";
+    gate.style.visibility = "visible";
+  }
   if (examCode) examCode.textContent = examId;
 
   form?.addEventListener("submit", async (event) => {

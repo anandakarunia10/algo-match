@@ -61,7 +61,7 @@ function initThemeToggle() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function bootLmsApp() {
   initThemeToggle();
 
   initDashboardUI({
@@ -69,7 +69,9 @@ document.addEventListener("DOMContentLoaded", () => {
     notify: showToast,
   });
 
-  const cbtSebActive = initCbtSebGate({
+  let cbtSebActive = false;
+  try {
+    cbtSebActive = initCbtSebGate({
     onSessionStarted: (activeSession) => {
       showDashboardView(
         {
@@ -83,6 +85,16 @@ document.addEventListener("DOMContentLoaded", () => {
       startCbtFromGate(activeSession);
     },
   });
+  } catch (err) {
+    const gate = document.getElementById("cbtSebGate");
+    const errEl = document.getElementById("cbt-seb-error");
+    if (gate) {
+      gate.classList.remove("hidden");
+      gate.removeAttribute("hidden");
+      gate.style.display = "block";
+    }
+    if (errEl) errEl.textContent = err?.message || "Gagal memuat gerbang ujian CBT.";
+  }
 
   if (!cbtSebActive) {
     initAuthUI({
@@ -97,4 +109,10 @@ document.addEventListener("DOMContentLoaded", () => {
       showAuthView();
     }
   }
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootLmsApp);
+} else {
+  bootLmsApp();
+}
