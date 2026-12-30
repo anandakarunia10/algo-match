@@ -591,3 +591,79 @@ input[type="password"]::-webkit-caps-lock-indicator {
   border-color: #3B82F6;
   color: #93C5FD;
 }
+
+.demo-account-card {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  backdrop-filter: blur(8px);
+  font-size: 0.8rem;
+  color: #334155;
+}
+
+[data-theme="dark"] .demo-account-card {
+  background: rgba(30, 41, 59, 0.55);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #E2E8F0;
+}
+
+.demo-account-title {
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  color: #64748B;
+}
+
+[data-theme="dark"] .demo-account-title {
+  color: #94A3B8;
+}
+
+.demo-account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.demo-account-row + .demo-account-row {
+  border-top: 1px dashed rgba(148, 163, 184, 0.25);
+}
+
+.demo-account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.35;
+}
+
+.demo-account-info code {
+  font-family: "Fira Code", monospace;
+  font-size: 0.75rem;
+}
+
+.demo-fill-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563EB;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-fill-btn:hover {
+  background: rgba(37, 99, 235, 0.18);
+}
+
+[data-theme="dark"] .demo-fill-btn {
+  border-color: rgba(96, 165, 250, 0.4);
+  background: rgba(37, 99, 235, 0.2);
+  color: #93C5FD;
+}

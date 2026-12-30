@@ -86,6 +86,14 @@ export function showAuthView() {
 export function initAuthUI({ onLoginSuccess, notify }) {
   document.getElementById("tab-login")?.addEventListener("click", () => switchAuthTab("login"));
   document.getElementById("tab-register")?.addEventListener("click", () => switchAuthTab("register"));
+  document.querySelectorAll(".demo-fill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nimInput = document.getElementById("login-nim");
+      const pwInput = document.getElementById("login-password");
+      if (nimInput) nimInput.value = btn.dataset.nim || "";
+      if (pwInput) pwInput.value = btn.dataset.pw || "";
+    });
+  });
 
   document.querySelectorAll('input[name="reg-role"]').forEach((radio) => {
     radio.addEventListener("change", (e) => {
