@@ -2,7 +2,7 @@ import { loadProgress } from "./utils/storage.js";
 import { initAudioToggle, initBacksound } from "./utils/audio.js";
 import { initNavigation } from "./modules/navigation.js";
 import { initMateriTabs, renderPanduan, renderLevelCards } from "./modules/renderPages.js";
-import { initMatchToy } from "./modules/matchToy.js";
+import { initMatchToy, initSiluetParallax } from "./modules/matchToy.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   loadProgress();
@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initBacksound();
   initNavigation();
   initMatchToy();
+  initSiluetParallax();
   initMateriTabs();
   renderPanduan();
   renderLevelCards();

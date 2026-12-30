@@ -5,6 +5,40 @@ const SYMBOLS = ["decision", "io", "connector", "process", "terminator"].map((id
   FLOWCHART_DATA.find((item) => item.id === id)
 );
 
+function spawnBurst(toy) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const burst = document.createElement("span");
+  burst.className = "match-burst";
+  burst.setAttribute("aria-hidden", "true");
+  burst.innerHTML = [...SYMBOLS, ...SYMBOLS].map((item) => item.svg).join("");
+  toy.append(burst);
+
+  [...burst.children].forEach((svg, i) => {
+    const angle = (i / burst.children.length) * Math.PI * 2;
+    const distance = i % 2 ? 64 : 92;
+    const x = Math.cos(angle) * distance;
+    const y = Math.sin(angle) * distance;
+    svg.animate(
+      [
+        { transform: "scale(0.3)", opacity: 1 },
+        { transform: `translate(${x}px, ${y}px) scale(0.8) rotate(${i % 2 ? 120 : -120}deg)`, opacity: 1, offset: 0.6 },
+        { transform: `translate(${x * 1.15}px, ${y * 1.15 + 26}px) scale(0.5) rotate(${i % 2 ? 200 : -200}deg)`, opacity: 0 },
+      ],
+      { duration: 900, easing: "ease-out", fill: "forwards" }
+    );
+  });
+  setTimeout(() => burst.remove(), 900);
+}
+
+export function initSiluetParallax() {
+  const page = document.getElementById("page-portal");
+  if (!page || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+  page.addEventListener("pointermove", (e) => {
+    page.style.setProperty("--mx", (e.clientX / window.innerWidth - 0.5).toFixed(2));
+    page.style.setProperty("--my", (e.clientY / window.innerHeight - 0.5).toFixed(2));
+  });
+}
+
 export function initMatchToy() {
   const toy = document.getElementById("match-toy");
   if (!toy) return;
@@ -34,6 +68,7 @@ export function initMatchToy() {
     toy.dataset.state = "matched";
     label.textContent = SYMBOLS[index].name;
     playCorrect();
+    spawnBurst(toy);
     timer = setTimeout(nextSymbol, 1600);
   };
 
