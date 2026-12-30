@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/portal.css" />
   <link rel="stylesheet" href="css/gameplay.css" />
   <script>
     if (new URLSearchParams(window.location.search).get("mode") === "cbt_seb") {
@@ -54,26 +55,28 @@
     <!-- =========================================================
          HALAMAN 1: MENU PEMBELAJARAN (PORTAL UTAMA - 4 KATEGORI)
          ========================================================= -->
-    <section id="page-portal" class="page active">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="badge badge-yellow">Platform Pembelajaran Digital</span>
-          <h1 class="page-title">Menu Pembelajaran</h1>
-          <p class="page-subtitle">Pilih layanan dan media pembelajaran interaktif untuk mendukung pemahaman konsep algoritma dan pemrograman dasar.</p>
+    <section id="page-portal" class="page active portal-page">
+      <div class="portal-hero">
+        <div class="portal-hero-content">
+          <span class="portal-start">Mulai</span>
+          <h1>Menu Pembelajaran</h1>
+          <p>Pilih layanan dan media pembelajaran interaktif untuk mendukung pemahaman konsep algoritma dan pemrograman dasar.</p>
+          <span class="portal-decision">Pilih menu</span>
         </div>
-
-        <div class="grid-4 portal-grid">
+      </div>
+      <div class="container portal-card-container">
+        <div class="portal-grid">
           <!-- 1. SUMBER BELAJAR DIGITAL -->
-          <article class="card portal-card portal-card-featured">
+          <article class="card portal-card">
             <div class="portal-card-top">
-              <div class="card-icon-box bg-blue text-white">
+              <div class="portal-symbol portal-symbol-input">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  <rect x="4" y="3" width="16" height="13" rx="1"></rect>
+                  <path d="M8 21h8M12 16v5"></path>
                 </svg>
               </div>
-              <span class="badge badge-yellow">Tersedia</span>
             </div>
+            <span class="portal-label">Input / Output</span>
             <h2 class="card-title">Sumber Belajar Digital</h2>
             <p class="card-desc">Pelajari berbagai materi melalui video, modul digital, infografis, dan bahan ajar interaktif.</p>
             <div class="card-footer">
@@ -82,9 +85,9 @@
           </article>
 
           <!-- 2. GAME INTERAKTIF (AKTIF) -->
-          <article class="card portal-card portal-card-featured">
+          <article class="card portal-card portal-card-active">
             <div class="portal-card-top">
-              <div class="card-icon-box bg-blue text-white">
+              <div class="portal-symbol portal-symbol-decision">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="6" y1="12" x2="10" y2="12"></line>
                   <line x1="8" y1="10" x2="8" y2="14"></line>
@@ -93,8 +96,8 @@
                   <rect x="2" y="6" width="20" height="12" rx="4"></rect>
                 </svg>
               </div>
-              <span class="badge badge-yellow">Tersedia</span>
             </div>
+            <span class="portal-label">Decision</span>
             <h2 class="card-title">Game Interaktif</h2>
             <p class="card-desc">Tingkatkan pengetahuan melalui permainan edukatif yang menarik dan menyenangkan.</p>
             <div class="card-footer">
@@ -103,9 +106,9 @@
           </article>
 
           <!-- 3. KELAS DIGITAL -->
-          <article class="card portal-card portal-card-featured">
+          <article class="card portal-card">
             <div class="portal-card-top">
-              <div class="card-icon-box bg-blue text-white">
+              <div class="portal-symbol portal-symbol-connector">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                   <circle cx="9" cy="7" r="4"></circle>
@@ -113,8 +116,8 @@
                   <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                 </svg>
               </div>
-              <span class="badge badge-yellow">Tersedia</span>
             </div>
+            <span class="portal-label">Connector</span>
             <h2 class="card-title">Kelas Digital</h2>
             <p class="card-desc">Ikuti kegiatan pembelajaran, diskusi, dan aktivitas belajar secara digital.</p>
             <div class="card-footer">
@@ -124,16 +127,17 @@
 
           <!-- 4. BANK SOAL -->
           <article class="card portal-card">
-            <div class="card-icon-box bg-soft-blue text-blue">
+            <div class="portal-symbol portal-symbol-process">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 11l3 3L22 4"></path>
                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
               </svg>
             </div>
+            <span class="portal-label">Process</span>
             <h2 class="card-title">Bank Soal</h2>
             <p class="card-desc">Latih kemampuan melalui kumpulan soal, kuis, dan evaluasi pembelajaran.</p>
             <div class="card-footer">
-              <a href="kelas-digital.html#mhs-latihan" class="btn btn-secondary btn-full">Buka Menu</a>
+              <a href="kelas-digital.html#mhs-latihan" class="btn btn-primary btn-full">Buka Menu</a>
             </div>
           </article>
         </div>
