@@ -97,35 +97,35 @@ module.exports = async function handler(req, res) {
       return item;
     });
 
-    let resultRows;
-    try {
-      resultRows = await sbRequest("/rest/v1/cbt_results", {
-        method: "POST",
-        body: {
-          session_id: body.session_id,
-          nim: String(body.nim).trim(),
-          student_name: body.student_name || null,
-          exam_id: String(body.exam_id).trim(),
-          mode: body.mode,
-          answers: body.answers,
-          score,
-          max_score: maxScore,
-          submitted_at: submittedAt,
-        },
-        headers: {
-          Prefer: "return=representation",
-        },
-      });
-    } catch (err) {
-      if (err && (err.status === 409 || String(err.message).includes("23505"))) {
-        return sendJson(res, 409, { error: "Session already submitted" });
-      }
-      throw err;
-    }
-
-    const result = Array.isArray(resultRows) ? resultRows[0] : resultRows;
-
+    let result = null;
     if (body.mode === "cbt_seb") {
+      let resultRows;
+      try {
+        resultRows = await sbRequest("/rest/v1/cbt_results", {
+          method: "POST",
+          body: {
+            session_id: body.session_id,
+            nim: String(body.nim).trim(),
+            student_name: body.student_name || null,
+            exam_id: String(body.exam_id).trim(),
+            mode: body.mode,
+            answers: body.answers,
+            score,
+            max_score: maxScore,
+            submitted_at: submittedAt,
+          },
+          headers: {
+            Prefer: "return=representation",
+          },
+        });
+      } catch (err) {
+        if (err && (err.status === 409 || String(err.message).includes("23505"))) {
+          return sendJson(res, 409, { error: "Session already submitted" });
+        }
+        throw err;
+      }
+
+      result = Array.isArray(resultRows) ? resultRows[0] : resultRows;
       await sbRequest(
         `/rest/v1/cbt_sessions?session_id=eq.${encodeURIComponent(
           body.session_id
