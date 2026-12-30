@@ -98,7 +98,9 @@ function normalizeMaterialUrl(rawUrl) {
 const QUESTION_BANK_STORAGE_KEY = "algo_lms_question_bank";
 const EXAM_SET_STORAGE_KEY = "algo_lms_exam_sets";
 const PRACTICE_PROGRESS_STORAGE_KEY = "algo_lms_practice_progress";
+const PRACTICE_SUBMIT_QUEUE_KEY = "algo_lms_practice_queue";
 const PRACTICE_BATCH_SIZE = 10;
+let practiceQueueFlushing = false;
 
 const EVAL_QUESTIONS = [
   {
@@ -864,6 +866,61 @@ function savePracticeProgress() {
   }
 }
 
+function getPracticeSubmitQueue() {
+  const stored = localStorage.getItem(PRACTICE_SUBMIT_QUEUE_KEY);
+  if (!stored) return [];
+  const queue = JSON.parse(stored);
+  if (!Array.isArray(queue)) throw new Error("Format antrean Practice tidak valid.");
+  return queue;
+}
+
+async function submitPracticeAttempt(payload) {
+  return apiSubmitCbtExam({
+    sessionId: payload.session_id,
+    nim: payload.nim,
+    studentName: payload.student_name,
+    examId: payload.exam_id,
+    mode: "practice",
+    answers: payload.answers,
+  });
+}
+
+async function flushPracticeSubmitQueue(notify) {
+  if (practiceQueueFlushing) return;
+  let queue;
+  try {
+    queue = getPracticeSubmitQueue();
+  } catch (err) {
+    notify?.(`✕ Gagal membaca antrean Practice: ${err.message}`);
+    return;
+  }
+  if (!queue.length) return;
+
+  practiceQueueFlushing = true;
+  const remaining = [];
+  try {
+    for (const payload of queue) {
+      try {
+        await submitPracticeAttempt(payload);
+      } catch {
+        remaining.push(payload);
+      }
+    }
+    localStorage.setItem(PRACTICE_SUBMIT_QUEUE_KEY, JSON.stringify(remaining));
+  } catch (err) {
+    notify?.(`✕ Gagal menyimpan antrean Practice: ${err.message}`);
+    return;
+  } finally {
+    practiceQueueFlushing = false;
+  }
+
+  if (remaining.length) {
+    notify?.(`Sinkronisasi Practice tertunda untuk ${remaining.length} jawaban.`);
+  } else {
+    notify?.("✓ Jawaban Practice tertunda berhasil disinkronkan.");
+  }
+}
+
 function getPracticeTopicProgress(topic, create = false) {
   if (!topic) return null;
   let state = practiceProgress.topics[topic];
@@ -1020,7 +1077,7 @@ function renderPracticeQuestion() {
     }
     renderPracticeQuestion();
   });
-  $("btn-practice-submit")?.addEventListener("click", () => {
+  $("btn-practice-submit")?.addEventListener("click", async () => {
     const state = getPracticeTopicProgress(topic);
     if (!state?.answers[question.question_id]) {
       questionBankNotify?.("✕ Pilih satu jawaban terlebih dahulu.");
@@ -1028,8 +1085,33 @@ function renderPracticeQuestion() {
     }
     const current = getPracticeTopicProgress(topic, true);
     if (!current.submitted.includes(question.question_id)) current.submitted.push(question.question_id);
-    savePracticeProgress();
+    const saved = savePracticeProgress();
     renderPracticeQuestion();
+    if (!saved) return;
+
+    const user = getSession();
+    if (!user?.nim) return;
+    const payload = {
+      session_id: `PRAC-${user.nim}-${topic}-${question.question_id}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+      nim: user.nim,
+      student_name: user.nama || "",
+      exam_id: topic,
+      answers: { [question.question_id]: current.answers[question.question_id] },
+    };
+    try {
+      await submitPracticeAttempt(payload);
+    } catch (err) {
+      try {
+        const queue = getPracticeSubmitQueue();
+        if (!queue.some((item) => item.session_id === payload.session_id)) {
+          queue.push(payload);
+        }
+        localStorage.setItem(PRACTICE_SUBMIT_QUEUE_KEY, JSON.stringify(queue));
+        questionBankNotify?.("Sinkronisasi tertunda. Jawaban tetap tersimpan lokal dan akan dikirim saat koneksi tersedia.");
+      } catch (queueError) {
+        questionBankNotify?.(`✕ Jawaban tersimpan lokal, tetapi antrean sinkronisasi gagal disimpan: ${queueError.message}`);
+      }
+    }
   });
 }
 
@@ -2171,7 +2253,7 @@ function renderRecapTable() {
   if (!thead || !tbody || !statusBox || !tableWrap) return;
 
   const filtered = recapRows.filter((r) =>
-    `${r.nim || ""} ${r.student_name || r.nama || ""} ${r.exam_id || ""} ${r.topic || ""} ${r.status || ""}`
+    `${r.nim || ""} ${r.student_name || r.nama || ""} ${r.exam_id || ""} ${r.topic || ""} ${r.question_id || ""} ${r.selected_answer || ""} ${r.is_correct ?? ""} ${r.status || ""}`
       .toLowerCase()
       .includes(query)
   );
@@ -2187,17 +2269,18 @@ function renderRecapTable() {
   tableWrap.classList.remove("hidden");
 
   if (recapActiveView === "practice") {
-    thead.innerHTML = `<tr><th>NIM</th><th>Topik</th><th>Skor / %</th><th>Status</th><th>Waktu Submit</th></tr>`;
+    thead.innerHTML = `<tr><th>NIM</th><th>Nama</th><th>Topik</th><th>ID Soal</th><th>Jawaban Dipilih</th><th>Status</th><th>Waktu Percobaan</th></tr>`;
     tbody.innerHTML = filtered
       .map((r) => {
-        const score = r.percentage !== undefined ? `${r.score ?? 0} (${r.percentage}%)` : r.score ?? "-";
-        const status = r.is_correct === true ? "Benar" : r.is_correct === false ? "Salah" : r.status || "-";
+        const status = r.is_correct === true ? "Benar" : r.is_correct === false ? "Salah" : "-";
         return `<tr>
-          <td><strong>${r.nim || "-"}</strong></td>
-          <td>${r.topic || "-"}</td>
-          <td><span class="log-highlight-pill">${score}</span></td>
-          <td><span class="badge ${r.is_correct ? "badge-green" : "badge-yellow"}">${status}</span></td>
-          <td>${r.attempted_at || r.submitted_at || "-"}</td>
+          <td><strong>${escapeQuestionText(r.nim || "-")}</strong></td>
+          <td>${escapeQuestionText(r.student_name || "-")}</td>
+          <td>${escapeQuestionText(r.topic || "-")}</td>
+          <td>${escapeQuestionText(r.question_id || "-")}</td>
+          <td>${escapeQuestionText(r.selected_answer || "-")}</td>
+          <td><span class="badge ${r.is_correct === true ? "badge-green" : "badge-yellow"}">${status}</span></td>
+          <td>${escapeQuestionText(r.attempted_at || "-")}</td>
         </tr>`;
       })
       .join("");
@@ -2240,7 +2323,14 @@ async function loadDosenRecapAdmin(notify) {
   if (statusBox) statusBox.textContent = "Memuat data rekap...";
 
   try {
-    const res = await fetch(`/api/results-admin?view=${encodeURIComponent(recapActiveView)}`, {
+    const params = new URLSearchParams({ view: recapActiveView });
+    if (recapActiveView === "practice") {
+      const topic = ($("recap-practice-topic")?.value || "").trim();
+      const nim = ($("recap-practice-nim")?.value || "").trim();
+      if (topic) params.set("topic", topic);
+      if (nim) params.set("nim", nim);
+    }
+    const res = await fetch(`/api/results-admin?${params.toString()}`, {
       headers: { "x-admin-key": adminKey },
     });
     if (res.status === 401 || res.status === 403) {
@@ -2251,8 +2341,11 @@ async function loadDosenRecapAdmin(notify) {
     }
     if (!res.ok) {
       recapRows = [];
-      if (statusBox) statusBox.textContent = `Gagal memuat data (${res.status}).`;
-      notify?.(`✕ Error server (${res.status}).`);
+      const message = res.status >= 500
+        ? `Server gagal memuat rekap (${res.status}). Coba lagi.`
+        : `Gagal memuat data rekap (${res.status}).`;
+      if (statusBox) statusBox.textContent = message;
+      notify?.(`✕ ${message}`);
       return;
     }
     const data = await res.json();
@@ -2347,6 +2440,7 @@ export async function loadDashboardContent(user, notify) {
 
 export function showDashboardView(user, notify) {
   document.body.classList.add("lms-in-dashboard");
+  void flushPracticeSubmitQueue(notify);
   $("lms-auth-section")?.classList.add("hidden");
   $("lms-dashboard-section")?.classList.remove("hidden");
 
@@ -2472,7 +2566,11 @@ export function initDashboardUI({ onLogout, notify }) {
     if (!user) return;
     notify("Menyinkronkan data terbaru...");
     await flushVideoLogQueue();
+    await flushPracticeSubmitQueue(notify);
     loadDashboardContent(user, notify);
+  });
+  window.addEventListener("online", () => {
+    void flushPracticeSubmitQueue(notify);
   });
 
   $("form-submit-tugas")?.addEventListener("submit", async (e) => {
@@ -2531,12 +2629,14 @@ export function initDashboardUI({ onLogout, notify }) {
   $("recap-search-input")?.addEventListener("input", renderRecapTable);
   $("btn-recap-tab-cbt")?.addEventListener("click", () => {
     recapActiveView = "cbt";
+    $("recap-practice-filters")?.classList.add("hidden");
     $("btn-recap-tab-cbt")?.classList.replace("btn-secondary", "btn-primary");
     $("btn-recap-tab-practice")?.classList.replace("btn-primary", "btn-secondary");
     loadDosenRecapAdmin(notify);
   });
   $("btn-recap-tab-practice")?.addEventListener("click", () => {
     recapActiveView = "practice";
+    $("recap-practice-filters")?.classList.remove("hidden");
     $("btn-recap-tab-practice")?.classList.replace("btn-secondary", "btn-primary");
     $("btn-recap-tab-cbt")?.classList.replace("btn-primary", "btn-secondary");
     loadDosenRecapAdmin(notify);
