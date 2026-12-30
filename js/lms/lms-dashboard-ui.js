@@ -2246,22 +2246,32 @@ function renderRecapTable() {
   const role = getSession()?.role;
   if (role !== "dosen" && role !== "admin") return;
   const query = ($("recap-search-input")?.value || "").trim().toLowerCase();
+  const topicQuery = recapActiveView === "practice"
+    ? ($("recap-practice-topic")?.value || "").trim().toLowerCase()
+    : "";
+  const nimQuery = ($("recap-practice-nim")?.value || "").trim().toLowerCase();
   const statusBox = $("recap-status-box");
   const tableWrap = $("recap-table-wrap");
   const thead = $("recap-thead");
   const tbody = $("recap-tbody");
   if (!thead || !tbody || !statusBox || !tableWrap) return;
 
-  const filtered = recapRows.filter((r) =>
-    `${r.nim || ""} ${r.student_name || r.nama || ""} ${r.exam_id || ""} ${r.topic || ""} ${r.question_id || ""} ${r.selected_answer || ""} ${r.is_correct ?? ""} ${r.status || ""}`
-      .toLowerCase()
-      .includes(query)
-  );
+  const filtered = recapRows.filter((r) => {
+    const nim = String(r.nim || "").toLowerCase();
+    const studentName = String(r.student_name || r.nama || "").toLowerCase();
+    const topic = String(r.topic || "").toLowerCase();
+    const searchText = recapActiveView === "practice"
+      ? `${nim} ${studentName} ${topic} ${r.question_id || ""} ${r.selected_answer || ""}`.toLowerCase()
+      : `${nim} ${studentName} ${r.exam_id || ""}`.toLowerCase();
+    return nim.includes(nimQuery) && topic.includes(topicQuery) && searchText.includes(query);
+  });
 
   if (!filtered.length) {
     tableWrap.classList.add("hidden");
     statusBox.classList.remove("hidden");
-    statusBox.textContent = "Belum ada data rekap untuk ditampilkan.";
+    statusBox.textContent = recapRows.length
+      ? "Tidak ada data yang cocok dengan filter."
+      : "Belum ada data rekap untuk ditampilkan.";
     return;
   }
 
@@ -2323,14 +2333,7 @@ async function loadDosenRecapAdmin(notify) {
   if (statusBox) statusBox.textContent = "Memuat data rekap...";
 
   try {
-    const params = new URLSearchParams({ view: recapActiveView });
-    if (recapActiveView === "practice") {
-      const topic = ($("recap-practice-topic")?.value || "").trim();
-      const nim = ($("recap-practice-nim")?.value || "").trim();
-      if (topic) params.set("topic", topic);
-      if (nim) params.set("nim", nim);
-    }
-    const res = await fetch(`/api/results-admin?${params.toString()}`, {
+    const res = await fetch(`/api/results-admin?view=${encodeURIComponent(recapActiveView)}`, {
       headers: { "x-admin-key": adminKey },
     });
     if (res.status === 401 || res.status === 403) {
@@ -2626,17 +2629,27 @@ export function initDashboardUI({ onLogout, notify }) {
     $("recap-admin-key").value = sessionStorage.getItem("algo_admin_key") || "";
   }
   $("btn-recap-load")?.addEventListener("click", () => loadDosenRecapAdmin(notify));
-  $("recap-search-input")?.addEventListener("input", renderRecapTable);
+  ["recap-search-input", "recap-practice-topic", "recap-practice-nim"].forEach((id) => {
+    const input = $(id);
+    input?.addEventListener("input", renderRecapTable);
+    input?.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      renderRecapTable();
+    });
+  });
   $("btn-recap-tab-cbt")?.addEventListener("click", () => {
     recapActiveView = "cbt";
-    $("recap-practice-filters")?.classList.add("hidden");
+    recapRows = [];
+    renderRecapTable();
     $("btn-recap-tab-cbt")?.classList.replace("btn-secondary", "btn-primary");
     $("btn-recap-tab-practice")?.classList.replace("btn-primary", "btn-secondary");
     loadDosenRecapAdmin(notify);
   });
   $("btn-recap-tab-practice")?.addEventListener("click", () => {
     recapActiveView = "practice";
-    $("recap-practice-filters")?.classList.remove("hidden");
+    recapRows = [];
+    renderRecapTable();
     $("btn-recap-tab-practice")?.classList.replace("btn-secondary", "btn-primary");
     $("btn-recap-tab-cbt")?.classList.replace("btn-primary", "btn-secondary");
     loadDosenRecapAdmin(notify);
