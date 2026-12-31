@@ -667,3 +667,117 @@ input[type="password"]::-webkit-caps-lock-indicator {
   background: rgba(37, 99, 235, 0.2);
   color: #93C5FD;
 }
+
+/* TAMPILAN LOGIN KELAS DIGITAL */
+body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .main-wrapper {
+  padding: 0;
+}
+
+body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-split-layout {
+  min-height: calc(100vh - 69px);
+}
+
+body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-left-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-submit-btn {
+  border-radius: 12px;
+}
+
+body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-left-panel::before,
+body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-left-panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-left-panel::before {
+  top: 36px;
+  left: -34px;
+  background-color: rgba(250, 204, 21, 0.45);
+}
+
+body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-left-panel::after {
+  right: -10px;
+  bottom: 36px;
+  border: 2px dashed rgba(37, 99, 235, 0.45);
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+html:not([data-theme="dark"]) body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-form-wrapper {
+  max-width: 440px;
+  padding: 28px;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  background-color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(23, 37, 84, 0.08);
+}
+
+html:not([data-theme="dark"]) body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .top-navbar {
+  background-color: #2563EB;
+  border-bottom-color: #2563EB;
+}
+
+html:not([data-theme="dark"]) body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .top-navbar .brand-logo {
+  color: #FFFFFF;
+}
+
+html:not([data-theme="dark"]) body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .top-navbar .brand-icon {
+  background-color: #FFFFFF;
+  color: #2563EB;
+}
+
+html:not([data-theme="dark"]) body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .top-navbar .brand-accent {
+  color: #FACC15;
+}
+
+html:not([data-theme="dark"]) body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .top-navbar .btn {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+}
+
+html:not([data-theme="dark"]) body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .top-navbar .btn:hover {
+  background-color: #FFFFFF;
+  color: #2563EB;
+  box-shadow: none;
+}
+
+html:not([data-theme="dark"]) body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .top-navbar :focus-visible {
+  outline: 2px solid #FACC15;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-left-panel::before,
+  body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-left-panel::after {
+    display: none;
+  }
+
+  html:not([data-theme="dark"]) body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .auth-form-wrapper {
+    padding: 22px 16px;
+  }
+
+  body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .top-navbar .navbar-actions {
+    flex-wrap: nowrap;
+  }
+
+  body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .top-navbar .btn {
+    padding: 7px 8px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  body:has(#cbtSebGate.hidden):not(.lms-in-dashboard) .top-navbar .brand-text {
+    display: none;
+  }
+}
