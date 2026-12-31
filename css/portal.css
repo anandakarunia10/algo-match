@@ -821,3 +821,71 @@
     display: none;
   }
 }
+
+/* BAR ATAS MENU UTAMA */
+.top-navbar {
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+body:has(#page-portal.active) .navbar-inner {
+  max-width: 984px;
+}
+
+body:has(#page-portal.active) .top-navbar.is-scrolled {
+  border-bottom-color: transparent;
+  box-shadow: 0 4px 16px rgba(23, 37, 84, 0.1);
+}
+
+body:has(#page-portal.active) .top-navbar .badge {
+  padding: 0;
+  background: none;
+}
+
+body:has(#page-portal.active) .top-navbar .btn-icon {
+  border-radius: 50%;
+}
+
+body:has(#page-portal.active) .top-navbar:not(.is-scrolled) {
+  background-color: #2563EB;
+  border-bottom-color: #2563EB;
+}
+
+body:has(#page-portal.active) .top-navbar:not(.is-scrolled) .brand-logo,
+body:has(#page-portal.active) .top-navbar:not(.is-scrolled) .badge {
+  color: #FFFFFF;
+}
+
+body:has(#page-portal.active) .top-navbar:not(.is-scrolled) .brand-icon {
+  background-color: #FFFFFF;
+}
+
+body:has(#page-portal.active) .top-navbar:not(.is-scrolled) .brand-accent {
+  color: #FACC15;
+}
+
+body:has(#page-portal.active) .top-navbar:not(.is-scrolled) .btn-icon {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+}
+
+body:has(#page-portal.active) .top-navbar:not(.is-scrolled) .btn-icon:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+body:has(#page-portal.active) .top-navbar:not(.is-scrolled) :focus-visible {
+  outline: 2px solid #FACC15;
+  outline-offset: 3px;
+}
+
+body:has(#page-portal.active) .top-navbar .btn-icon:has(#icon-sound-on.hidden) {
+  background-color: #FEE2E2;
+  border-color: #FEE2E2;
+  color: #DC2626;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-navbar {
+    transition: none;
+  }
+}

@@ -63,6 +63,12 @@ function closeExitModal() {
 }
 
 export function initNavigation() {
+  // Bar atas: biru di posisi teratas, putih setelah digulir
+  const navbar = document.querySelector(".top-navbar");
+  const updateNavbar = () => navbar?.classList.toggle("is-scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", updateNavbar, { passive: true });
+  updateNavbar();
+
   // Klik Logo Navbar -> Menu Pembelajaran
   document.getElementById("brand-home-btn")?.addEventListener("click", () => {
     playClick();
